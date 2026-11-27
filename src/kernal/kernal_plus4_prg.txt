@@ -1,0 +1,459 @@
+- Plus/4 KERNAL API (Programmer's Reference Guide)
+-
+- Programmer's Reference Guide for the Commodore Plus/4
+- by Cyndie Merten and Sarah Meyer.
+- Glenview, Ill.: Scott, Foresman and Company, 1986.
+- "Operating System Subroutine Descriptions", pages 306-316.
+-
+- The text is the book's, with its line breaks. The heading of each call is
+- the line printed below its name.
+-
+- OCRed and formatted by Claude (Anthropic)
+-
+----------------------------------------------
+-
+# This plain text file is formatted so that it can be automatically
+# parsed in order to create cross-references etc.
+# * Lines starting with "-" is top-level information. The first line
+#   is the title. Lines starting with "--" are separators.
+# * Lines starting with "#" are internal comments.
+# * Hex addresses start at column 0.
+# * Symbols start at column 7.
+# * The description starts at column 15.
+# * All lines of the description until the first blank line are
+#   combined into the heading.
+# * The remaining text is in MarkDown format.
+# The encoding is UTF-8.
+
+$FF81  CINT    Registers Altered: .A, .X, .Y
+
+               Initializes the screen editor. This subroutine performs such functions as setting
+               up default I/O devices (keyboard and screen), the text window, and the current
+               character color. It clears the screen to all blanks with character color black.
+
+$FF84  IOINIT  Registers Altered: .A, .X
+
+               Initializes the I/O devices. This subroutine performs such functions as setting
+               up the graphics chip and the DMA disk.
+
+$FF87  RAMTAS  Registers Altered: .A, .X, .Y
+
+               Performs a RAM test. This subroutine performs such functions as clearing
+               zero page and pages 2, 3, 4, and 7, setting the top and bottom of memory, and
+               defining the function keys. Call it before any of these areas are initialized, or
+               otherwise they will be overwritten.
+
+$FF8A  RESTOR  Registers Altered: .A, .X, .Y
+
+               Restores the vectors to their initial values. This subroutine sets up the vectors
+               at $0312–$0331 from ROM, performing such functions as directing IRQ and
+               BRK service to the appropriate addresses.
+
+$FF8D  VECTOR  Registers Altered: .A, .Y
+
+               When called with the carry clear, loads the vectors at $0312–$0331 from a
+               designated section of memory. Before calling this subroutine, set .X to the low
+               address to load the vectors from, and .Y to the high address to load the vectors
+               from. Be certain none of the vectors will be used during the loading process (e.g.,
+               disable interrupts). When called with the carry set, this subroutine reads the
+               vectors and stores their values in the designated section of memory. Before calling
+               it, set .X to the low address to store the vectors to, and .Y to the high address to
+               store the vectors to.
+
+$FF90  SETMSG  Registers Altered: .A
+
+               Sets the system message flag to control output of messages. The value in .A
+               when the routine is called is stored in the message flag ($9A). A value of $00
+               means a program is running (and presumably handles message output). A value
+               of $80 flags output of direct BASIC mode messages. A value of $C0 flags output
+               of MONITOR messages.
+
+$FF93  SECND   Registers Altered: .A
+
+               Sends the value in .A as a secondary address to a device following a call to
+               LISTN ($FFB1). The valid secondary addresses depend on the device.
+
+               The secondary address must be ORed with $60 before SECND is called. For
+               the 1541 disk operating system, the low nybble determines the channel ($0 is
+               reserved for LOAD, $1 for SAVE, and $F is the command channel). If the high
+               nybble is $F, a CLOSE is indicated. If the high nybble is $E, an OPEN is
+               indicated.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FF96  TKSA    Registers Altered: .A
+
+               Sends the value in .A as a secondary address to a device following a call to
+               TALK ($FFB4). The valid secondary addresses depend on the device.
+
+               The secondary address must be ORed with $60 before TKSA is called. For the
+               1541 disk operating system, the low nybble determines the channel ($0 is reserved
+               for LOAD, $1 for SAVE, and $F is the command channel). If the high nybble is
+               $F, a CLOSE is indicated. If the high nybble is $E, an OPEN is indicated.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FF99  MEMTOP  Registers Altered: .X, .Y
+
+               When called with the carry set, returns with .X equal to the low byte of the top
+               of memory, and .Y equal to the high byte of the top of memory. When called with
+               the carry clear, the top of memory ($0533–$0534) is set. The low byte is from .X
+               and the high byte from .Y. The top of memory is the address plus one of the end of
+               a contiguous section of RAM for use by BASIC. It is initially set during the
+               power-on sequence.
+
+$FF9C  MEMBOT  Registers Altered: .X, .Y
+
+               When called with the carry set, returns with .X equal to the low byte of the
+               bottom of memory, and .Y equal to the high byte of the bottom of memory. When
+               called with the carry clear, the bottom of memory ($0531–$0532) is set. The low
+               byte is from .X and the high byte from .Y. Only the high byte of the bottom of
+               memory is initialized during the power-on sequence. BASIC does not use this
+               information.
+
+$FF9F  SCNKEY  Registers Altered: .A, .X, .Y
+
+               Scans the keyboard and sets up the keyboard queue and the function key index
+               register for the GETIN ($FFE4) and BASIN ($FFCF) routines. This subroutine
+               is normally called by the system IRQ service routine.
+
+$FFA2  SETTMO  Registers Altered: none
+
+               The value in .A is stored in the timeout flag ($0535). This location is not used by
+               the built-in Plus/4 operating system. It is designed for use with add-on hardware
+               and software.
+
+$FFA5  ACPTR   Registers Altered: .A
+
+               Returns 1 byte of data in .A from the serial bus or DMA disk using handshak-
+               ing. A device must be instructed to talk using the routine TALK ($FFB4) before
+               this routine is called.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFA8  CIOUT   Registers Altered: none
+
+               Sends the byte in .A to the serial bus or DMA disk using handshaking.
+               Normally, one or more devices will have been instructed to listen using the
+               routine LISTN ($FFB1) before this routine is called.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFAB  UNTLK   Registers Altered: .A
+
+               Commands all devices on the serial bus or the DMA disk to stop talking (see
+               TALK, $FFB4).
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFAE  UNLSN   Registers Altered: .A
+
+               Commands all devices on the serial bus or the DMA disk to stop listening (see
+               LISTN, $FFB1).
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFB1  LISTN   Registers Altered: .A
+
+               Commands a device on the serial bus or the DMA disk to listen. The device
+               number ($04–$1F) must be in .A. Also, if it has not previously been set, the device
+               number must be stored in the current device number ($AE) before this routine is
+               called.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFB4  TALK    Registers Altered: .A
+
+               Commands a device on the serial bus or the DMA disk to talk. The device
+               number ($04–$1F) must be in .A. Also, if it has not previously been set, the device
+               number must be stored in the current device number ($AE) before this routine is
+               called.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFB7  READSS  Registers Altered: .A
+
+               Returns the current value of the I/O status byte ($90) in .A. The bits of the
+               status byte have various meanings depending on the device accessed. In general, a
+               value of zero indicates no error. Some of the meanings of the status bits are
+               outlined in the following table.
+               
+               | Bit | Tape I/O | Serial I/O | RS232 I/O |
+               |---|---|---|---|
+               | 0 | — | timeout write | parity error |
+               | 1 | — | timeout read | framing error |
+               | 2 | short block | — | receiver buffer overrun |
+               | 3 | long block | — | receiver buffer empty |
+               | 4 | read error | — | clear to send missing |
+               | 5 | checksum error | — | — |
+               | 6 | end of file | end or identify | data set ready missing |
+               | 7 | end of tape | device not present | break detected |
+
+               For the 1541 disk drive, the end or identify bit set usually means the end of file
+               has been reached. Also, for a LOADSP ($FFD5) with the verify flag set, bit 4 set
+               means that a verify error was found.
+
+$FFBA  SETLFS  Registers Altered: none
+
+               Prepares for a call to OPEN ($FFC0), LOADSP ($FFD5), or SAVESP
+               ($FFD8). Before calling the routine, set .A to the logical file number to be
+               associated with the file (needed for OPEN only), .X to the device number, and .Y
+               to the secondary address to be sent to the device for OPEN; for LOADSP, a zero
+               for this secondary address causes a relocated load. If no secondary address is
+               needed, set .Y to $FF.
+
+$FFBD  SETNAM  Registers Altered: none
+
+               Prepares for a call to OPEN ($FFC0), LOADSP ($FFD5), or SAVESP
+               ($FFD8). Before calling this routine, set .A to the length of the file name, .X to the
+               low byte of the address of the file name, and .Y to the high byte of the address of
+               the file name. If no file name is needed, set .A to $00.
+
+$FFC0  OPEN    Registers Altered: .A, .X, .Y
+
+               This routine is vectored through $0318–$0319. It opens the logical file specified
+               in calls to SETLFS ($FFBA) and SETNAM ($FFBD).
+
+               If an error occurs, the message flag (see SETMSG, $FF90) is consulted to
+               determine what message (if any) to output. The carry is returned set, and .A
+               contains the error number. Possible errors are as follows:
+
+               $01 = The logical file table is full.
+               $02 = The specified logical file is already open.
+
+               $04 = The specified file name is not found on the specified device.
+
+               $05 = The specified device is not present.
+
+               The system I/O status byte may also be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFC3  CLOSE   Registers Altered: .A, .X
+
+               This routine is vectored through $031A–$031B. This routine closes the logical
+               file specified by the value in .A.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFC6  CHKIN   Registers Altered: .A, .X
+
+               This routine is vectored through $031C–$031D. The logical file specified by the
+               value of .X, which must have been previously opened using OPEN ($FFC0), is
+               designated as an input channel.
+
+               If an error occurs, the message flag (see SETMSG, $FF90) is consulted to
+               determine what message (if any) to output. The carry is returned set, and .A
+               contains the error number. The possible errors are as follows:
+
+               $03 = The specified logical file is not open.
+
+               $05 = The specified device is not present.
+
+               $06 = The specified device is not an input device.
+
+               The system I/O status byte may also be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFC9  CHOUT   Registers Altered: .A, .X
+
+               This routine is vectored through $031E–$031F. The logical file specified by the
+               value of .X, which must have been previously opened using OPEN ($FFC0), is
+               designated as an output channel.
+
+               If an error occurs, the message flag (see SETMSG, $FF90) is consulted to
+               determine what message (if any) to output. The carry is returned set, and .A
+               contains the error number. The possible errors are as follows:
+               $03 = The specified logical file is not open.
+
+               $05 = The specified device is not present.
+
+               $07 = The specified device is not an output device.
+
+               The system I/O status byte may also be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFCC  CLRCH   Registers Altered: .A, .X
+
+               This routine is vectored through $0320–$0321. The input and output channels
+               are cleared. If the serial bus or DMA disk was in use, an unlisten or untalk
+               command is sent. The input and output devices are reset to the keyboard and
+               screen.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFCF  BASIN   Registers Altered: .A
+
+               This routine is vectored through $0322–$0323. This subroutine returns 1 byte
+               in .A from the current input channel. For all devices except the keyboard, calls to
+               OPEN ($FFC0) and CHKIN ($FFC6) must precede this call. The channel
+               remains open following the call to this routine.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+               For the keyboard, the first call to this routine turns on the cursor at its current
+               location and receives input (including function key definitions) that is echoed to
+               the screen until a carriage return is detected. A full screen of characters may be
+               entered. When the carriage return is received, the routine returns with the first
+               character in .A. Each subsequent call returns the next character. The input is
+               complete when a carriage return ($0D) is returned.
+
+$FFD2  BSOUT   Registers Altered: none*
+
+               This routine is vectored through $0324–$0325. The byte in .A is sent to the
+               output channel. For all devices except the screen, calls to OPEN ($FFC0) and
+               CHOUT ($FFC9) must precede this call. The channel remains open following a
+               call to this routine.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+               *When used to send data to device 1 (the cassette) or 2 (RS-232), this routine may alter the value
+               of .A on return.
+
+$FFD5  LOADSP  Registers Altered: .A, .X, .Y
+
+               Loads a file into memory or verifies a file against memory. For a relocated
+               load, .X contains the low byte of the load address and .Y contains the high byte.
+               After storing this load address, the routine vectors through $032E–$032F. For a
+               load, .A should be $00. For a verify operation in which the designated memory is
+               compared with the file but not changed, .A should be $01 (or another nonzero
+               value). The call to this subroutine must be preceded by calls to SETLFS ($FFBA)
+               and SETNAM ($FFBD). If the secondary address sent with SETLFS is $00, then
+               the load is relocated to the address given in .X and .Y and the first 2 bytes of the
+               file are ignored; otherwise the first 2 bytes of the file specify the load address. In
+               any case, .X returns with the low byte of the last address loaded (+1) and .Y with
+               the high byte of the last address loaded (+1). For a verify, the status byte is $00 for
+               a valid compare and $10 when a difference is found.
+
+               If an error occurs, the message flag (see SETMSG $FF90) is consulted to
+               determine what message (if any) to output. The carry is returned set, and .A
+               contains the error number. The possible errors are as follows:
+
+               $00 = The routine was terminated by the STOP key.
+
+               $04 = The specified file name is not found on the specified device.
+
+               $05 = The specified device is not present.
+
+               $08 = The file name was missing.
+
+               $09 = The specified device is illegal for this purpose.
+
+               The system I/O status byte may also be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFD8  SAVESP  Registers Altered: .A, .X, .Y
+
+               Saves memory into a file. The address to start the save must be stored on zero
+               page, low byte followed by high byte. This zero page location must then be placed
+               in .A. The low byte of the address to stop the save (plus 1) must be placed in .X
+               and the high byte in .Y. After these addresses are stored, the routine vectors
+               through $0330–$0331. The call to this subroutine must be preceded by calls to
+               SETLFS ($FFBA) and SETNAM ($FFBD).
+
+               If an error occurs, the message flag (see SETMGS, $FF90) is consulted to
+               determine what message (if any) to output. The carry is returned set, and .A
+               contains the error number. The possible errors are as follows:
+               $00 = The routine was terminated by the STOP key.
+
+               $05 = The specified device is not present.
+
+               $08 = The file name was missing.
+
+               $09 = The specified device is illegal for this purpose.
+
+               The system I/O status byte may also be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFDB  SETTIM  Registers Altered: none
+
+               Sets the system clock. This clock consists of 3 bytes (24 bits) on zero page
+               ($A3–$A5). The low byte of the desired setting must be in .A, the middle byte in
+               .X, and the high byte in .Y. The clock is updated by the normal system IRQ
+               service routine. If the system IRQ service is not done, calls to UDTIM ($FFEA)
+               may be used to update it. The normal system interrupt is a raster interrupt that
+               occurs every 1/60th of a second (on NTSC systems). The clock is incremented by
+               1 until it reaches $4F1A00, which is 24 hours; then it is reset to zero. During some
+               I/O operations, interrupts are disabled. This affects the clock.
+
+$FFDE  RDTIM   Registers Altered: .A, .X, .Y
+
+               Reads the system clock. The low byte of the clock setting is returned in .A, the
+               middle byte in .X, and the high byte in .Y. See SETTIM ($FFDB) for a descrip-
+               tion of the system clock.
+
+$FFE1  STOP    Registers Altered: .A, .X
+
+               This routine is vectored through $0326–$0327. This routine looks at a zero
+               page location ($91) to determine if the STOP key was pressed. This location is
+               updated by the system IRQ service routine or UDTIM ($FFEA). If the STOP key
+               was detected, this routine calls CLRCH ($FFCC) and clears the keyboard queue.
+               If the Z flag is set on exit, the STOP key was detected; if it is clear, the STOP key
+               was not detected.
+
+$FFE4  GETIN   Registers Altered: .A, .X, .Y
+
+               This routine is vectored through $0328–$0329. This subroutine returns 1 byte
+               in .A from the current input channel. For all devices except the keyboard, calls to
+               OPEN ($FFC0) and CHKIN ($FFC6) must precede this call. The channel
+               remains open following the call to this routine.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+               For the keyboard, this routine gets 1 byte from the queue. If the queue is empty,
+               a zero is returned in .A.
+
+$FFE7  CLALL   Registers Altered: .A, .X
+
+               This routine is vectored through $032A–$032B. This routine clears all channels
+               with a call to CLRCH ($FFCC) and closes all logical files.
+
+               The system I/O status byte may be checked for errors. It is read using
+               READSS ($FFB7).
+
+$FFEA  UDTIM   Registers Altered: .A, .X
+
+               Increments the system clock ($A3–$A5) and compares it with $4F1A01 to
+               determine when to reset to zero. Also, this routine checks for the STOP key and
+               sets the STOP key flag ($91), which is used by STOP ($FFE1). This routine is
+               normally called by the system IRQ service routine. See SETTIM ($FFDB) for a
+               description of the system clock.
+
+$FFED  SCRORG  Registers Altered: .X, .Y
+
+               Returns $28 (the screen width) in .X and $19 (the screen height) in .Y to
+               indicate the physical size of the Plus/4 screen. This subroutine is useful only for
+               programs intended to run on other Commodore computers with a different
+               screen size (e.g., the VIC-20).
+
+$FFF0  PLOT    Registers Altered: .A, .X, .Y
+
+               When called with the carry flag clear, sets the cursor position. The new cursor
+               line number should be in .X, and the new cursor column should be in .Y. The
+               screen window is returned to its default (the whole screen). When called with the
+               carry flag set, this routine returns the current cursor position. The cursor line
+               number is returned in .X and the cursor column in .Y.
+
+$FFF3  IOBASE  Registers Altered: .X, .Y
+
+               Returns $00 (the low byte of the I/O base address) in .X and $FD (the high byte
+               of the I/O base address) in .Y. This subroutine is useful only for programs
+               intended to run on other Commodore computers.
+
+$FFF6  RESET   Registers Altered: all
+
+               Does a warm reset of the Plus/4. If the STOP key is detected, this routine goes
+               to the MONITOR, leaving the contents of memory intact. If STOP is not
+               detected, the Plus/4 goes to BASIC with the contents of memory reinitialized.

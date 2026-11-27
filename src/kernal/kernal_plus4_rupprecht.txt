@@ -1,0 +1,122 @@
+- Plus/4 KERNAL API (German, Dr. Rupprecht)
+-
+- The comments on the jump tables in
+-    Commodore Sachbuchreihe Band 6:
+-    COMMODORE plus/4 ROM-LISTING.
+-    Commodore Büromaschinen GmbH, 1984.
+- by Dr. Rupprecht (SM Software AG), pages 278-280. The text is the
+- book's, after the arrow ("--->"), with the printer's character set
+- undone as in the c64ref version of the listing (../plus4disasm).
+-
+- OCRed and formatted by Claude (Anthropic)
+-
+----------------------------------------------
+-
+# This plain text file is formatted so that it can be automatically
+# parsed in order to create cross-references etc.
+# * Lines starting with "-" is top-level information. The first line
+#   is the title. Lines starting with "--" are separators.
+# * Lines starting with "#" are internal comments.
+# * Hex addresses start at column 0.
+# * Symbols start at column 7.
+# * The description starts at column 15.
+# * All lines of the description until the first blank line are
+#   combined into the heading.
+# * The remaining text is in MarkDown format.
+# The encoding is UTF-8.
+
+$FCF1          modul einschalten und aufrufen
+
+$FCF4          vorhandene moduln initialisieren
+
+$FCF7          lda (a190),y aus dem modul (x)
+
+$FCFA          jsr (a1520) in modul (x)
+
+$FCFD          interrupt-routine
+
+$FF49          key definieren
+
+$FF4C          print
+
+$FF4F          meldung ausgeben
+
+$FF52          monitor call
+
+$FF81          cint: editor initialisieren
+
+$FF84          ioinit: i/o initialisieren
+
+$FF87          ramtas: ram etc. initialisieren
+
+$FF8A          restor: vektoren wiederherstellen
+
+$FF8D          vector: vektoren ändern
+
+$FF90          setmsg: ausgabe ein-/ausschalten
+
+$FF93          second
+
+$FF96          tksa
+
+$FF99          memtop
+
+$FF9C          membot
+
+$FF9F          scnkey
+
+$FFA2          settmo
+
+$FFA5          acptr
+
+$FFA8          ciout
+
+$FFAB          untlk
+
+$FFAE          unlsn
+
+$FFB1          listen
+
+$FFB4          talk
+
+$FFB7          readst
+
+$FFBA          setlfs
+
+$FFBD          setnam
+
+$FFC0          open  (a61267)
+
+$FFC3          close (a61021)
+
+$FFC6          chkin (a60696)
+
+$FFC9          ckout (a60768)
+
+$FFCC          clrch (a61196)
+
+$FFCF          basin (a60392)
+
+$FFD2          bsout (a60491)
+
+$FFD5          load
+
+$FFD8          save
+
+$FFDB          settim
+
+$FFDE          rdtim
+
+$FFE1          stop  (a62053)
+
+$FFE4          getin (a60377)
+
+$FFE7          clall (a61192)
+
+$FFEA          udtim
+
+$FFED          screen
+
+$FFF0          plot
+
+$FFF3          iobase

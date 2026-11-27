@@ -19,7 +19,7 @@ class BuildConfig():
 	build_dir: str = "out" # where to put the output
 	base_dir: str = "c64ref" # base directory
 
-	server_path: str = "local@pagetable.com:/var/www/html/" # where to put the files so others can see
+	server_path: str = "local@pagetable.com:/var/www/pagetable/sites" # where to put the files so others can see
 
 	deploy: bool = False # set via cli argument "upload": upload to server
 	build_wips: bool = False # set via cli flag "--wip": helper for disabling unfinished categories
@@ -76,9 +76,18 @@ class RefCategory():
 	short_title: str # title for the menu item
 	authors: list # authors and their urls
 	is_wip: bool = False # is this still a work in progress?
+	group: str = None # menu item shared by the same page for several machines
+	machine: str = None # this page's machine within its group
+	segment: str = None # a second switch inside the group (e.g. drives)
 
 
 ### CATEGORIES/TOPICS/SUBDIRECTORIES
+
+# machines within a group are listed by year of release
+MACHINE_YEAR = {
+	'C64': 1982,
+	'Plus/4': 1984,
+}
 
 DEFAULT_AUTHOR = '<a href="http://www.pagetable.com/">Michael Steil</a>'
 
@@ -90,10 +99,12 @@ CATEGORIES = [
 	RefCategory( 'kernal',
 		'C64 KERNAL API', 'KERNAL API',
 		[DEFAULT_AUTHOR],
+		group='KERNAL API', machine='C64',
 	),
 	RefCategory('c64disasm',
 		'C64 BASIC & KERNAL ROM Disassembly', 'ROM Disassembly',
 		[DEFAULT_AUTHOR],
+		group='ROM Disassembly', machine='C64',
 	),
 	RefCategory('c64mem',
 		'C64 Memory Map', 'Memory Map',
@@ -111,6 +122,16 @@ CATEGORIES = [
 	RefCategory('colors',
 		'C64 Colors', 'Colors',
 		[DEFAULT_AUTHOR],
+	),
+	RefCategory('plus4kernal',
+		'Plus/4 KERNAL API', 'Plus/4 KERNAL API',
+		[DEFAULT_AUTHOR],
+		group='KERNAL API', machine='Plus/4',
+	),
+	RefCategory('plus4disasm',
+		'Plus/4 BASIC & KERNAL ROM Disassembly', 'Plus/4 ROM Disassembly',
+		[DEFAULT_AUTHOR],
+		group='ROM Disassembly', machine='Plus/4',
 	),
 ]
 
@@ -136,12 +157,38 @@ def get_header_str(current_category, categories, source_path, base_path, git_has
 	# > title
 	nav_string = f'<div>{GLOBAL_TITLE}</div>\n'
 
-	# > links for each topic
+	# > links for each topic; pages that exist for several machines share
+	#   one item, which leads to the current machine's page where there is
+	#   one, and the active item carries a switch between the machines
+	def href(c):
+		return f'/{base_path}/{c.path}/'
+	done = set()
 	for category in categories:
-		if category == current_category:
-			a_menu = f'<a class="active" href="#">{category.short_title}</a>'
+		# a group with only one page built is a plain item
+		if category.group is None or sum(c.group == category.group for c in categories) == 1:
+			if category == current_category:
+				a_menu = f'<a class="active" href="#">{category.short_title}</a>'
+			else:
+				a_menu = f'<a href="{href(category)}">{category.short_title}</a>'
+		elif category.group in done:
+			continue
 		else:
-			a_menu = f'<a href="/{base_path}/{category.path}/">{category.short_title}</a>'
+			done.add(category.group)
+			members = [c for c in categories if c.group == category.group]
+			if current_category in members:
+				# one switch per segment, each sorted by year
+				switches = ''
+				for segment in dict.fromkeys(c.segment for c in members):
+					seg = sorted((c for c in members if c.segment == segment),
+						key=lambda c: MACHINE_YEAR.get(c.machine, 9999))
+					switch = ''.join(
+						f'<a class="on" href="#">{c.machine}</a>' if c == current_category
+						else f'<a href="{href(c)}">{c.machine}</a>' for c in seg)
+					switches += f'<span class="machines">{switch}</span>'
+				a_menu = f'<span class="active group">{category.group}{switches}</span>'
+			else:
+				same = [c for c in members if c.machine == current_category.machine]
+				a_menu = f'<a href="{href((same or members)[0])}">{category.group}</a>'
 		nav_string += f"      {a_menu}\n"
 
 	# > link to pagetable

@@ -100,6 +100,46 @@ h1 {
     color: white;
 }
 
+.topnav span.group {
+    float: left;
+    padding: 5px 6px 5px 10px;
+    font-size: 13px;
+    color: white;
+    background-color: var(--highlight-background);
+    border-right: solid 1px var(--main-background);
+}
+
+/* the machine switch inside the active item: C64 | Plus/4 */
+.topnav span.machines {
+    display: inline-block;
+    margin-left: 8px;
+    border: solid 1px rgba(255,255,255,0.6);
+    border-radius: 3px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.topnav span.machines a {
+    float: none;
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 11px;
+    border: none;
+    background-color: transparent;
+    color: white;
+}
+
+.topnav span.machines a.on {
+    background-color: white;
+    color: var(--highlight-background);
+    font-weight: bold;
+}
+
+.topnav span.machines a:not(.on):hover {
+    background-color: #abb;
+    color: black;
+}
+
 .topnav a.home, .topnav a.home:hover {
     color: #666;
     background-color: white;

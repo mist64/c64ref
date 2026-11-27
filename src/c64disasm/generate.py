@@ -35,215 +35,292 @@ descriptions = [
 	"Comments from the <i>Commodore 64 BASIC/KERNAL ROM Disassembly Version 1.0 (June 1994)</i> by Marko M&auml;kel&auml;."
 ]
 
-def cross_reference(string, symbols):
+def cross_reference(string, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below=0x0400, mem_extra=()):
 	hex_numbers = list(set(re.findall(r'(?<!#)\$[0-9A-Fa-f][0-9A-Fa-f]+', string)))
 	for hex_number in hex_numbers:
 		dec_number = int(hex_number[1:], 16)
-		if dec_number < 0x0400:
-			string = string.replace(hex_number, "<a href=\"../c64mem/#" + '{:04X}'.format(dec_number) + "\">" + hex_number + "</a>")
-		elif (dec_number >= 0xa000 and dec_number <= 0xbfff) or (dec_number >= 0xe000 and dec_number <= 0xffff):
-			string = string.replace(hex_number, "<a href=\"#" + hex_number[1:] + "\">" + hex_number + "</a>")
+		if mem_path is not None and (dec_number < mem_below or any(start <= dec_number <= end for start, end in mem_extra)):
+			string = string.replace(hex_number, "<a href=\"" + mem_path + "#" + '{:04X}'.format(dec_number) + "\">" + hex_number + "</a>")
+		elif any(start <= dec_number <= end for start, end in rom_ranges):
+			anchor = '{:04X}'.format(dec_number) if uppercase_anchors else hex_number[1:]
+			string = string.replace(hex_number, "<a href=\"#" + anchor + "\">" + hex_number + "</a>")
 
 	for symbol in symbols:
-		string = re.sub('\\b' + symbol + '\\b', '<a href="../c64mem/#' + symbol + '">' + symbol + '</a>', string)
+		string = re.sub('\\b' + symbol + '\\b', '<a href="' + mem_path + '#' + symbol + '">' + symbol + '</a>', string)
 
 	return string
 
-asm_donor_index = 1
-source_index = 0 # we treat the Microsoft/Commodore source differently
+def read_symbols(filename):
+	symbols = []
+	symbol_lines = [line.rstrip() for line in open(filename)]
+	for line in symbol_lines:
+		if line.startswith('#') or line.startswith('-'):
+			continue
+		symbol = line[13:19].rstrip()
+		if symbol != '':
+			symbols.append(symbol)
+	return set(symbols)
 
-symbols = []
-symbol_lines = [line.rstrip() for line in open('../c64mem/c64mem_src.txt')]
-for line in symbol_lines:
-	if line.startswith('#') or line.startswith('-'):
-		continue
-	symbol = line[13:19].rstrip()
-	if symbol != '':
-		symbols.append(symbol)
-symbols = set(symbols)
+# Print the HTML page that shows several commentaries side by side.
+# filenames, names, links, descriptions: one entry per commentary column;
+#     a filename can be several files separated by ";"
+# asm_donor_index: the commentary whose disassembly is shown in the left column
+# rom_ranges: (start, end) address ranges that link to rows of this page
+# mem_path: the memory map page that addresses below mem_below (and in mem_extra) and symbols link to, or None
+# symbols: names that link to the memory map
+# storage_prefix: key prefix for the settings kept in the browser's local storage
+# title: the page title (the top-level generate.py replaces it)
+# skip_preamble: drop the lines before the first address line of each file
+# uppercase_anchors: link "$abcd" to "#ABCD" (the row ids) instead of "#abcd"
+# hidden: indexes of the columns that start switched off (the visitor can turn them on)
+# fit_columns: widen each commentary column to fit 99.9% of its comment lines,
+#     so that preformatted lines (source code) do not run into the next
+#     column; the rare longer line wraps inside the column
+def generate(filenames, names, links, descriptions, asm_donor_index, rom_ranges,
+		mem_path, symbols, storage_prefix, title, skip_preamble=True, uppercase_anchors=False,
+		mem_below=0x0400, fit_columns=False, mem_extra=(), hidden=()):
 
-data = []
-linenumber = []
-address = []
-for filename in filenames:
-	d = []
-	for f in filename.split(";"):
-		d += [line.rstrip() for line in open(f)]
-	data.append(d)
-	linenumber.append(0)
-	address.append(0)
-files = len(filenames)
+	data = []
+	linenumber = []
+	address = []
+	for filename in filenames:
+		d = []
+		for f in filename.split(";"):
+			d += [line.rstrip() for line in open(f)]
+		data.append(d)
+		linenumber.append(0)
+		address.append(0)
+	files = len(filenames)
 
-asmaddress = 0
-asmlinenumber = 0
+	# the address each line belongs to: an address line its own; a comment
+	# line the address before it (an overflow comment), unless it is part of
+	# a block that leads into the next address line (after a blank line, or
+	# starting with a heading), which goes with that next address, so that a
+	# routine's heading opens its own row in every column
+	owner = []
+	for d in data:
+		own = [None] * len(d)
+		prev = 0
+		leading = False
+		for n, line in enumerate(d):
+			if line.startswith('.'):
+				prev = int(line[2:6], 16)
+				leading = False
+				own[n] = prev
+				continue
+			c = line[32:].lstrip()
+			if line.strip() == '' or c.startswith(('***', '.LIB', 'SUBTTL', '.page', ';***', ';---')):
+				leading = True
+			own[n] = None if leading else prev
+		nxt = None
+		for n in range(len(d) - 1, -1, -1):
+			if d[n].startswith('.'):
+				nxt = own[n]
+			elif own[n] is None:
+				own[n] = nxt if nxt is not None else prev
+		owner.append(own)
 
-for i in range(0, files):
-	while True:
-		line = data[i][linenumber[i]]
-		if len(line) > 0 and line[0] == '.':
-			break
-		linenumber[i] = linenumber[i] + 1
+	asmaddress = 0
+	asmlinenumber = 0
+
+	for i in range(0, files):
+		while skip_preamble:
+			line = data[i][linenumber[i]]
+			if len(line) > 0 and line[0] == '.':
+				break
+			linenumber[i] = linenumber[i] + 1
 
 
-print('<!DOCTYPE html>')
-print('<html lang="en-US">')
-print('<head>')
-print('<meta http-equiv="Content-type" content="text/html; charset=utf-8">')
-print('<title>BASIC & KERNAL ROM Disassembly | Ultimate C64 Reference</title>')
-print('')
-
-print('<script>')
-print('const pageConfiguration = {')
-print('    storage_prefix: "com.pagetable.c64disasm.",')
-print('    number_of_entries:' + str(len(filenames)) + ',')
-print('    number_of_header_columns: 1,')
-print('    has_decimal_column: false,')
-print('    decimal_column: 2') # 0 1 2
-print('};')
-print('</script>')
-print('<script src="../commentaries.js"></script>')
-print('')
-
-print('<link rel="stylesheet" href="../style.css">')
-print('<link rel="stylesheet" href="../commentaries.css">')
-
-print('<style>')
-print('')
-print('h3 {')
-print('    font-family: serif;')
-print('}')
-
-print('.com {')
-print('    white-space: pre;')
-print('}')
-
-print('table.disassembly_table td,')
-print('table.disassembly_table th {')
-print('    font-family: monospace;')
-print('}')
-print('')
-
-for css_name, width, left in [("left_column", 18, 0)]:
-
-	print(f'table.disassembly_table th.{css_name}' + '{')
-	print(f'	left: {left}em;')
-	print(f'	width: {width}em;')
-	print(f'	min-width: {width}em;')
-	print(f'	max-width: {width}em;')
-	print( '}')
+	print('<!DOCTYPE html>')
+	print('<html lang="en-US">')
+	print('<head>')
+	print('<meta http-equiv="Content-type" content="text/html; charset=utf-8">')
+	print('<title>' + title + '</title>')
 	print('')
 
-print('</style>')
-print('</head>')
+	print('<script>')
+	print('const pageConfiguration = {')
+	print('    storage_prefix: "' + storage_prefix + '",')
+	print('    number_of_entries:' + str(len(filenames)) + ',')
+	print('    hidden_by_default: ' + str(list(hidden)) + ',')
+	print('    number_of_header_columns: 1,')
+	print('    has_decimal_column: false,')
+	print('    decimal_column: 2') # 0 1 2
+	print('};')
+	print('</script>')
+	print('<script src="../commentaries.js"></script>')
+	print('')
 
-print('<body>')
-print('<main>')
-print('<div>')
+	print('<link rel="stylesheet" href="../style.css">')
+	print('<link rel="stylesheet" href="../commentaries.css">')
 
-print('<b>This allows you to view different commentaries side-by-side. You can enable/disable individual columns:</b><br><br>')
-print('<table class="checkbox_table">')
-for i in range(0, len(filenames)):
-	print('<tr><td><input type="checkbox" id="checkbox_' + str(i) + '" checked onclick="hideCol(' + str(i) + ', document.getElementById(\'checkbox_' + str(i) + '\').checked);"></td><td style="white-space: nowrap;"><b><a href="' + links[i] + '">' + names[i] + '</a></b></td><td>' + descriptions[i] + '</td></tr>')
-print('</table>')
+	print('<style>')
+	print('')
+	print('h3 {')
+	print('    font-family: serif;')
+	print('}')
 
-print('<div class="disassembly_container">')
-print('<table id="disassembly_table" class="disassembly_table">')
+	print('.com {')
+	print('    white-space: pre;')
+	print('}')
 
-print('<tr>')
-print('<th class="left_column">Disassembly</th>')
-for i in range(0, files):
-	print('<th class="top_row">' + names[i] + '</th>')
-print('</tr>')
+	print('table.disassembly_table td,')
+	print('table.disassembly_table th {')
+	print('    font-family: monospace;')
+	print('}')
+	print('')
 
-count = 0
-while(True):
-	count += 1
-#	if count > 80:
-#		break
+	for css_name, width, left in [("left_column", 18, 0)]:
 
-	for i in range(0, files):
-		if linenumber[i] >= len(data[i]):
-			continue
-		while len(data[i][linenumber[i]]) > 0 and (data[i][linenumber[i]][0] == '-' or data[i][linenumber[i]][0] == '#'):
-			linenumber[i] = linenumber[i] + 1
+		print(f'table.disassembly_table th.{css_name}' + '{')
+		print(f'	left: {left}em;')
+		print(f'	width: {width}em;')
+		print(f'	min-width: {width}em;')
+		print(f'	max-width: {width}em;')
+		print( '}')
+		print('')
 
-	if asmlinenumber >= len(data[asm_donor_index]):
-		break
+	if fit_columns:
+		# a column is as wide as 99.9% of its lines; the few longer ones
+		# (a long .subttl, say) wrap instead of widening the whole column
+		print('.com {')
+		print('    white-space: pre-wrap;')
+		print('}')
+		for i in range(0, files):
+			lengths = sorted(len(line[32:].expandtabs(8)) for line in data[i]
+				if line[:1] not in ('-', '#'))
+			longest = lengths[int(len(lengths) * 0.999)] if lengths else 0
+			n = i + 2 # nth-child: the disassembly column comes first
+			print(f'table.disassembly_table>tbody>tr>td:nth-child({n}),')
+			print(f'table.disassembly_table>tbody>tr>th.top_row:nth-child({n}) ' + '{')
+			print(f'	min-width: max(30em, {longest + 1}ch);')
+			print(f'	max-width: max(40em, {longest + 1}ch);')
+			print('}')
+			print('')
 
-	asm = data[asm_donor_index][asmlinenumber][0:32].rstrip()
-	asmlinenumber = asmlinenumber + 1
+	print('</style>')
+	print('</head>')
 
-	if len(asm) == 0:
-		continue
-	if asm[0] == '#' or asm[0] == '-':
-		continue
+	print('<body>')
+	print('<main>')
+	print('<div>')
 
-	has_address = False
-	if asm[0] == '.':
-		hexaddress = asm[2:6]
-		asmaddress = int(hexaddress, 16)
-		has_address = True
+	print('<b>This allows you to view different commentaries side-by-side. You can enable/disable individual columns:</b><br><br>')
+	print('<table class="checkbox_table">')
+	for i in range(0, len(filenames)):
+		print('<tr><td><input type="checkbox" id="checkbox_' + str(i) + '" checked onclick="hideCol(' + str(i) + ', document.getElementById(\'checkbox_' + str(i) + '\').checked);"></td><td style="white-space: nowrap;"><b><a href="' + links[i] + '">' + names[i] + '</a></b></td><td>' + descriptions[i] + '</td></tr>')
+	print('</table>')
 
-	asm = cross_reference(asm, [])
+	print('<div class="disassembly_container">')
+	print('<table id="disassembly_table" class="disassembly_table">')
 
 	print('<tr>')
-	print('<th class="left_column">')
-	if has_address:
-		print('<a id="' + hexaddress + '"></a>')
-	print('<span class="com">' + asm + '</span></th>')
-
+	print('<th class="left_column">Disassembly</th>')
 	for i in range(0, files):
-		print('<td>')
-		comments = []
-		while True:
-			if linenumber[i] >= len(data[i]):
-				break
-
-			line = data[i][linenumber[i]]
-
-			if line.startswith('.'):
-				address[i] = int(line[2:6], 16)
-			if address[i] > asmaddress:
-				break
-			comment = line[32:]
-			comment = html.escape(comment)
-
-			comment = cross_reference(comment, symbols)
-
-			if comment.startswith('***'):
-				comment = '<h3>' + comment[3:] + '</h3>'
-			elif comment.startswith('SUBTTL'):
-				comment = '<h3>' + comment[6:] + '</h3>'
-			elif comment.startswith('.LIB '):
-				comment = '<h3>' + comment + '</h3>'
-			else:
-				scomment = comment.lstrip()
-
-				if scomment.startswith(';'):
-					comment = '<b>' + comment + '</b>'
-
-				if len(comment) != 0:
-					comment = '<span class="com">' + comment + '</span><br>'
-
-			if len(comment) != 0:
-				comments.append(comment)
-
-			linenumber[i] = linenumber[i] + 1
-
-		if len(comments):
-			for comment in comments:
-				print(comment)
-		else:
-			print('&nbsp;')
-
-		print('</td>')
+		print('<th class="top_row">' + names[i] + '</th>')
 	print('</tr>')
 
-print('</table>')
-print('</div>')
+	count = 0
+	while(True):
+		count += 1
+	#	if count > 80:
+	#		break
 
-print('</div>')
-print('</main>')
-print('</body>')
-print('</html>')
+		for i in range(0, files):
+			if linenumber[i] >= len(data[i]):
+				continue
+			while len(data[i][linenumber[i]]) > 0 and (data[i][linenumber[i]][0] == '-' or data[i][linenumber[i]][0] == '#'):
+				linenumber[i] = linenumber[i] + 1
 
+		if asmlinenumber >= len(data[asm_donor_index]):
+			break
+
+		asm = data[asm_donor_index][asmlinenumber][0:32].rstrip()
+		asmlinenumber = asmlinenumber + 1
+
+		if len(asm) == 0:
+			continue
+		if asm[0] == '#' or asm[0] == '-':
+			continue
+
+		has_address = False
+		if asm[0] == '.':
+			hexaddress = asm[2:6]
+			asmaddress = int(hexaddress, 16)
+			has_address = True
+
+		asm = cross_reference(asm, [], rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra)
+
+		print('<tr>')
+		print('<th class="left_column">')
+		if has_address:
+			print('<a id="' + hexaddress + '"></a>')
+		print('<span class="com">' + asm + '</span></th>')
+
+		for i in range(0, files):
+			print('<td>')
+			comments = []
+			while True:
+				if linenumber[i] >= len(data[i]):
+					break
+
+				line = data[i][linenumber[i]]
+
+				# header and format notes, also after a blank line
+				if line[:1] in ('-', '#'):
+					linenumber[i] = linenumber[i] + 1
+					continue
+
+				address[i] = owner[i][linenumber[i]]
+				if address[i] > asmaddress:
+					break
+				comment = line[32:]
+				comment = html.escape(comment)
+
+				comment = cross_reference(comment, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra)
+
+				if comment.startswith('***'):
+					comment = '<h3>' + comment[3:] + '</h3>'
+				elif comment.startswith('SUBTTL'):
+					comment = '<h3>' + comment[6:] + '</h3>'
+				elif comment.startswith('.LIB '):
+					comment = '<h3>' + comment + '</h3>'
+				else:
+					scomment = comment.lstrip()
+
+					if scomment.startswith(';'):
+						comment = '<b>' + comment + '</b>'
+
+					if len(comment) != 0:
+						comment = '<span class="com">' + comment + '</span><br>'
+
+				if len(comment) != 0:
+					comments.append(comment)
+
+				linenumber[i] = linenumber[i] + 1
+
+			if len(comments):
+				for comment in comments:
+					print(comment)
+			else:
+				print('&nbsp;')
+
+			print('</td>')
+		print('</tr>')
+
+	print('</table>')
+	print('</div>')
+
+	print('</div>')
+	print('</main>')
+	print('</body>')
+	print('</html>')
+
+if __name__ == '__main__':
+	generate(filenames, names, links, descriptions,
+		asm_donor_index=1,
+		rom_ranges=[(0xa000, 0xbfff), (0xe000, 0xffff)],
+		mem_path='../c64mem/',
+		symbols=read_symbols('../c64mem/c64mem_src.txt'),
+		storage_prefix='com.pagetable.c64disasm.',
+		title='BASIC & KERNAL ROM Disassembly | Ultimate C64 Reference')

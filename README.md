@@ -38,6 +38,24 @@ scripts to present this material to the web.
 
 <br>
 
+### Plus/4 ROM Disassembly
+
+<br>
+
+| KERNAL | BASIC | Lang | By / From |
+|:------:|:-----:|:----:|:---------:|
+| [⬤][Plus4 Disassembly CBM]       | [⬤][Plus4 Disassembly CBM]       | :us: | **Commodore**
+| [⬤][Plus4 Disassembly Rupprecht] | [⬤][Plus4 Disassembly Rupprecht] | :de: | `Dr. Rupprecht`
+| [⬤][Plus4 Disassembly Spitzner]  | [⬤][Plus4 Disassembly Spitzner]  | :de: | `C. Q. Spitzner`
+| [⬤][Plus4 Disassembly Gerrard]   | [⬤][Plus4 Disassembly Gerrard]   | :gb: | `Peter Gerrard` <br> `Kevin Bergin`
+| [⬤][Plus4 Disassembly Erdős]     | [⬤][Plus4 Disassembly Erdős]     | :hungary: | `Erdős Iván`
+
+The original source of BASIC 318006-01 and KERNAL 318004-05 (PAL) <br>
+from [cbmsrc], lined up with the ROMs, and the four printed listings <br>
+of the C16/C116/Plus/4 ROM, each checked against the ROMs.
+
+<br>
+
 ### Memory Map
 
 <br>
@@ -110,6 +128,12 @@ and ***editing*** the collected files was done by **[Michael Steil]**.
 [Disassembly Bob]: src/c64disasm/c64disasm_sc.txt
 [Disassembly Lee]: src/c64disasm/c64disasm_en.txt
 
+[Plus4 Disassembly CBM]: src/plus4disasm/plus4disasm_cbm.txt
+[Plus4 Disassembly Rupprecht]: src/plus4disasm/plus4disasm_rupprecht.txt
+[Plus4 Disassembly Spitzner]: src/plus4disasm/plus4disasm_spitzner.txt
+[Plus4 Disassembly Gerrard]: src/plus4disasm/plus4disasm_gerrard.txt
+[Plus4 Disassembly Erdős]: src/plus4disasm/plus4disasm_erdos.txt
+
 [Memory Original]: src/c64mem/c64mem_src.txt
 [Memory Sheldon]: src/c64mem/c64mem_mapc64.txt
 [Memory Hauck]: src/c64mem/c64mem_64er.txt
@@ -136,3 +160,4 @@ and ***editing*** the collected files was done by **[Michael Steil]**.
 
 [Button Building]: https://img.shields.io/badge/Building-5A6AB1?style=for-the-badge&logoColor=white&logo=GitBook
 [Button Website]: https://img.shields.io/badge/Website-6BA539?style=for-the-badge&logoColor=white&logo=OpenStreetMap
+[cbmsrc]: https://github.com/mist64/cbmsrc

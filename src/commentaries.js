@@ -27,7 +27,10 @@ function init() {
 	for (var i = 0; i < config.number_of_entries; i++) {
 		var key = config.storage_prefix + "column_" + i;
 		var element_name = "checkbox_" + i;
-		var checked = localStorage.getItem(key) != "hidden";
+		// a column is shown unless the visitor hid it, or, for one listed in
+		// hidden_by_default, hidden unless the visitor showed it
+		var stored = localStorage.getItem(key);
+		var checked = stored ? stored != "hidden" : !isHiddenByDefault(i);
 		document.getElementById(element_name).checked = checked;
 		hideCol(i, checked);
 	}
@@ -61,11 +64,15 @@ function hideCol(col, checked) {
 		tbl.rows[i].cells[col + config.number_of_header_columns].style.display = checked ? "" : "none";
 	}
 	var key = config.storage_prefix + "column_" + col;
-	if (checked) {
+	if (checked == !isHiddenByDefault(col)) {
 		localStorage.removeItem(key);
 	} else {
-		localStorage.setItem(key, "hidden");
+		localStorage.setItem(key, checked ? "visible" : "hidden");
 	}
+}
+
+function isHiddenByDefault(col) {
+	return (config.hidden_by_default || []).includes(col);
 }
 
 function openAll() {
