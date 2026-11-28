@@ -35,14 +35,12 @@
 # The encoding is UTF-8.
 
                                 *** BASIC START
-
 .,8000 4C 19 80 JMP $8019       Basic Kaltstart
 .,8003 4C 0A 80 JMP $800A       Basic Warmstart
 .:8006 00                       .byte $00
 .:8007 43 42 4D                 .byte 'cbm'
 
                                 *** WARMSTART
-
 .,800A 20 CC FF JSR $FFCC       (CLRCH) Ein-/Ausgabe-Kanal schließen
 .,800D 20 D8 8A JSR $8AD8       Stack initialisieren
 .,8010 85 13    STA $13         Eingabegerät gleich Tastatur
@@ -51,7 +49,6 @@
 .,8016 4C 7E 86 JMP $867E       'READY.' ausgeben
 
                                 *** KALTSTART
-
 .,8019 20 17 81 JSR $8117       Basic-Vektoren setzen
 .,801C 20 2E 80 JSR $802E       RAM initialisieren
 .,801F 20 C2 80 JSR $80C2       Einschaltmeldung ausgeben
@@ -61,12 +58,10 @@
 .,8028 D0 EC    BNE $8016       'READY.' ausgeben
 
                                 *** VEKTOREN
-
 .:802A 71 98                    .adr $9871 Gleitkomma-Integer Wandlung
 .:802C 71 94                    .adr $9471 Integer-Gleitkomma Wandlung
 
                                 *** RAM FÜR BASIC INITIALISIEREN
-
 .,802E A9 4C    LDA #$4C        JMP-Code
 .,8030 85 54    STA $54         Für Funktionen
 .,8032 8D 00 05 STA $0500       Für USR-Funktion
@@ -137,7 +132,6 @@
 .:80BF 24 22 3B                 .by $24 $22 $3b ... indirekten Speicherzugriff
 
                                 *** EINSCHALTMELDUNG
-
 .,80C2 A5 2B    LDA $2B         Zeiger für
 .,80C4 A4 2C    LDY $2C         ... Basic-Anfang
 .,80C6 20 23 89 JSR $8923       Prüft auf Platz im Speicher
@@ -160,7 +154,6 @@
 .,8102 4C 7B 8A JMP $8A7B       NEW-Befehl
 
                                 *** BASIC-VEKTOREN
-
 .:8105 86 86                    .adr $8686 Fehlerausgabe
 .:8107 12 87                    .adr $8712 READY.-Schleife
 .:8109 56 89                    .adr $8956 Zeile tokenisieren
@@ -172,7 +165,6 @@
 .:8115 8B 8C                    .adr $8c8b Token 254 ausführen
 
                                 *** BASIC-VEKTOREN ins RAM kopieren
-
 .,8117 A2 11    LDX #$11        Vektoren ins
 .,8119 BD 05 81 LDA $8105,X     ... RAM kopieren
 .,811C 9D 00 03 STA $0300,X
@@ -181,7 +173,6 @@
 .,8122 60       RTS
 
                                 *** CHRGET-ROUTINE (KOPIE)
-
                                 Die folgende Routine wird ab Adresse $0473 ins RAM kopiert
 
 .,8123 E6 3B    INC $3B
@@ -204,7 +195,6 @@
 .,8143 60       RTS
 
                                 *** ROUTINE FÜR INDIREKTEN RAM-ZUGRIFF
-
                                 Die folgende Routine wird ab Adresse $0494 ins RAM kopiert
 
 .,8144 8D 9C 04 STA $049C
@@ -217,7 +207,6 @@
 .:8152 00 00 00                 .byte $00 $00 $00 Konstante 0 für Systemvariable
 
                                 *** ADRESSEN FÜR LDA (...),Y AUS RAM
-
 .,8155 A9 43    LDA #$43        LDA (43),Y
 .,8157 D0 32    BNE $818B
 .,8159 A9 4E    LDA #$4E        LDA (4e),Y
@@ -248,7 +237,6 @@
 .,818B 4C 94 04 JMP $0494       Indirekter RAM-Zugriff
 
                                 *** KEYWÖRTER
-
 .:818E 45 4E C4                 .byte 'enD' Token 128
 .:8191 46 4F D2                 .byte 'foR' Token 129
 .:8194 4E 45 58 D4              .byte 'nexT' Token 130
@@ -379,7 +367,6 @@
 .:8382 00                       .byte 0
 
                                 *** ADRESSEN DER BASIC-ROUTINEN
-
 .:8383 D9 8C                    .adr $8cd9 Token 128 Befehl 'end'
 .:8385 C9 AD                    .adr $adc9 Token 129 Befehl 'for'
 .:8387 93 92                    .adr $9293 Token 130 Befehl 'next'
@@ -506,7 +493,6 @@
 .:846F 27 96                    .adr $9627 Token 177-179 Vergleiche 'Größer/Gleich/Kleiner'
 
                                 *** TABELLE DER FEHLER-MELDUNGEN
-
 .:8471 54 4F 4F 20 4D 41 4E 59  .byte 'too many fileS' Meldung 1
 .:8479 20 46 49 4C 45 D3
 .:847F 46 49 4C 45 20 4F 50 45  .byte 'file opeN' Meldung 2
@@ -581,7 +567,6 @@
 .:864B 42 41 44 20 44 49 53 CB  .byte 'bad disK' Meldung 36
 
                                 *** ZEIGER AUF MELDUNG SETZEN
-
 .,8653 AA       TAX             Fehlernummer ins X-Reg.
 .,8654 A0 00    LDY #$00
 .,8656 A9 71    LDA #$71        Adresse der
@@ -606,7 +591,6 @@
 .,867D 60       RTS             Zurück
 
                                 *** FEHLERMELDUNG AUSGEBEN
-
 .,867E A2 80    LDX #$80        'ready.'-Meldung ins X-Reg.
 .:8680 2C                       .byte $44
 .,8681 A2 10    LDX #$10        'out of memory'-Meldung ins X-Reg.
@@ -641,7 +625,6 @@
 .,86C2 4C DC 8B JMP $8BDC       Hauptschleife
 
                                 *** MELDUNG AUSGEBEN
-
 .,86C5 CA       DEX
 .,86C6 8A       TXA
 .,86C7 48       PHA
@@ -678,7 +661,6 @@
 .,870D 85 81    STA $81         Programm-Modus zurücksetzen
 
                                 *** READY.
-
 .,870F 6C 02 03 JMP ($0302)     READY. ($8712)
 .,8712 A2 FF    LDX #$FF        Direktmodus
 .,8714 86 3A    STX $3A         ... einschalten
@@ -699,7 +681,6 @@
 .,8739 90 4A    BCC $8785       Noch nicht vorhanden, dann $8785
 
                                 *** ZEILE LÖSCHEN
-
 .,873B A0 01    LDY #$01
 .,873D 20 D1 04 JSR $04D1       Holt Linkadresse (High)
 .,8740 85 23    STA $23         In Hilfszeiger ablegen
@@ -748,7 +729,6 @@
 .,8790 F0 8F    BEQ $8721       Ende ?, dann 'READY.' ausgeben
 
                                 *** ZEILE EINFÜGEN
-
 .,8792 18       CLC
 .,8793 A5 2D    LDA $2D         Holt Variablenanfang (Low)
 .,8795 A4 2E    LDY $2E         Holt Variablenanfang (High)
@@ -821,7 +801,6 @@
 .,8815 4C 0F 87 JMP $870F       READY.
 
                                 *** LINKADRESSEN ERZEUGEN
-
 .,8818 A5 2B    LDA $2B         Holt Programmanfang (Low)
 .,881A A4 2C    LDY $2C         Holt Programmanfang (High)
 .,881C 85 22    STA $22         Programmanfang in
@@ -861,7 +840,6 @@
 .,8859 60       RTS             ENDE
 
                                 *** EINGABESCHLEIFE
-
 .,885A A2 00    LDX #$00        Eingabezeiger gleich 0
 .,885C 20 91 A7 JSR $A791       Zeichen vom Bildschirm holen
 .,885F C9 0D    CMP #$0D        Zeilenende (RETURN) ?
@@ -874,7 +852,6 @@
 .,886E 4C 31 90 JMP $9031       Eingabepuffer abschließen
 
                                 *** SUCHEN IM BASIC-STACK
-
 .,8871 20 60 A7 JSR $A760       Stackzeiger in Suchzeiger umkopieren
 .,8874 A5 3D    LDA $3D         Holt Suchzeiger (Low)
 .,8876 C9 B0    CMP #$B0        Zeiger auf Stackanfang ?
@@ -918,7 +895,6 @@
 .,88BF 60       RTS             ENDE
 
                                 *** BLOCKTRANSPORT
-
 .,88C0 20 23 89 JSR $8923       Prüft auf Platz im Speicher
 .,88C3 85 31    STA $31         Schreibt neues Variablenende (Low)
 .,88C5 84 32    STY $32         Schreibt neues Variablenende (High)
@@ -959,7 +935,6 @@
 .:8904 60                       Uts          ENDE
 
                                 *** PLATZ IM BASIC-STACK PRÜFEN
-
 .,8905 8C F4 07 STY $07F4       Schreibt Platzbedarf in Byte
 .,8908 38       SEC
 .,8909 A5 7C    LDA $7C         Holt Basic-Stack-Pointer (Low)
@@ -977,7 +952,6 @@
 .,8922 60       RTS             ENDE
 
                                 *** PLATZ IM SPEICHER PRÜFEN
-
 .,8923 C4 34    CPY $34         Sind Akku
 .,8925 90 28    BCC $894F       ... und Y-Reg.
 .,8927 D0 04    BNE $892D       ... kleiner
@@ -1008,7 +982,6 @@
 .,8950 4C 81 86 JMP $8681       'OUT OF MEMORY ERROR' ausgeben
 
                                 *** TOKEN GENERIEREN
-
 .,8953 6C 04 03 JMP ($0304)     Token generieren ($8956)
 .,8956 A5 3B    LDA $3B         Textpointer
 .,8958 48       PHA             ... retten
@@ -1020,7 +993,6 @@
 .,8965 90 FB    BCC $8962       Wenn Zeichen gleich Ziffer, dann weiterlesen
 
                                 *** USER-TOKEN GENERIEREN
-
 .,8967 6C 0C 03 JMP ($030C)     User-Token generieren ($896a)
 .,896A 90 68    BCC $89D4       User-Keywort ?, dann User-Zeichen auf Stack
 .,896C C9 00    CMP #$00        Endmarke ?
@@ -1076,7 +1048,6 @@
 .,89D3 60       RTS             ENDE
 
                                 *** USER-TOKEN EINBAUEN
-
 .,89D4 48       PHA             User-Zeichen auf Stack
 .,89D5 88       DEY
 .,89D6 88       DEY
@@ -1091,7 +1062,6 @@
 .,89E7 4C 62 89 JMP $8962       Weitermachen
 
                                 *** ZEILENREST VORZIEHEN
-
 .,89EA 18       CLC
 .,89EB 98       TYA             Offset aus Y-Reg.
 .,89EC 65 3B    ADC $3B         Wird zum Textzeiger (Low) addiert
@@ -1108,7 +1078,6 @@
 .,8A02 60       RTS             ENDE
 
                                 *** KEYWORT SUCHEN
-
 .,8A03 A9 81    LDA #$81        Tabellenanfang ($818e)
 .,8A05 A0 8E    LDY #$8E        ... nach Akku und Y-Reg retten
 .,8A07 85 23    STA $23         Adresse in
@@ -1144,7 +1113,6 @@
 .,8A3C 60       RTS             ENDE
 
                                 *** ZEILE SUCHEN
-
 .,8A3D A5 2B    LDA $2B         Holt Programmanfang (Low)
 .,8A3F A6 2C    LDX $2C         Holt Programmanfang (High)
 .,8A41 A0 01    LDY #$01
@@ -1179,7 +1147,6 @@
 .,8A78 60       RTS             ENDE
 
                                 *** NEW
-
 .,8A79 D0 FD    BNE $8A78       Folgt Trennzeichen ?, Wenn Nein, dann Fehler
 .,8A7B A9 00    LDA #$00        Am Programmanfang
 .,8A7D A8       TAY             ... die Endmarke
@@ -1198,7 +1165,6 @@
 .,8A96 A9 00    LDA #$00        Verhindert Verzweigung
 
                                 *** CLR
-
 .,8A98 D0 52    BNE $8AEC       Folgt Trennzeichen ?, Wenn Nein, dann Fehler
 .,8A9A 20 E7 FF JSR $FFE7       (CLALL) schließt alle Kanäle
 .,8A9D A0 00    LDY #$00
@@ -1245,7 +1211,6 @@
 .:8AED 20 2C 2E 24              .byte ' ,.$' Zeichen für 'PUDEF'
 
                                 *** TEXTPOINTER INITIALISIEREN
-
 .,8AF1 18       CLC             Holt
 .,8AF2 A5 2B    LDA $2B         ... Programmanfang (Low, High)
 .,8AF4 69 FF    ADC #$FF        ... subtrahiert 1
@@ -1256,7 +1221,6 @@
 .,8AFE 60       RTS             ENDE
 
                                 *** LIST
-
 .,8AFF 20 CA AE JSR $AECA       Zeilenbereich analysieren
 .,8B02 A0 01    LDY #$01
 .,8B04 20 D1 04 JSR $04D1       Holt Linkadresse (High) (LDA($5f),Y)
@@ -1308,7 +1272,6 @@
 .,8B69 F0 50    BEQ $8BBB       Zeilenende ?, dann ENDE
 
                                 *** KEYWORT ERZEUGEN
-
 .,8B6B 6C 06 03 JMP ($0306)     Keywort erzeugen ($8b6e)
 .,8B6E 10 DF    BPL $8B4F       Kein Token ?, dann Zeichen ausgeben
 .,8B70 C9 FF    CMP #$FF        PI-Zeichen ?
@@ -1354,7 +1317,6 @@
 .,8BBB 60       RTS             ENDE
 
                                 *** RUN
-
 .,8BBC D0 06    BNE $8BC4       Wenn Zeilennummer folgt, dann $8bc4
 .,8BBE 20 20 8D JSR $8D20       PRG-Modus einsch.,AUTO und Meld.(SETMSG) aussch.
 .,8BC1 4C 93 8A JMP $8A93       Textpointer initialisieren und CLR
@@ -1365,7 +1327,6 @@
 .,8BD0 4C DC 8B JMP $8BDC       Hauptschleife
 
                                 *** HAUPTSCHLEIFE
-
 .,8BD3 6C 08 03 JMP ($0308)     Hauptschleife ($8bd6)
 .,8BD6 20 73 04 JSR $0473       CHRGET-Routine
 .,8BD9 20 25 8C JSR $8C25       Aufruf der Basic-Routinen
@@ -1461,7 +1422,6 @@
 .,8C97 4C D3 8B JMP $8BD3       Zurück zum Anfang der Hauptschleife
 
                                 *** RESTORE
-
 .,8C9A F0 15    BEQ $8CB1       Ohne Zeilennummer, dann $8cb1
 .,8C9C 20 E1 9D JSR $9DE1       Holt Zeilennummer
 .,8C9F 84 14    STY $14         Zeilennummer
@@ -1483,7 +1443,6 @@
 .,8CBF 60       RTS             ENDE
 
                                 *** STOP TRAP
-
 .,8CC0 20 E1 FF JSR $FFE1       STOP-Taste gedrückt ?
 .,8CC3 D0 FA    BNE $8CBF       Nein, dann zurück
 .,8CC5 08       PHP
@@ -1497,12 +1456,10 @@
 .,8CD4 4C 83 86 JMP $8683       'BREAK ERROR' ausgeben und ENDE
 
                                 *** STOP
-
 .,8CD7 28       PLP
 .,8CD8 B0 01    BCS $8CDB
 
                                 *** END
-
 .,8CDA 18       CLC
 .,8CDB D0 E2    BNE $8CBF
 .,8CDD 24 81    BIT $81         Prüft auf RUN-Modus
@@ -1523,7 +1480,6 @@
 .,8D00 4C 7E 86 JMP $867E       'READY.' ausgeben
 
                                 *** CONT
-
 .,8D03 D0 BA    BNE $8CBF       Kein Trennzeichen ?, dann ENDE
 .,8D05 A2 1A    LDX #$1A        Holt Fehlernummer 26 ('CAN'T CONTINUE')
 .,8D07 AC 5C 02 LDY $025C       CONT-Sperre gesetzt ?
@@ -1544,7 +1500,6 @@
 .,8D29 4C 90 FF JMP $FF90       (SETMSG) Meldung abschalten
 
                                 *** GOSUB
-
 .,8D2C A0 05    LDY #$05        Schafft Platz für 5 Byte
 .,8D2E 20 05 89 JSR $8905       ... im Basic-Stack
 .,8D31 88       DEY             Schreibt
@@ -1565,7 +1520,6 @@
 .,8D4A 20 79 04 JSR $0479       CHRGOT-Routine
 
                                 *** GOTO
-
 .,8D4D 20 3E 8E JSR $8E3E       Holt Zeilennummer
 .,8D50 20 C1 8D JSR $8DC1       Y-Reg. gleich Offset zum Zeilenende
 .,8D53 38       SEC
@@ -1596,7 +1550,6 @@
 .,8D82 60       RTS             ENDE
 
                                 *** RETURN
-
 .,8D83 A9 8D    LDA #$8D        Holt 'GOSUB'-Token
 .,8D85 85 02    STA $02         Zur Suche im Stack zwischenspeichern
 .,8D87 20 71 88 JSR $8871       Sucht nach 'GOSUB'-Token im Stack
@@ -1621,7 +1574,6 @@
 .,8DAE 85 39    STA $39         ... her
 
                                 *** DATA
-
 .,8DB0 20 BE 8D JSR $8DBE       Y-Reg. gleich Offset zum Trennzeichen
 .,8DB3 98       TYA             Offset in Akku
 .,8DB4 18       CLC             Programmzeiger
@@ -1632,7 +1584,6 @@
 .,8DBD 60       RTS             ENDE
 
                                 *** Y-Reg. gleich Offset zum Trennzeichen
-
 .,8DBE A2 3A    LDX #$3A        Holt Trennzeichen (:)
 .:8DC0 2C                       .byte $2c
 .,8DC1 A2 00    LDX #$00        Holt Zeilenendemarke
@@ -1653,7 +1604,6 @@
 .,8DDF F0 E8    BEQ $8DC9       Sonst Trennzeichen ignorieren
 
                                 *** IF
-
 .,8DE1 20 2C 93 JSR $932C       (FRMEVL) Ausdruck auswerten
 .,8DE4 20 79 04 JSR $0479       CHRGOT-Routine
 .,8DE7 C9 89    CMP #$89        'GOTO'-Token ?
@@ -1673,7 +1623,6 @@
 .,8E08 4C 10 8E JMP $8E10       Sprung nach $8e10
 
                                 *** REM, ELSE
-
 .,8E0B 20 C1 8D JSR $8DC1       Textpointer auf Zeilenende setzen
 .,8E0E F0 A3    BEQ $8DB3       Springt immer nach $8db3
 .,8E10 20 79 04 JSR $0479       CHRGOT-Routine
@@ -1682,7 +1631,6 @@
 .,8E18 4C 25 8C JMP $8C25       Routinenaufruf (in Hauptschleife)
 
                                 *** ON
-
 .,8E1B 20 84 9D JSR $9D84       Numerischen Ausdruck auswerten
 .,8E1E 48       PHA             Holt nächstes Zeichen
 .,8E1F C9 8D    CMP #$8D        'GOSUB'-Token ?
@@ -1702,7 +1650,6 @@
 .,8E3D 60       RTS             ENDE
 
                                 *** Zeilennummer in Adreßformat wandeln
-
 .,8E3E A2 00    LDX #$00
 .,8E40 86 08    STX $08         Flag für 'Zeilennummer vorhanden' initialis.
 .,8E42 86 14    STX $14         Zeilennummer
@@ -1736,7 +1683,6 @@
 .,8E79 4C 46 8E JMP $8E46       Zurück zum Anfang
 
                                 *** LET
-
 .,8E7C 20 A5 96 JSR $96A5       Variable suchen oder anlegen
 .,8E7F 85 49    STA $49         Schreibt
 .,8E81 84 4A    STY $4A         ... Variablenzeiger
@@ -1765,14 +1711,12 @@
 .,8EAD 4C 55 A2 JMP $A255       FAC in Variable übertragen
 
                                 *** Stringzuweisung N$ = A$
-
 .,8EB0 68       PLA
 .,8EB1 A4 4A    LDY $4A         Holt Zeiger (High) von N$
 .,8EB3 C0 04    CPY #$04        Deskriptor in Page 4 ?
 .,8EB5 D0 72    BNE $8F29       Nein, dann $8f29
 
                                 *** Stringzuweisung an TI$
-
 .,8EB7 20 4E 9C JSR $9C4E       (FRESTR)
 .,8EBA C9 06    CMP #$06        Stringlänge gleich 6 ?
 .,8EBC D0 3E    BNE $8EFC       Nein, dann 'ILLEGAL QUANTITY ERROR'
@@ -1809,7 +1753,6 @@
 .,8F01 4C 0A A4 JMP $A40A       Ergebnis nach FAC und ARG
 
                                 *** N$ gleich A$
-
 .,8F04 68       PLA             Holt Adresse (High) nach A$
 .,8F05 C8       INY
 .,8F06 C5 34    CMP $34         Vergleich mit Stringbereich-Anfang (High)
@@ -1843,7 +1786,6 @@
 .,8F3F 68       PLA             Stack bereinigen
 
                                 *** String kopieren
-
 .,8F40 A0 00    LDY #$00
 .,8F42 20 DC 04 JSR $04DC       Holt Länge von A$ (LDA($64),Y)
 .,8F45 20 54 9B JSR $9B54       Reserviert Platz
@@ -1891,7 +1833,6 @@
 .,8F9B 60       RTS             ENDE
 
                                 *** String auf R-Zeiger prüfen
-
 .,8F9C A0 00    LDY #$00
 .,8F9E 20 B0 04 JSR $04B0       Holt Stringlänge (LDA($22),Y)
 .,8FA1 48       PHA             Auf Stack legen
@@ -1932,12 +1873,10 @@
 .,8FDF 60       RTS             ENDE
 
                                 *** PRINT#
-
 .,8FE0 20 E6 8F JSR $8FE6       CMD-Befehl
 .,8FE3 4C FE 90 JMP $90FE       (CLRCH) Ein-/Ausgabe-Kanal schließen
 
                                 *** CMD
-
 .,8FE6 20 84 9D JSR $9D84       Holt logische Adresse
 .,8FE9 F0 05    BEQ $8FF0       Folgt Trennzeichen ?, dann $8ff0
 .,8FEB A9 2C    LDA #$2C        Holt Komma (,)
@@ -1951,7 +1890,6 @@
 .,8FFD 20 79 04 JSR $0479       CHRGOT
 
                                 *** PRINT
-
 .,9000 F0 3C    BEQ $903E       Folgt Trennzeichen ?, dann $903e
 .,9002 C9 FB    CMP #$FB        'USING'-Token
 .,9004 D0 03    BNE $9009       Nein, dann $9009
@@ -1976,7 +1914,6 @@
 .,902F D0 CC    BNE $8FFD       Springt immer nach $8ffd
 
                                 *** Eingabepuffer abschließen
-
 .,9031 A9 00    LDA #$00        Holt Endmarke
 .,9033 9D 00 02 STA $0200,X     Schreibt Endmarke in Puffer
 .,9036 A2 FF    LDX #$FF        Pufferadresse -1
@@ -1993,7 +1930,6 @@
 .,904E 60       RTS             ENDE
 
                                 *** 10'er TAB
-
 .,904F 38       SEC
 .,9050 20 F0 FF JSR $FFF0       (PLOT) Holt Cursorspalte nach Y-Reg.
 .,9053 98       TYA             Von Cursorspalte (Y-Reg.)
@@ -2005,7 +1941,6 @@
 .,905D D0 16    BNE $9075       Springt immer nach $9075
 
                                 *** TAB(, SPC(
-
 .,905F 08       PHP             TAB( : Carry=1; SPC( :Carry=0
 .,9060 38       SEC
 .,9061 20 F0 FF JSR $FFF0       (PLOT) Holt Cursorspalte nach Y-Reg.
@@ -2029,7 +1964,6 @@
 .,9086 D0 EF    BNE $9077       Springt immer nach $9077
 
                                 *** String ausgeben
-
 .,9088 20 74 9B JSR $9B74       String übernehmen
 .,908B 20 4E 9C JSR $9C4E       (FRESTR)
 .,908E AA       TAX             Stringlänge nach X-Reg.
@@ -2046,7 +1980,6 @@
 .,90A3 4C 92 90 JMP $9092       Holt nächstes Zeichen
 
                                 *** Zeichenausgabe
-
 .,90A6 A5 13    LDA $13         Holt Ein-/Ausgabe-Kanal
 .,90A8 F0 03    BEQ $90AD       Eingabegerät gleich Tastatur ?, dann $90ad
 .,90AA A9 20    LDA #$20        Holt Leerzeichen (an Peripherie)
@@ -2059,7 +1992,6 @@
 .,90B7 60       RTS             ENDE
 
                                 *** GET
-
 .,90B8 20 86 9A JSR $9A86       GET im Direktmodus ?, dann Fehler
 .,90BB 85 80    STA $80         Nachfolgendes Zeichen zwischenspeichern
 .,90BD C9 23    CMP #$23        '#'-Zeichen ?
@@ -2085,7 +2017,6 @@
 .,90ED 60       RTS             ENDE
 
                                 *** INPUT#
-
 .,90EE 20 84 9D JSR $9D84       (GETBYT) Holt logische Adresse
 .,90F1 A9 2C    LDA #$2C        Holt Komma (,)
 .,90F3 20 93 94 JSR $9493       Auswertung
@@ -2099,7 +2030,6 @@
 .,9107 60       RTS             ENDE
 
                                 *** INPUT
-
 .,9108 C9 22    CMP #$22        Folgt Anführungszeichen (") ?
 .,910A D0 0B    BNE $9117       Nein, dann $9117
 .,910C 20 4E 94 JSR $944E       Übernimmt Fragestring
@@ -2130,7 +2060,6 @@
 .,914C 4C 5A 88 JMP $885A       Sprung zur Eingabeschleife
 
                                 *** READ
-
 .,914F A6 41    LDX $41         Holt Adresse des
 .,9151 A4 42    LDY $42         ... aktuellen Data-Elementes
 .,9153 A9 98    LDA #$98        Holt Flag-Wert für 'READ'
@@ -2277,7 +2206,6 @@
 .,9293 60       RTS             ENDE
 
                                 *** NEXT
-
 .,9294 D0 13    BNE $92A9       Folgt Variablenname ?, dann $92a9
 .,9296 A0 FF    LDY #$FF        Setzt Flag für 'Kein Variablenname'
 .,9298 D0 14    BNE $92AE       Springt immer nach $92ae
@@ -2348,16 +2276,13 @@
 .,9313 60       RTS             ENDE
 
                                 *** FRMNUM
-
 .,9314 20 2C 93 JSR $932C       Ausdruck auswerten
 
                                 *** CHKNUM
-
 .,9317 18       CLC             Prüft ob
 .,9318 90 01    BCC $931B       ... numerisch
 
                                 *** CHKSTR
-
 .,931A 38       SEC             Prüft ob String-Flag
 .,931B 24 0D    BIT $0D         ... gesetzt ist
 .,931D 30 03    BMI $9322       Ja, dann $9322
@@ -2370,7 +2295,6 @@
 .,9329 4C 83 86 JMP $8683       Fehlerausgabe
 
                                 *** FRMEVL
-
 .,932C A6 3B    LDX $3B         Textpointer
 .,932E D0 02    BNE $9332       ... initialisieren
 .,9330 C6 3C    DEC $3C
@@ -2498,7 +2422,6 @@
 .,9413 60       RTS             ENDE
 
                                 *** EVAL
-
 .,9414 6C 0A 03 JMP ($030A)     Eval ($9417)
 .,9417 A9 00    LDA #$00        Löscht
 .,9419 85 0D    STA $0D         ... String-Flag
@@ -2536,7 +2459,6 @@
 .,9463 D0 43    BNE $94A8       Springt immer nach $94a8
 
                                 *** NOT
-
 .,9465 20 86 98 JSR $9886       Integer-Gleitkomma-Wandlung
 .,9468 A5 65    LDA $65         Integer-Zahl
 .,946A 49 FF    EOR #$FF        ... in
@@ -2553,7 +2475,6 @@
 .,9482 4C 99 95 JMP $9599       Funktion auswerten
 
                                 *** KLAMMERTERM AUSWERTEN
-
 .,9485 20 8E 94 JSR $948E       Prüft auf 'Klammer auf'
 .,9488 20 2C 93 JSR $932C       (FRMEVL) Ausdruck auswerten
 .,948B A9 29    LDA #$29        Holt 'Klammer zu'
@@ -2562,7 +2483,6 @@
 .:9490 2C                       .byte $2c
 
                                 *** CHKCOM
-
 .,9491 A9 2C    LDA #$2C        Holt 'Komma'
 .,9493 A0 00    LDY #$00
 .,9495 85 78    STA $78         Zeichencode zwischenspeichern
@@ -2578,7 +2498,6 @@
 .,94AA 4C 88 93 JMP $9388       Zurück zur Auswertung
 
                                 *** VARIABLE AUSWERTEN
-
 .,94AD 20 A5 96 JSR $96A5       Variable suchen oder anlegen
 .,94B0 85 64    STA $64         Schreibt
 .,94B2 84 65    STY $65         ... Variablenzeiger
@@ -2692,7 +2611,6 @@
 .,9596 4C 1F A2 JMP $A21F       Wert der Variablen nach FAC
 
                                 *** FUNKTION AUSWERTEN
-
 .,9599 C9 D5    CMP #$D5        Token größer 212 ($d4) ?
 .,959B B0 58    BCS $95F5       Ja, dann keine Funktion
 .,959D C9 CB    CMP #$CB        Token ungleich 203 ? ($cb)
@@ -2744,12 +2662,10 @@
 .,95F5 4C A1 94 JMP $94A1       'SYNTAX ERROR' ausgeben
 
                                 *** OR
-
 .,95F8 A0 FF    LDY #$FF
 .:95FA 2C                       .byte $2c
 
                                 *** AND
-
 .,95FB A0 00    LDY #$00        Eingabepuffer
 .,95FD 84 0B    STY $0B         ... initialisieren
 .,95FF 20 86 98 JSR $9886       Gleitkomma-Integer-Wandlung
@@ -2773,7 +2689,6 @@
 .,9625 4C 71 94 JMP $9471       Integer-Gleitkomma-Wandlung
 
                                 *** ZAHLENVERGLEICH
-
 .,9628 20 1B 93 JSR $931B       Prüft Variablentyp
 .,962B B0 13    BCS $9640       String ?, dann $9640
 .,962D A5 6E    LDA $6E         Holt
@@ -2787,7 +2702,6 @@
 .,963D 4C 73 96 JMP $9673       Bringt Wahrheitswert nach FAC
 
                                 *** STRINGVERGLEICH
-
 .,9640 A9 00    LDA #$00        String-Flag
 .,9642 85 0D    STA $0D         ... initialisieren
 .,9644 C6 4D    DEC $4D         Akku für Vergleichssymbole um 1 veringern
@@ -2837,11 +2751,9 @@
 .,9695 4C C1 A2 JMP $A2C1       Byte-Gleitkomma-Wandlung
 
                                 *** VARIABLEN-VERWALTUNG
-
 .,9698 20 91 94 JSR $9491       (CHKCOM) Prüft auf Komma
 
                                 *** DIM
-
 .,969B AA       TAX
 .,969C 20 AA 96 JSR $96AA       Dimensioniert Variable
 .,969F 20 79 04 JSR $0479       CHRGOT-Routine
@@ -2849,7 +2761,6 @@
 .,96A4 60       RTS             ENDE
 
                                 *** VARIABLE SUCHEN ODER ANLEGEN
-
 .,96A5 A2 00    LDX #$00
 .,96A7 20 79 04 JSR $0479       CHRGOT-Routine
 .,96AA 86 0C    STX $0C         Setzt DIM-Flag zurück
@@ -3105,7 +3016,6 @@
 .,9898 4C 27 A3 JMP $A327       'ILLEGAL QUANTITY ERROR' ausgeben
 
                                 *** ARRAY-VERWALTUNG
-
 .,989B A5 0C    LDA $0C         Holt DIM-Flag
 .,989D 05 0E    ORA $0E         Verknüpft mit INTEGER-Flag
 .,989F 48       PHA
@@ -3291,7 +3201,6 @@
 .,99EE 4C 81 86 JMP $8681       'OUT OF MEMORY ERROR' ausgeben
 
                                 *** FELDELEMENT SUCHEN
-
 .,99F1 C8       INY
 .,99F2 A5 72    LDA $72         Holt
 .,99F4 05 71    ORA $71         ... Multiplizierregister
@@ -3330,7 +3239,6 @@
 .,9A2E 60       RTS             ENDE
 
                                 *** MULTIPLIZIERROUTINE
-
 .,9A2F 84 22    STY $22         Y zwischenspeichern
 .,9A31 20 D1 04 JSR $04D1       Holt Zeichen (LDA($5f),Y)
 .,9A34 85 28    STA $28         Im Bereich für Multiplikation ablegen
@@ -3364,7 +3272,6 @@
 .,9A61 60       RTS             ENDE
 
                                 *** FRE
-
 .,9A62 A5 0D    LDA $0D         Holt String-Flag
 .,9A64 F0 03    BEQ $9A69       Keine Stringvariable ?, dann $9a69
 .,9A66 20 4E 9C JSR $9C4E       (FRESTR)
@@ -3380,14 +3287,12 @@
 .,9A7A 4C CE A2 JMP $A2CE       Erzeugt Gleitkomma-Zahl in FAC
 
                                 *** POS
-
 .,9A7D 38       SEC
 .,9A7E 20 F0 FF JSR $FFF0       (PLOT) Holt Cursor-Spalte ins Y-Reg.
 .,9A81 A9 00    LDA #$00        High-Byte gleich 0
 .,9A83 4C 71 94 JMP $9471       Akku, Y-Reg. als Gleitkomma-Zahl nach FAC
 
                                 *** Prüft auf Direktmodus
-
 .,9A86 24 81    BIT $81         RUN-Modus ?
 .,9A88 30 A4    BMI $9A2E       Ja, dann ENDE
 .,9A8A A2 15    LDX #$15        Holt Fehlernummer 21 ('ILLEGAL DIRECT')
@@ -3396,7 +3301,6 @@
 .,9A8F 4C 83 86 JMP $8683       Fehlerausgabe
 
                                 *** Akku, Y-Reg. nach FAC
-
 .,9A92 A2 00    LDX #$00        String-Flag
 .,9A94 86 0D    STX $0D         ... initialisieren
 .,9A96 85 62    STA $62         Akku nach FAC
@@ -3405,7 +3309,6 @@
 .,9A9C 60       RTS             ENDE
 
                                 *** DEF
-
 .,9A9D 20 CB 9A JSR $9ACB       Prüft FN-Namen und setzt Zeiger
 .,9AA0 20 86 9A JSR $9A86       Wenn Direktmodus, dann Fehler
 .,9AA3 20 8E 94 JSR $948E       Prüft ob Klammer auf '(' folgt
@@ -3429,7 +3332,6 @@
 .,9AC8 4C 3E 9B JMP $9B3E       Alten Wert der FN-Variable wiederherstellen
 
                                 *** FN
-
 .,9ACB A9 A5    LDA #$A5        Holt FN-Token
 .,9ACD 20 93 94 JSR $9493       Auswertung
 .,9AD0 09 80    ORA #$80        Sperrt
@@ -3507,7 +3409,6 @@
 .,9B53 60       RTS             ENDE
 
                                 *** STRING-PLATZRESERVIERUNG
-
 .,9B54 A6 64    LDX $64         Zeiger
 .,9B56 A4 65    LDY $65         ... auf
 .,9B58 86 50    STX $50         ... Stringdeskriptor
@@ -3519,7 +3420,6 @@
 .,9B65 60       RTS             ENDE
 
                                 *** STR$
-
 .,9B66 20 17 93 JSR $9317       (CHKNUM) Prüft ob numerisch
 .,9B69 A0 00    LDY #$00
 .,9B6B 20 71 A4 JSR $A471       Gleitkomma in Zahlenstring wandeln
@@ -3529,7 +3429,6 @@
 .,9B72 A0 00    LDY #$00        ... von Zahlenstring-Puffer
 
                                 *** STRING-ÜBERNAHME
-
 .,9B74 A2 22    LDX #$22        Holt Anführungszeichen (")
 .,9B76 86 07    STX $07         Zwischen-
 .,9B78 86 08    STX $08         ... speichern
@@ -3563,7 +3462,6 @@
 .,9BAD 20 2C 9C JSR $9C2C       String in Bereich kopieren
 
                                 *** DESKRIPTOR IN STRING-STACK
-
 .,9BB0 A6 16    LDX $16         Holt Zeiger auf temporären String-Stack
 .,9BB2 E0 22    CPX #$22        String-Stack voll ?
 .,9BB4 D0 05    BNE $9BBB       Nein, dann $9bbb
@@ -3589,7 +3487,6 @@
 .,9BD9 60       RTS             ENDE
 
                                 *** STRING-VERKETTUNG
-
 .,9BDA A5 65    LDA $65         Legt Zeiger auf
 .,9BDC 48       PHA             ... Deskriptor des 1. Strings
 .,9BDD A5 64    LDA $64         ... auf
@@ -3621,7 +3518,6 @@
 .,9C18 4C 46 93 JMP $9346       Zurück zur Auswertung
 
                                 *** STRING-KOPIERROUTINE
-
 .,9C1B A0 00    LDY #$00
 .,9C1D 20 C6 04 JSR $04C6       Holt Stringlänge (LDA($6f),Y)
 .,9C20 48       PHA             Legt auf Stack
@@ -3651,7 +3547,6 @@
 .,9C47 60       RTS             ENDE
 
                                 *** FRESTR
-
 .,9C48 20 2C 93 JSR $932C       (FRMEVL) Ausdruck auswerten
 .,9C4B 20 1A 93 JSR $931A       (CHKSTR) Prüft auf String
 .,9C4E A5 64    LDA $64         Holt
@@ -3718,7 +3613,6 @@
 .,9CBA 60       RTS             ENDE
 
                                 *** CHR$
-
 .,9CBB 20 87 9D JSR $9D87       (GETBYT) Byte übernehmen
 .,9CBE 8A       TXA             ... und auf
 .,9CBF 48       PHA             ... Stack legen
@@ -3732,7 +3626,6 @@
 .,9CCC 4C B0 9B JMP $9BB0       Deskriptor in String-Stack
 
                                 *** LEFT$
-
 .,9CCF 20 46 9D JSR $9D46       Holt Stringadresse und Parameter vom Stack
 .,9CD2 48       PHA             Left$-Parameter merken
 .,9CD3 20 81 81 JSR $8181       Holt Stringlänge (LDA($50),Y)
@@ -3764,7 +3657,6 @@
 .,9D00 4C B0 9B JMP $9BB0       Deskriptor in String-Stack
 
                                 *** RIGHT$
-
 .,9D03 20 46 9D JSR $9D46       Holt Stringadresse und Parameter vom Stack
 .,9D06 48       PHA             Right$-Parameter merken
 .,9D07 20 81 81 JSR $8181       Holt Stringlänge (LDA($50),Y)
@@ -3776,7 +3668,6 @@
 .,9D12 4C DC 9C JMP $9CDC       Weiter bei Left$
 
                                 *** MID$
-
 .,9D15 A9 FF    LDA #$FF
 .,9D17 85 65    STA $65
 .,9D19 20 79 04 JSR $0479       CHRGET-Routine
@@ -3824,7 +3715,6 @@
 .,9D60 60       RTS             ENDE
 
                                 *** LEN
-
 .,9D61 20 67 9D JSR $9D67       (FRESTR) und String-Flag zurücksetzen
 .,9D64 4C 81 9A JMP $9A81       Schreibt Byte nach FAC
 .,9D67 20 4B 9C JSR $9C4B       (FRESTR)
@@ -3834,7 +3724,6 @@
 .,9D6F 60       RTS             ENDE
 
                                 *** ASC
-
 .,9D70 20 67 9D JSR $9D67       (FRESTR) und String-Flag zurücksetzen
 .,9D73 F0 06    BEQ $9D7B       Stringlänge gleich 0 ?, dann $9d7b
 .,9D75 A0 00    LDY #$00
@@ -3844,7 +3733,6 @@
 .,9D7E 4C 1C 99 JMP $991C       'ILLEGAL QUANTITY ERROR' ausgeben
 
                                 *** GETBYT
-
 .,9D81 20 73 04 JSR $0473       CHRGET-Routine
 .,9D84 20 14 93 JSR $9314       (FRMNUM) Numerischen Ausdruck auswerten
 .,9D87 20 7F 98 JSR $987F       Gleitkomma-Integer-Wandlung; Fehler wenn neg.
@@ -3854,7 +3742,6 @@
 .,9D90 4C 79 04 JMP $0479       CHRGET-Routine
 
                                 *** VAL
-
 .,9D93 20 67 9D JSR $9D67       (FRESTR) und String-Flag zurücksetzen
 .,9D96 F0 37    BEQ $9DCF       Stringlänge gleich 0 ?, dann $9dcf
 .,9D98 A6 3B    LDX $3B         Holt
@@ -3889,14 +3776,12 @@
 .,9DCF 4C 2B 9F JMP $9F2B       FAC löschen
 
                                 *** FRMNUM, GETADR, CHKCOM und GETBYT
-
 .,9DD2 20 14 93 JSR $9314       (FRMNUM) Numerischen Ausdruck auswerten
 .,9DD5 20 E4 9D JSR $9DE4       (GETADR)
 .,9DD8 20 91 94 JSR $9491       (CHKCOM) Prüft ob Komma folgt
 .,9DDB 4C 84 9D JMP $9D84       (GETBYT)
 
                                 *** GETADR
-
 .,9DDE 20 91 94 JSR $9491       (CHKCOM) Prüft ob Komma folgt
 .,9DE1 20 14 93 JSR $9314       (FRMNUM) Numerischen Ausdruck auswerten
 .,9DE4 A5 66    LDA $66         Holt Vorzeichen von FAC
@@ -3912,7 +3797,6 @@
 .,9DF9 60       RTS             ENDE
 
                                 *** PEEK
-
 .,9DFA A5 15    LDA $15         Rettet
 .,9DFC 48       PHA             ... Adresse
 .,9DFD A5 14    LDA $14         ... auf
@@ -3928,7 +3812,6 @@
 .,9E0F 4C 81 9A JMP $9A81       Schreibt Byte nach FAC
 
                                 *** POKE
-
 .,9E12 20 D2 9D JSR $9DD2       FRMNUM, GETADR, CHKCOM und GETBYT
 .,9E15 8A       TXA             Byte
 .,9E16 A0 00    LDY #$00        ... an POKE-Adresse
@@ -3936,7 +3819,6 @@
 .,9E1A 60       RTS             ENDE
 
                                 *** DEC
-
 .,9E1B 20 67 9D JSR $9D67       (FRESTR) und String-Flag initialisieren
 .,9E1E 85 24    STA $24         Schreibt Stringlänge
 .,9E20 A0 00    LDY #$00        Zeiger in String initialisieren
@@ -3980,7 +3862,6 @@
 .,9E67 4C 1C 99 JMP $991C       'ILLEGAL QUANTITY ERROR' ausgeben
 
                                 *** WAIT
-
 .,9E6A 20 D2 9D JSR $9DD2       FRMNUM, GETADR, CHKCOM und GETBYT
 .,9E6D 86 49    STX $49         Speichert 1. Byte
 .,9E6F A2 00    LDX #$00
@@ -3996,7 +3877,6 @@
 .,9E86 60       RTS             ENDE
 
                                 *** FAC := ARG - FAC
-
 .,9E87 A5 66    LDA $66         Holt Vorzeichen von FAC
 .,9E89 49 FF    EOR #$FF        Vorzeichen invertieren
 .,9E8B 85 66    STA $66         Vorzeichen zurückschreiben
@@ -4006,16 +3886,13 @@
 .,9E93 4C 9E 9E JMP $9E9E       FAC := ARG + FAC
 
                                 *** EXPONENT VON FAC := EXPONENT VON ARG
-
 .,9E96 20 CD 9F JSR $9FCD       Vergleicht Exponenten
 .,9E99 90 3C    BCC $9ED7       Springt immer nach $9ed7
 
                                 *** FAC := VARIABLE + FAC
-
 .,9E9B 20 07 A1 JSR $A107       Variable in Adresse (Akku, Y-Reg) nach ARG
 
                                 *** FAC := ARG + FAC
-
 .,9E9E D0 03    BNE $9EA3       Wenn FAC ungleich 0, dann $9ea3
 .,9EA0 4C 81 A2 JMP $A281       FAC := ARG
 .,9EA3 A6 70    LDX $70         Holt niederwertige Stelle von FAC
@@ -4159,7 +4036,6 @@
 .,9FB4 4C 83 86 JMP $8683       Fehlermeldung ausgeben
 
                                 *** REGISTER NACH RECHTS VERSCHIEBEN
-
 .,9FB7 A2 25    LDX #$25        Holt Offset-Zeiger für Register
 .,9FB9 B4 04    LDY $04,X       Register um 1 Byte nach rechts verschieben...
 .,9FBB 84 70    STY $70
@@ -4193,7 +4069,6 @@
 .,9FEF 60       RTS             Sonst ENDE
 
                                 *** KONSTANTEN
-
 .:9FF0 81 00 00 00 00           .byte $81 $00 $00 $00 $00 1
 .:9FF5 03                       .byte $03 Polynomgrad
 .:9FF6 7F 5E 56 CB 79           .byte $7f $5e $56 $cb $79 0.434255942
@@ -4206,7 +4081,6 @@
 .:A019 80 31 72 17 F8           .byte $80 $31 $72 $17 $f8 0.693147181 (ln 2)
 
                                 *** LOG
-
 .,A01E 20 B0 A2 JSR $A2B0       Ermittelt Vorzeichen
 .,A021 F0 02    BEQ $A025       Wenn FAC gleich 0, dann Fehler
 .,A023 10 03    BPL $A028       Sonst keine Fehlermeldung
@@ -4239,28 +4113,23 @@
 .,A05F 4C 7B A0 JMP $A07B       FAC := FAC * ARG
 
                                 *** FAC := FAC + 0.5
-
 .,A062 A9 A3    LDA #$A3        Setzt Zeiger auf
 .,A064 A0 A5    LDY #$A5        ... Konstante 0.5
 .,A066 20 DC A0 JSR $A0DC       Schreibt Konstante (0.5) nach ARG
 .,A069 4C 9E 9E JMP $9E9E       FAC := ARG + FAC
 
                                 *** FAC := KONSTANTE - FAC
-
 .,A06C 20 DC A0 JSR $A0DC       Holt Konstante (Akku, Y-Reg) aus ROM nach ARG
 .,A06F 4C 87 9E JMP $9E87       FAC := ARG - FAC
 
                                 *** FAC := KONSTANTE / FAC
-
 .,A072 20 DC A0 JSR $A0DC       Holt Konstante (Akku, Y-Reg) aus ROM nach ARG
 .,A075 4C 97 A1 JMP $A197       FAC := ARG / FAC
 
                                 *** FAC := VARIABLE * FAC
-
 .,A078 20 07 A1 JSR $A107       Variable von (Akku, Y-Reg) in RAM nach ARG
 
                                 *** FAC := ARG * FAC
-
 .,A07B D0 03    BNE $A080       FAC ungleich 0 ?, dann $a080
 .,A07D 4C DB A0 JMP $A0DB       Sonst ENDE
 .,A080 20 37 A1 JSR $A137       Berechnet Exponent
@@ -4284,7 +4153,6 @@
 .,A0AB 4C B7 9F JMP $9FB7       Funktionsergebnis nach rechts schieben
 
                                 *** MULTIPLIKATION
-
 .,A0AE 4A       LSR             Für jedes im Akku
 .,A0AF 09 80    ORA #$80        ... gesetzte Bit
 .,A0B1 A8       TAY             ... wird ARG zum
@@ -4313,7 +4181,6 @@
 .,A0DB 60       RTS             ENDE
 
                                 *** (AKKU, Y-REG) AUS ROM NACH ARG
-
 .,A0DC 85 22    STA $22         Speichert Quelladresse
 .,A0DE 84 23    STY $23         ... in Hilfszeiger
 .,A0E0 A0 04    LDY #$04        Kopiert Konstante nach ARG...
@@ -4340,7 +4207,6 @@
 .,A106 60       RTS             ENDE
 
                                 *** (AKKU, Y-REG) AUS RAM NACH ARG
-
 .,A107 85 22    STA $22         Speichert Quelladresse
 .,A109 84 23    STY $23         ... in Hilfszeiger
 .,A10B A0 04    LDY #$04        Kopiert Variable nach ARG...
@@ -4367,7 +4233,6 @@
 .,A136 60       RTS             ENDE
 
                                 *** EXPONENTEN ADDIEREN
-
 .,A137 A5 69    LDA $69         Exponent von ARG gleich 0 ?
 .,A139 F0 1F    BEQ $A15A       Ja, dann $a15a
 .,A13B 18       CLC
@@ -4393,7 +4258,6 @@
 .,A15F 4C B2 9F JMP $9FB2       'OVERFLOW ERROR' ausgeben
 
                                 *** FAC := FAC * 10
-
 .,A162 20 91 A2 JSR $A291       ARG := FAC
 .,A165 AA       TAX             Exponent von FAC gleich 0 ?
 .,A166 F0 10    BEQ $A178       Ja, dann FAC := 0
@@ -4411,7 +4275,6 @@
 .,A180 4C 83 86 JMP $8683       Fehlerausgabe
 
                                 *** FAC := FAC / 10
-
 .,A183 20 91 A2 JSR $A291       FAC runden und ARG := FAC
 .,A186 A9 79    LDA #$79        Setzt Zeiger auf
 .,A188 A0 A1    LDY #$A1        ... Gleitkomma-Konstante 10
@@ -4421,7 +4284,6 @@
 .,A191 4C 97 A1 JMP $A197       FAC := ARG / FAC
 
                                 *** FAC := ARG / FAC
-
 .,A194 20 07 A1 JSR $A107       (Akku, Y-Reg. aus RAM nach ARG
 .,A197 F0 E5    BEQ $A17E       Wenn FAC gleich 0, dann $a17e
 .,A199 20 A0 A2 JSR $A2A0       Rundet FAC
@@ -4498,7 +4360,6 @@
 .,A21C 4C 0B 9F JMP $9F0B       FAC linksbündig normalisieren
 
                                 *** FAC := (Akku, Y-Reg)
-
 .,A21F 18       CLC             Carry=0 ist Flag für "Laden aus RAM"
 .:A220 24                       .byte $24
 .,A221 38       SEC             Carry=1 ist Flag für "Laden aus ROM"
@@ -4525,7 +4386,6 @@
 .,A24B 60       RTS             ENDE
 
                                 *** FAC IN SPEICHER KOPIEREN
-
 .,A24C A2 5C    LDX #$5C        Zielbereich $5c-$60
 .:A24E 2C                       .byte $2c
 .,A24F A2 57    LDX #$57        Zielbereich $57-$5b
@@ -4557,7 +4417,6 @@
 .,A280 60       RTS             ENDE
 
                                 *** FAC := ARG
-
 .,A281 A5 6E    LDA $6E         Kopiert
 .,A283 85 66    STA $66         ... Vorzeichen
 .,A285 A2 05    LDX #$05        Kopiert
@@ -4569,7 +4428,6 @@
 .,A290 60       RTS             ENDE
 
                                 *** ARG := FAC
-
 .,A291 20 A0 A2 JSR $A2A0       FAC runden
 .,A294 A2 06    LDX #$06        FAC
 .,A296 B5 60    LDA $60,X       ... nach
@@ -4580,7 +4438,6 @@
 .,A29F 60       RTS             ENDE
 
                                 *** FAC RUNDEN
-
 .,A2A0 A5 61    LDA $61         FAC gleich 0 ?
 .,A2A2 F0 FB    BEQ $A29F       Ja, dann fertig
 .,A2A4 06 70    ASL $70         Niederwertige Stelle um 1 Bit nach links versch.
@@ -4590,7 +4447,6 @@
 .,A2AD 4C 6C 9F JMP $9F6C       FAC normalisieren
 
                                 *** VORZEICHEN ERMITTELN
-
 .,A2B0 A5 61    LDA $61         FAC gleich 0 ?
 .,A2B2 F0 09    BEQ $A2BD       Ja, dann fertig
 .,A2B4 A5 66    LDA $66         Holt Vorzeichenbyte
@@ -4601,7 +4457,6 @@
 .,A2BD 60       RTS             ENDE
 
                                 *** SGN
-
 .,A2BE 20 B0 A2 JSR $A2B0       Vorzeichen ermitteln
 .,A2C1 85 62    STA $62         1. Stelle gleich 0,1 oder 255 (je nach Vorzeichen)
 .,A2C3 A9 00    LDA #$00
@@ -4619,12 +4474,10 @@
 .,A2DA 4C 06 9F JMP $9F06       Mantisse negieren, wenn Carry=0; sonst normalis.
 
                                 *** ABS
-
 .,A2DD 46 66    LSR $66         Bit 7 von Vorzeichen löschen
 .,A2DF 60       RTS             ENDE
 
                                 *** ZAHLENVERGLEICH
-
 .,A2E0 85 24    STA $24         Holt Adresse
 .,A2E2 84 25    STY $25         ... der Vergleichszahl
 .,A2E4 A0 00    LDY #$00
@@ -4664,7 +4517,6 @@
 .,A324 4C B0 04 JMP $04B0       Aus RAM laden (LDA($22),Y)
 
                                 *** GLEITKOMMA - INTEGER - WANDLUNG
-
 .,A327 A5 61    LDA $61         FAC gleich 0 ?
 .,A329 F0 4A    BEQ $A375       Ja, dann $a375
 .,A32B 38       SEC
@@ -4693,7 +4545,6 @@
 .,A357 60       RTS             ENDE
 
                                 *** INT
-
 .,A358 A5 61    LDA $61         Holt Exponent von FAC
 .,A35A C9 A0    CMP #$A0        Exponent kleiner 160 ?
 .,A35C B0 20    BCS $A37E       Nein, dann ist FAC ganzzahlig
@@ -4716,7 +4567,6 @@
 .,A37E 60       RTS             ENDE
 
                                 *** STRING - GLEITKOMMA - WANDLUNG
-
 .,A37F A0 00    LDY #$00        Bereich $5d-$67
 .,A381 A2 0A    LDX #$0A        ... löschen...
 .,A383 94 5D    STY $5D,X
@@ -4817,13 +4667,11 @@
 .,A441 4C BC A3 JMP $A3BC       Nächstes Zeichen
 
                                 *** KONSTANTEN
-
 .:A444 9B 3E BC 1F FD           .byte $9b $3e $bc $1f $fd 99999999,9
 .:A449 9E 6E 6B 27 FD           .byte $9e $6e $6d $27 $fd 999999999
 .:A44E 9E 6E 6B 28 00           .byte $9e $6e $6b $28 $00 1000000000
 
                                 *** ZEILENNUMMER AUSGEBEN
-
 .,A453 20 4F FF JSR $FF4F       " IN " ausgeben
 .:A456 20 49 4E 20              .byte ' IN '
 .:A45A 00                       .byte $00
@@ -4831,7 +4679,6 @@
 .,A45D A6 39    LDX $39         ... Basic-Zeilennummer nach Akku und X-Reg.
 
                                 *** INTEGERWERT AUF (AKKU,Y-REG.) AUSGEBEN
-
 .,A45F 85 62    STA $62         Schreibt Akku in 1. Stelle von FAC
 .,A461 86 63    STX $63         Schreibt X-Reg. in 2. Stelle von FAC
 .,A463 A2 90    LDX #$90        Holt Exponent für INTEGER
@@ -4841,7 +4688,6 @@
 .,A46C 4C 88 90 JMP $9088       String ausgeben
 
                                 *** GLEITKOMMA - STRING - WANDLUNG
-
 .,A46F A0 01    LDY #$01        Offset-Zeiger im Stringpuffer auf 1. Zeichen
 .,A471 A9 20    LDA #$20        Holt Leerzeichen
 .,A473 24 66    BIT $66         Ist Vorzeichen von FAC negativ ?
@@ -5000,11 +4846,9 @@
 .,A5A2 60       RTS             ENDE
 
                                 *** KONSTANTEN
-
 .:A5A3 80 00 00 00 00           .byte $80 $00 $00 $00 $00 0.5
 
                                 *** KONSTANTEN FÜR GLEITKOMMA - STRING - WANDLUNG
-
 .:A5A8 FA 0A 1F 00              .byte $fa $0a $1f $00 -100 000 000
 .:A5AC 00 98 96 80              .byte $00 $98 $96 $80 10 000 000
 .:A5B0 FF F0 BD C0              .byte $ff $f0 $bd $c0 -1 000 000
@@ -5016,7 +4860,6 @@
 .:A5C8 FF FF FF FF              .byte $ff $ff $ff $ff -1
 
                                 *** KONSTANTEN FÜR ERZEUGUNG VON TI$
-
 .:A5CC FF DF 0A 80              .byte $ff $df $0a $80 -2 160 000
 .:A5D0 00 03 4B C0              .byte $00 $03 $4b $c0 216 000
 .:A5D4 FF FF 73 60              .byte $ff $ff $73 $60 -36 000
@@ -5025,14 +4868,12 @@
 .:A5E0 00 00 00 3C              .byte $00 $00 $00 $3c 60
 
                                 *** SQR
-
 .,A5E4 20 91 A2 JSR $A291       FAC runden und ARG := FAC
 .,A5E7 A9 A3    LDA #$A3        Setzt Zeiger auf
 .,A5E9 A0 A5    LDY #$A5        ... Konstante (0.5)
 .,A5EB 20 21 A2 JSR $A221       Konstante (0.5) nach FAC
 
                                 *** FAC := ARG HOCH FAC
-
 .,A5EE F0 70    BEQ $A660       Wenn FAC gleich Null, dann $a660
 .,A5F0 A5 69    LDA $69         Ist ARG gleich Null ?
 .,A5F2 D0 03    BNE $A5F7       Nein, dann $a5f7
@@ -5062,7 +4903,6 @@
 .,A625 90 0A    BCC $A631       Ja, dann $a631
 
                                 *** VORZEICHENWECHSEL VON FAC
-
 .,A627 A5 61    LDA $61         FAC gleich Null ?
 .,A629 F0 06    BEQ $A631       Ja, dann ENDE
 .,A62B A5 66    LDA $66         Holt Vorzeichen
@@ -5071,7 +4911,6 @@
 .,A631 60       RTS             ENDE
 
                                 *** KONSTANTEN FÜR EXP
-
 .:A632 81 38 AA 3B 29           .byte $81 $38 $aa $3b $29 1.44269504
 .:A637 07                       .byte $07 Polynomgrad
 .:A638 71 34 58 3E 56           .byte $71 $34 $58 $3e $56 2.14987637 e-05
@@ -5084,7 +4923,6 @@
 .:A65B 81 00 00 00 00           .byte $81 $00 $00 $00 $00 1
 
                                 *** EXP
-
 .,A660 A9 32    LDA #$32        Setzt Zeiger auf
 .,A662 A0 A6    LDY #$A6        ... Konstanten-Tabelle
 .,A664 20 5C A0 JSR $A05C       FAC := FAC * Konstante
@@ -5127,7 +4965,6 @@
 .,A6B2 60       RTS             ENDE
 
                                 *** POLYNOMAUSWERTUNG
-
 .,A6B3 85 71    STA $71         Speichert Adresse des
 .,A6B5 84 72    STY $72         ... Polynomgrades
 .,A6B7 20 4F A2 JSR $A24F       FAC runden und nach Adresse $57 - $5b kopieren
@@ -5139,7 +4976,6 @@
 .,A6C6 4C 78 A0 JMP $A078       FAC := FAC * Adresse $57 - $5b
 
                                 *** HORNER - ALGORITHMUS
-
 .,A6C9 85 71    STA $71         Speichert Adresse des
 .,A6CB 84 72    STY $72         ... Polynomgrades
 .,A6CD 20 4C A2 JSR $A24C       FAC nach Adresse $5c - $60
@@ -5169,12 +5005,10 @@
 .,A6FC 60       RTS             ENDE
 
                                 *** ZUFALLSZAHLEN FÜR RND
-
 .:A6FD 98 35 44 7A 00           .byte $98 $35 $44 $7a $00 1. Zufallszahl
 .:A702 68 28 B1 46 00           .byte $68 $28 $b1 $46 $00 2. Zufallszahl
 
                                 *** RND
-
 .,A707 20 B0 A2 JSR $A2B0       Vorzeichen von FAC ermitteln
 .,A70A 30 2E    BMI $A73A       Wenn negativ, dann $a73a
 .,A70C D0 17    BNE $A725       Wenn positiv, dann $a725
@@ -5216,7 +5050,6 @@
 .,A75D 4C 59 A2 JMP $A259       Rundet FAC und FAC abspeichern
 
                                 *** HILFSROUTINEN FÜR BASIC-STACK
-
 .,A760 A5 7C    LDA $7C         Umspeichern
 .,A762 85 3D    STA $3D         ... des
 .,A764 A5 7D    LDA $7D         ... Stack-
@@ -5236,7 +5069,6 @@
 .,A77C 60       RTS             ENDE
 
                                 *** KERNEL - AUFRUFE
-
 .,A77D AA       TAX             Holt Fehlernummer nach X-Register
 .,A77E D0 02    BNE $A782       Fehlernummer vorhanden ?, dann $a78e
 .,A780 A2 1E    LDX #$1E        Sonst Fehlernummer 30 ('BREAK ERROR') holen
@@ -5268,7 +5100,6 @@
 .,A7B4 60       RTS             ENDE
 
                                 *** SYS
-
 .,A7B5 20 E1 9D JSR $9DE1       Holt Adresse
 .,A7B8 A9 A7    LDA #$A7        Legt
 .,A7BA 48       PHA             ... Rücksprungadresse -1 ($a7ce)
@@ -5290,7 +5121,6 @@
 .,A7DD 60       RTS             ENDE
 
                                 *** SAVE
-
 .,A7DE 20 6B A8 JSR $A86B       Übernimmt Parameter
 .,A7E1 A6 2D    LDX $2D         Holt
 .,A7E3 A4 2E    LDY $2E         ... Programmende
@@ -5301,12 +5131,10 @@
 .,A7EF 60       RTS             ENDE
 
                                 *** VERIFY
-
 .,A7F0 A9 01    LDA #$01        Flag für VERIFY
 .:A7F2 2C                       .byte $2c
 
                                 *** LOAD
-
 .,A7F3 A9 00    LDA #$00        Flag für LOAD
 .,A7F5 85 0A    STA $0A         Setzt Verify/Lcad-Flag
 .,A7F7 20 6B A8 JSR $A86B       Übernimmt Parameter
@@ -5350,7 +5178,6 @@
 .,A84A 4C D5 8A JMP $8AD5       RESTORE, Stack initialisieren und PRG starten
 
                                 *** OPEN
-
 .,A84D 20 B0 A8 JSR $A8B0       Übernimmt Parameter
 .,A850 18       CLC
 .,A851 20 85 A7 JSR $A785       OPEN
@@ -5359,7 +5186,6 @@
 .,A859 60       RTS             ENDE
 
                                 *** CLOSE
-
 .,A85A 20 B0 A8 JSR $A8B0       Übernimmt Parameter
 .,A85D A5 49    LDA $49
 .,A85F 18       CLC
@@ -5369,7 +5195,6 @@
 .,A868 4C 7D A7 JMP $A77D       Fehlerausgabe
 
                                 *** PARAMETER - ÜBERNAHME (LOAD/SAVE)
-
 .,A86B A9 00    LDA #$00
 .,A86D 20 BD FF JSR $FFBD       (SETNAM) Filename löschen
 .,A870 A2 01    LDX #$01        Geräteadresse (FA) gleich 1 (für Kassette)
@@ -5401,7 +5226,6 @@
 .,A8AD 4C A1 94 JMP $94A1       'SYNTAX ERROR' ausgeben
 
                                 *** PARAMETER - ÜBERNAHME (OPEN/CLOSE)
-
 .,A8B0 A9 00    LDA #$00
 .,A8B2 20 BD FF JSR $FFBD       (SETNAM) Filename löschen
 .,A8B5 20 A8 A8 JSR $A8A8       CHRGOT, Fehler bei Ende
@@ -5435,7 +5259,6 @@
 .,A8F5 4C BD FF JMP $FFBD       (SETNAM) Filename löschen
 
                                 *** DS$ LÖSCHEN
-
 .,A8F8 08       PHP
 .,A8F9 48       PHA
 .,A8FA A5 AE    LDA $AE         Holt aktuelle Geräteadresse (FA)
@@ -5447,7 +5270,6 @@
 .,A905 60       RTS             ENDE
 
                                 *** STRING - PLATZRESERVIERUNG
-
 .,A906 46 0F    LSR $0F         Löscht Flag für GARBAGE COLLECT
 .,A908 AA       TAX             Stringlänge gleich Null ?
 .,A909 F0 38    BEQ $A943       Ja, dann $a943
@@ -5494,7 +5316,6 @@
 .,A951 4C 81 86 JMP $8681       'OUT OF MEMORY ERROR' ausgeben
 
                                 *** GARBAGE COLLECT
-
 .,A954 A6 16    LDX $16         Holt Zeiger auf String-Stack
 .,A956 E0 19    CPX #$19        Stack leer ?
 .,A958 F0 10    BEQ $A96A       Ja, dann $a96a
@@ -5653,13 +5474,11 @@
 .,AA6F 60       RTS             ENDE
 
                                 *** COS
-
 .,AA70 A9 EC    LDA #$EC        Setzt Zeiger auf
 .,AA72 A0 AA    LDY #$AA        ... Konstante pi/2 (1.570079633)
 .,AA74 20 66 A0 JSR $A066       FAC := FAC + pi/2
 
                                 *** SIN
-
 .,AA77 20 91 A2 JSR $A291       ARG := FAC
 .,AA7A A9 F1    LDA #$F1        Setzt Zeiger auf
 .,AA7C A0 AA    LDY #$AA        ... Konstante 2*pi (6.28318531)
@@ -5694,7 +5513,6 @@
 .,AABD 4C B3 A6 JMP $A6B3       Polynomauswertung
 
                                 *** TAN
-
 .,AAC0 20 4F A2 JSR $A24F       FAC nach $57-$5b kopieren
 .,AAC3 A9 00    LDA #$00        Setzt Vorzeichen-Flag
 .,AAC5 85 12    STA $12         ... auf '+'
@@ -5716,7 +5534,6 @@
 .,AAE9 4C A9 AA JMP $AAA9       COS
 
                                 *** KONSTANTEN FÜR SIN & COS
-
 .:AAEC 81 49 0F DA A2           .byte $81 $49 $0f $da $a2 1.570079633 (pi/2)
 .:AAF1 83 49 0F DA A2           .byte $83 $49 $0f $da $a2 6.28318531  (pi*2)
 .:AAF6 7F 00 00 00 00           .byte $7f $00 $00 $00 $00 0.25
@@ -5729,7 +5546,6 @@
 .:AB15 83 49 0F DA A2           .byte $83 $49 $0f $da $a2 6.28318531  (pi*2)
 
                                 *** ATN
-
 .,AB1A A5 66    LDA $66         Holt Vorzeichenbyte von FAC
 .,AB1C 48       PHA             Auf Stack retten
 .,AB1D 10 03    BPL $AB22       Vorzeichen positiv ?, dann $ab22
@@ -5756,7 +5572,6 @@
 .,AB49 60       RTS             ENDE
 
                                 *** KONSTANTEN FÜR ATN
-
 .:AB4A 0B                       .byte $0b Polynomgrad
 .:AB4B 76 B3 83 BD D3           .byte $76 $b3 $83 $bd $d3 -6.84793912 e-04
 .:AB50 79 1E F4 A6 F5           .byte $79 $1e $f4 $a6 $f5 4.85094216 e-03
@@ -5772,7 +5587,6 @@
 .:AB82 81 00 00 00 00           .byte $81 $00 $00 $00 $00 1
 
                                 *** VON RENUMBER BERÜCKSICHTIGTE TOKENS
-
 .:AB87 89                       .byte $89 Token 137: GOTO
 .:AB88 8A                       .byte $8a Token 138: RUN
 .:AB89 8D                       .byte $8d Token 141: GOSUB
@@ -5783,7 +5597,6 @@
 .:AB8E D5                       .byte $d5 Token 213: ELSE
 
                                 *** RENUMBER
-
 .,AB8F 20 DE B6 JSR $B6DE       RUN-Modus ?, dann Fehler
 .,AB92 A9 00    LDA #$00        Vorbesetzung der Anfangszeile
 .,AB94 A2 0A    LDX #$0A        ... und Schrittweite auf 10
@@ -6065,7 +5878,6 @@
 .,ADC9 60       RTS             ENDE
 
                                 *** FOR
-
 .,ADCA A9 80    LDA #$80        Sperrt
 .,ADCC 85 10    STA $10         ... Integervariable
 .,ADCE 20 7C 8E JSR $8E7C       LET (Variable ablegen)
@@ -6139,7 +5951,6 @@
 .,AE57 4C A1 94 JMP $94A1       'SYNTAX ERROR' ausgeben
 
                                 *** DELETE
-
 .,AE5A 20 DE B6 JSR $B6DE       Kein Direktmodus ?, dann Fehler
 .,AE5D 20 79 04 JSR $0479       CHRGOT-Routine
 .,AE60 F0 F5    BEQ $AE57       Kein Zeilenbereich angegeben ?, dann Fehler
@@ -6198,7 +6009,6 @@
 .,AEC7 4C 7E 86 JMP $867E       READY.
 
                                 *** ZEILENBEREICHSANALYSE
-
 .,AECA F0 06    BEQ $AED2       Folgt Trennzeichen ?, dann $aed2
 .,AECC 90 04    BCC $AED2       Zeichen gleich Ziffer ?, dann $aed2
 .,AECE C9 AB    CMP #$AB        Zeichen gleich '-'-Token ?
@@ -6221,7 +6031,6 @@
 .,AEF4 4C A1 94 JMP $94A1       'SYNTAX ERROR' ausgeben
 
                                 *** USING
-
 .,AEF7 A2 FF    LDX #$FF        Vorbelegung für
 .,AEF9 8E E0 02 STX $02E0       ... Feldende
 .,AEFC 20 73 04 JSR $0473       CHRGET-Routine
@@ -6750,7 +6559,6 @@
 .,B385 60       RTS             ENDE
 
                                 *** INSTR
-
 .,B386 A5 64    LDA $64         Umspeichern
 .,B388 8D EB 04 STA $04EB       ... des 1.
 .,B38B A5 65    LDA $65         ... Deskriptor-
@@ -6829,7 +6637,6 @@
 .,B428 4C 81 9A JMP $9A81       ... nach FAC
 
                                 *** TRAP
-
 .,B42B 20 86 9A JSR $9A86       Prüft auf Direktmodus
 .,B42E 20 79 04 JSR $0479       CHRGOT-Routine
 .,B431 F0 07    BEQ $B43A       Folgt Trennzeichen ?, dann abschalten
@@ -6841,7 +6648,6 @@
 .,B43F 60       RTS             ENDE
 
                                 *** RESUME
-
 .,B440 20 86 9A JSR $9A86       Prüft auf Direktmodus
 .,B443 AE F1 04 LDX $04F1       ON-ERROR-Flag
 .,B446 E8       INX             ... gesetzt ?
@@ -6899,7 +6705,6 @@
 .,B4BB 4C 83 86 JMP $8683       Fehlerausgabe
 
                                 *** ERR$
-
 .,B4BE 20 87 9D JSR $9D87       (GETBYT) Übernimmt Fehlercode
 .,B4C1 CA       DEX
 .,B4C2 8A       TXA
@@ -6944,7 +6749,6 @@
 .,B506 60       RTS             ENDE
 
                                 *** HEX$
-
 .,B507 20 17 93 JSR $9317       (CHKNUM) Prüft ob numerisch
 .,B50A A5 14    LDA $14         Adresse
 .,B50C 48       PHA             ... auf
@@ -6980,7 +6784,6 @@
 .,B543 60       RTS             ENDE
 
                                 *** PUDEF
-
 .,B544 20 48 9C JSR $9C48       (FRMEVL), (CHKSTR), (FRESTR)
 .,B547 A8       TAY             Länge nach Y-Reg.
 .,B548 88       DEY             Um 1 erniedrigen
@@ -6993,7 +6796,6 @@
 .,B556 60       RTS             ENDE
 
                                 *** DO
-
 .,B557 A0 01    LDY #$01        Textpointer
 .,B559 B9 3B 00 LDA $003B,Y     ... und
 .,B55C 99 F8 04 STA $04F8,Y     ... Zeilennummer
@@ -7035,7 +6837,6 @@
 .,B5AB 60       RTS             ENDE
 
                                 *** EXIT
-
 .,B5AC 20 14 B6 JSR $B614       Sucht 'DO'-Token im Basic-Stack
 .,B5AF 20 79 04 JSR $0479       CHRGOT-Routine
 .,B5B2 F0 06    BEQ $B5BA       Folgt Trennzeichen ?, dann $b5ba
@@ -7078,7 +6879,6 @@
 .,B600 4C B0 8D JMP $8DB0       DATA
 
                                 *** LOOP
-
 .,B603 F0 2D    BEQ $B632       Folgt Trennzeichen ?, dann $b632
 .,B605 C9 FD    CMP #$FD        Folgt 'WHILE'-Token ?
 .,B607 F0 24    BEQ $B62D       Ja, dann $b62d
@@ -7117,18 +6917,15 @@
 .,B64F 4C 2C 93 JMP $932C       (FRMEVL) Ausdruck auswerten
 
                                 *** TRON
-
 .,B652 A9 FF    LDA #$FF        Flag setzen
 .:B654 2C                       .byte $2c
 
                                 *** TROFF
-
 .,B655 A9 00    LDA #$00        Flag löschen
 .,B657 8D EB 02 STA $02EB       Schreibt TRACE-Flag
 .,B65A 60       RTS             ENDE
 
                                 *** MID$(...) = A$
-
 .,B65B 20 8E 94 JSR $948E       Prüft ob Klammer '(' folgt
 .,B65E 20 A5 96 JSR $96A5       Variable suchen oder anlegen
 .,B661 85 49    STA $49         Schreibt
@@ -7184,7 +6981,6 @@
 .,B6CA 4C 1C 99 JMP $991C       'ILLEGAL QUANTITY ERROR' ausgeben
 
                                 *** AUTO
-
 .,B6CD 20 DE B6 JSR $B6DE       Prüft auf Direktmodus
 .,B6D0 20 3E 8E JSR $8E3E       Übernimmt Zeilennummer
 .,B6D3 A5 14    LDA $14         ... und speichert
@@ -7199,7 +6995,6 @@
 .,B6E5 4C 83 86 JMP $8683       Fehlerausgabe
 
                                 *** HELP
-
 .,B6E8 AE EF 04 LDX $04EF       Holt Fehlercode
 .,B6EB E8       INX
 .,B6EC F0 1B    BEQ $B709       Fehler nicht definiert ?, dann $b709
@@ -7233,7 +7028,6 @@
 .,B728 60       RTS             ENDE
 
                                 *** KEY (ANZEIGE)
-
 .,B729 D0 7C    BNE $B7A7       Folgt Nummer ?, dann $b7a7
 .,B72B A2 00    LDX #$00
 .,B72D A0 00    LDY #$00
@@ -7297,7 +7091,6 @@
 .,B7A5 D0 CD    BNE $B774       Springt immer nach $b774
 
                                 *** KEY (DEFINITION)
-
 .,B7A7 20 84 9D JSR $9D84       (GETBYT) Byte übernehmen
 .,B7AA CA       DEX
 .,B7AB E0 08    CPX #$08        Eingabe kleiner 9 ?
@@ -7375,7 +7168,6 @@
 .,B847 90 F8    BCC $B841       Springt immer nach $b841
 
                                 *** SOUND
-
 .,B849 20 84 9D JSR $9D84       (GETBYT) Holt Kanal des Tongenerators
 .,B84C CA       DEX             Erniedrigt Kanal um 1
 .,B84D E0 03    CPX #$03        Mehr als 2 Kanäle ?
@@ -7435,7 +7227,6 @@
 .:B8BA 10 20 40                 .byte $10, $20, $40 Werte für Bit 4, Bit 5 bzw. Bit 6
 
                                 *** VOL
-
 .,B8BD 20 84 9D JSR $9D84       (FRMEVL) und (GETBYT) Holt Lautstärke
 .,B8C0 E0 09    CPX #$09        Lautstärke größer 8 ?
 .,B8C2 B0 F1    BCS $B8B5       Ja, dann Fehler
@@ -7447,7 +7238,6 @@
 .,B8D0 60       RTS             ENDE
 
                                 *** PAINT
-
 .,B8D1 20 B6 C3 JSR $C3B6       Holt Farbquelle
 .,B8D4 A2 04    LDX #$04        Holt Zeiger in Koordinatentabelle
 .,B8D6 20 D9 C3 JSR $C3D9       Holt Koordinaten
@@ -7571,7 +7361,6 @@
 .,B9D3 60       RTS             ENDE
 
                                 *** CHAR
-
 .,B9D4 20 B9 C3 JSR $C3B9       Holt Farb-Parameter
 .,B9D7 20 D8 9D JSR $9DD8       (CHKCOM) und (GETBYT) Holt Spalte
 .,B9DA E0 28    CPX #$28        Spaltenwert zulässig ?
@@ -7711,7 +7500,6 @@
 .,BAE1 60       RTS             ENDE
 
                                 *** BOX
-
 .,BAE2 20 B6 C3 JSR $C3B6       Holt Farb-Parameter
 .,BAE5 A2 1F    LDX #$1F
 .,BAE7 20 F4 C3 JSR $C3F4       (CHKCOM) und 1. Koordinatenpaar holen
@@ -7812,7 +7600,6 @@
 .,BBB2 30 95    BMI $BB49       ... alle Koordinaten bearbeitet sind
 
                                 *** DREHUNG AUSFÜHREN
-
 .,BBB4 A0 23    LDY #$23        Holt Offset des Drehwinkels
 .,BBB6 20 56 BC JSR $BC56       Berechnet Sinus und Cosinus
 .,BBB9 A2 1F    LDX #$1F
@@ -7860,7 +7647,6 @@
 .:BC1C 41 1B BE E4              .byte %01000001 %00011011 %10111110 %11100100
 
                                 *** DREI NAMEN
-
 .:BC20 46 52 45 44 20 42        .byte 'fred b'
 .:BC26 0D                       .byte $0d
 .:BC27 54 45 52 52 59 20 52     .byte 'terry r'
@@ -7869,7 +7655,6 @@
 .:BC35 0D                       .byte $0d
 
                                 *** BILDPUNKT BEI DREHUNG BERECHNEN
-
 .,BC36 20 05 BD JSR $BD05       Berechnet verdoppelte Koordinaten
 .,BC39 A2 04    LDX #$04
 .,BC3B BD AE 02 LDA $02AE,X
@@ -7887,7 +7672,6 @@
 .,BC55 60       RTS             ENDE
 
                                 *** SIN & COS BERECHNEN
-
 .,BC56 20 18 C3 JSR $C318       Holt Winkel nach (Akku,Y-Reg.)
 .,BC59 A2 00    LDX #$00
 .,BC5B E8       INX             Winkel
@@ -7941,7 +7725,6 @@
 .,BCAF 60       RTS             ENDE
 
                                 *** (AKKU, Y-REG.) := KO(X) * SIN/COS
-
 .,BCB0 A0 19    LDY #$19        Carry := 0 Sinus
 .,BCB2 90 02    BCC $BCB6
 .,BCB4 A0 1B    LDY #$1B        Carry := 1 Cosinus
@@ -7963,7 +7746,6 @@
 .,BCD2 4C 27 C3 JMP $C327       (Akku, Y-Reg.) := -(Akku, Y-Reg.)
 
                                 *** MULTIPLIZIERT 4 KOORDINATEN MIT SIN/COS
-
 .,BCD5 8D CA 02 STA $02CA       Schreibt SIN/COS-Flags
 .,BCD8 A2 23    LDX #$23
 .,BCDA 0E CA 02 ASL $02CA       Schiebt SIN/COS-Flag ins Carry
@@ -7978,7 +7760,6 @@
 .,BCED 60       RTS             ENDE
 
                                 *** KOORDINATEN - TRANSFORMATION
-
 .,BCEE A0 2B    LDY #$2B
 .,BCF0 20 56 BC JSR $BC56       Berechnet Sinus und Cosinus
 .,BCF3 A2 07    LDX #$07
@@ -8016,7 +7797,6 @@
 .,BD34 60       RTS             ENDE
 
                                 *** GSHAPE
-
 .,BD35 20 BF C7 JSR $C7BF       Prüft ob Grafik eingeschaltet
 .,BD38 20 48 9C JSR $9C48       (FRMEVL) und (CHKSTR) und (FRESTR)
 .,BD3B 8D CF 02 STA $02CF       Schreibt Stringlänge
@@ -8121,7 +7901,6 @@
 .,BE26 4C 7A BD JMP $BD7A       Zum nächsten Zeichen
 
                                 *** SSHAPE
-
 .,BE29 20 BF C7 JSR $C7BF       Prüft ob Grafik eingeschaltet ist
 .,BE2C 20 A5 96 JSR $96A5       Variable suchen oder anlegen
 .,BE2F 8D DB 02 STA $02DB       Schreibt Zeiger
@@ -8272,7 +8051,6 @@
 .,BF76 4C 94 BE JMP $BE94       Springt nach $be94
 
                                 *** RGR
-
 .,BF79 A5 83    LDA $83         Grafik-Modus
 .,BF7B 18       CLC             ... auswerten
 .,BF7C 2A       ROL
@@ -8283,12 +8061,10 @@
 .,BF82 4C 81 9A JMP $9A81       (Y-Reg.) als Gleitkommazahl nach FAC
 
                                 *** RCLR
-
 .,BF85 38       SEC             Carry := 1
 .:BF86 24                       .byte $24
 
                                 *** RLUM
-
 .,BF87 18       CLC             Carry := 0
 .,BF88 08       PHP             Carry retten
 .,BF89 20 87 9D JSR $9D87       (GETBYT) Byte übernehmen
@@ -8323,7 +8099,6 @@
 .,BFBE 4C 1C 99 JMP $991C       'ILLEGAL QUANTITY ERROR' ausgeben
 
                                 *** JOY
-
 .,BFC1 20 87 9D JSR $9D87       (GETBYT) Byte übernehmen
 .,BFC4 CA       DEX             Eingabe um 1 erniedrigen
 .,BFC5 E0 02    CPX #$02        Eingabe zwischen 1 und 2 ?
@@ -8352,7 +8127,6 @@
 .:BFFB FA FD                    .byte $fa $fd
 
                                 *** RDOT
-
 .,BFFD 20 87 9D JSR $9D87       (GETBYT) Parameter übernehmen
 .,C000 E0 02    CPX #$02        Parameter kleiner 2 ?
 .,C002 90 0D    BCC $C011       Ja, dann Koordinaten ausgeben
@@ -8371,7 +8145,6 @@
 .,C01B 4C 71 94 JMP $9471       (Akku, Y-Reg.) als Gleitkommazahl nach FAC
 
                                 *** CIRCLE
-
 .,C01E 20 B6 C3 JSR $C3B6       Holt Farb-Parameter
 .,C021 A2 1F    LDX #$1F
 .,C023 20 D9 C3 JSR $C3D9       Holt Koordinaten des Mittelpunktes
@@ -8451,7 +8224,6 @@
 .,C0D7 20 F0 BC JSR $BCF0       Drehung ausführen
 
                                 *** STRECKE ZEICHNEN
-
 .,C0DA A2 02    LDX #$02        Holt Offset von Y1
 .,C0DC A0 06    LDY #$06        Holt Offset von Y2
 .,C0DE A9 00    LDA #$00
@@ -8547,7 +8319,6 @@
 .,C1A4 60       RTS             ENDE
 
                                 *** DOPPELPUNKT SETZEN
-
 .,C1A5 AD E8 02 LDA $02E8       Holt Füllparameter
 .,C1A8 0D E7 02 ORA $02E7       Oder-Verknüpfung mit WIDTH-Parameter
 .,C1AB F0 16    BEQ $C1C3       Beide gleich Null ?, dann $c1c3
@@ -8561,7 +8332,6 @@
 .,C1C0 CE AD 02 DEC $02AD       ... erniedrigen
 
                                 *** PUNKT SETZEN
-
 .,C1C3 20 AD C2 JSR $C2AD       Zeile und Spalte nach (X-Reg., Y-Reg.)
 .,C1C6 B0 24    BCS $C1EC       Grafikbreich überschritten ?, dann $c1ec
 .,C1C8 20 1A C2 JSR $C21A       Speichert Farbe und Helligkeit
@@ -8585,7 +8355,6 @@
 .,C1F1 F0 F4    BEQ $C1E7       Farbparameter gleich Null ?, dann $c1e7
 
                                 *** PUNKT TESTEN
-
 .,C1F3 20 64 C2 JSR $C264       Setzt Zeiger in Bitspeicher
 .,C1F6 B0 21    BCS $C219       Grafikbereich überschritten ?, dann $c219
 .,C1F8 8D E9 02 STA $02E9       Schreibt Bitwert des Punktes (X-Reg., Y-Reg.)
@@ -8610,7 +8379,6 @@
 .,C219 60       RTS             ENDE
 
                                 *** FARBE UND HELLIGKEIT SETZEN
-
 .,C21A BD 02 D8 LDA $D802,X     Holt Zeilenadresse (Low)
 .,C21D 85 8C    STA $8C         Schreibt Bit-Map-Zeiger für Farbinformation
 .,C21F BD 1B D8 LDA $D81B,X     Holt Zeilenadresse (High)
@@ -8655,7 +8423,6 @@
 .,C263 60       RTS             ENDE
 
                                 *** ZEIGER IN BITSPEICHER SETZEN
-
 .,C264 20 AD C2 JSR $C2AD       Holt Zeile und Spalte nach (X-Reg., Y-Reg.)
 .,C267 B0 1F    BCS $C288       Grafikbereich überschritten ?, dann $c288
 .,C269 20 91 C2 JSR $C291       Holt Byteadresse nach ($8c, $8d)
@@ -8678,11 +8445,9 @@
 .:C289 80 40 20 10 08 04 02 01  .byte $80 $40 $20 $10 $08 $04 $02 $01
 
                                 *** ZEIGER IN BITSPEICHER SETZEN
-
                                 =27
 
                                 *** BYTEZEIGER SETZEN
-
 .,C291 98       TYA             Addiert
 .,C292 18       CLC             ... Spalte und
 .,C293 7D 02 D8 ADC $D802,X     ... Zeilenanfangsadresse (Low)
@@ -8701,7 +8466,6 @@
 .,C2AC 60       RTS             ENDE
 
                                 *** ZEILE und SPALTE NACH (X-REG., Y-REG.)
-
 .,C2AD AD AE 02 LDA $02AE       Holt X-Koordinate (High)
 .,C2B0 4A       LSR             X-Koordinate größer als 511 ?
 .,C2B1 D0 1E    BNE $C2D1       Ja, dann nicht im Grafikbereich
@@ -8727,7 +8491,6 @@
 .,C2D2 60       RTS             ENDE
 
                                 *** SCALE AUSFÜHREN
-
 .,C2D3 AD E6 02 LDA $02E6       Holt Scale-Flag
 .,C2D6 F0 17    BEQ $C2EF       Scale-Flag nicht gesetzt ?, dann $c2ef
 .,C2D8 A5 87    LDA $87         Holt Spaltenzahl
@@ -8746,12 +8509,10 @@
 .,C2EF 60       RTS             ENDE
 
                                 *** (AKKU,Y-REG.) - (AKKU,Y-REG.) +/- KO(X-REG.)
-
 .,C2F0 90 07    BCC $C2F9       Carry gleich 0 ?, dann addieren
 .,C2F2 B0 14    BCS $C308       Carry gleich 1 ?, dann subtrahieren
 
                                 *** (AKKU,Y-REG.) - KO(Y-REG.) +/- KO(X-REG.)
-
 .,C2F4 B0 0F    BCS $C305       Carry gleich 1 ?, dann subtrahieren
 .,C2F6 20 18 C3 JSR $C318       (Akku, Y-Reg.) := KO(Y-Reg.)
 .,C2F9 18       CLC             Addiert
@@ -8764,7 +8525,6 @@
 .,C304 60       RTS             ENDE
 
                                 *** (AKKU,Y-REG.) := KO(Y-REG.) - KO(X-Reg.)
-
 .,C305 20 18 C3 JSR $C318       (Akku, Y-Reg.) := KO(Y-Reg.)
 .,C308 38       SEC             Subtrahiert
 .,C309 FD AD 02 SBC $02AD,X     ... KO(X-Reg.)...
@@ -8778,7 +8538,6 @@
 .,C317 60       RTS             ENDE
 
                                 *** (AKKU,Y-REG.) := KO(Y-REG.)
-
 .,C318 B9 AD 02 LDA $02AD,Y     Holt KO(Y-Reg.) (Low)
 .,C31B 48       PHA
 .,C31C B9 AE 02 LDA $02AE,Y     Holt KO(Y-Reg.) (High)
@@ -8787,7 +8546,6 @@
 .,C321 60       RTS             ENDE
 
                                 *** (AKKU,Y-REG.) := ABS(KO(Y-REG.) - KO(X-REG.))
-
 .,C322 20 05 C3 JSR $C305       (Akku, Y-Reg.) := KO(Y-Reg.) - KO(X-Reg.)
 .,C325 10 0F    BPL $C336       Größergleich Null ?, dann fertig
 .,C327 08       PHP             Vorzeichen auf Stack
@@ -8804,7 +8562,6 @@
 .,C336 60       RTS             ENDE
 
                                 *** (AKKU,Y-REG.) - (AKKU,Y-REG.) * KO(X-REG.) / 65536
-
 .,C337 84 8E    STY $8E         Schreibt
 .,C339 85 8F    STA $8F         ... Multiplikator
 .,C33B BD AD 02 LDA $02AD,X     Holt
@@ -8839,7 +8596,6 @@
 .,C378 4C 25 C3 JMP $C325       Invertieren, wenn negativ
 
                                 *** KO(0) := KO (4) und KO(2) := KO (6)
-
 .,C37B A0 00    LDY #$00
 .,C37D 20 82 C3 JSR $C382       KO(Y-Reg.) := KO(Y-Reg. + 4)
 .,C380 A0 02    LDY #$02
@@ -8850,7 +8606,6 @@
 .,C38E 60       RTS             ENDE
 
                                 *** ADRESSE ÜBERNEHMEN
-
 .,C38F 20 79 04 JSR $0479       CHRGOT-Routine
 .,C392 F0 0C    BEQ $C3A0       Folgt Trennzeichen ?, dann $c3a0
 .,C394 20 91 94 JSR $9491       (CHKCOM) Prüft ob Komma folgt
@@ -8865,7 +8620,6 @@
 .,C3A4 60       RTS             ENDE
 
                                 *** BYTE ÜBERNEHMEN
-
 .,C3A5 A2 00    LDX #$00        Ersatzwert Null, bei fehlender Eingabe
 .,C3A7 20 79 04 JSR $0479       CHRGOT-Routine
 .,C3AA F0 F8    BEQ $C3A4       Folgt Trennzeichen ?, dann fertig
@@ -8875,7 +8629,6 @@
 .,C3B3 4C 84 9D JMP $9D84       (FRMEVL) und (GETADR)
 
                                 *** FARB-PARAMETER ÜBERNEHMEN
-
 .,C3B6 20 BF C7 JSR $C7BF       Prüft ob Grafik eingeschaltet ist
 .,C3B9 A2 01    LDX #$01        Ersatzwert 1, bei fehlender Eingabe
 .,C3BB 20 79 04 JSR $0479       CHRGOT-Routine
@@ -8894,7 +8647,6 @@
 .,C3D6 4C 1C 99 JMP $991C       'ILLEGAL QUANTITY ERROR' ausgeben
 
                                 *** KOORDINATEN ÜBERNEHMEN
-
 .,C3D9 20 79 04 JSR $0479       CHRGOT-Routine
 .,C3DC F0 07    BEQ $C3E5       Folgt Trennzeichen ?, dann $c3e5
 .,C3DE 20 91 94 JSR $9491       (CHKCOM) Prüft ob Komma folgt
@@ -8919,7 +8671,6 @@
 .,C408 4C A1 94 JMP $94A1       'SYNTAX ERROR' ausgeben
 
                                 *** POLARKOORDINATEN
-
 .,C40B 20 73 04 JSR $0473       CHRGET-Routine
 .,C40E 20 E1 9D JSR $9DE1       (FRMEVL) und (GETADR)
 .,C411 85 80    STA $80         Vertauscht
@@ -8956,7 +8707,6 @@
 .,C459 60       RTS             ENDE
 
                                 *** RECHTWINKLIGE KOORDINATEN
-
 .,C45A 20 73 04 JSR $0473       CHRGET-Routine
 .,C45D EE F0 02 INC $02F0       Erhöht Koordinaten-Offset
 .,C460 EE F0 02 INC $02F0       ... um 2
@@ -8984,7 +8734,6 @@
 .,C48E 60       RTS             ENDE
 
                                 *** KOORDINATEN HOLEN
-
 .,C48F 20 79 04 JSR $0479       CHRGOT-Routine
 .,C492 C9 AA    CMP #$AA        Zeichen gleich '+'-Token
 .,C494 F0 05    BEQ $C49B       Ja, dann $c49b
@@ -9001,7 +8750,6 @@
 .,C4AE 60       RTS             ENDE
 
                                 *** KONSTANTEN
-
 .:C4AF FF AA 55 00              $ff $aa $55 $00 Konstanten für Multicolor
                                 SINUS-TABELLE
 .:C4B3 00 00                    $00 $00 0 = 65536 * 0.0000   SIN  0 Grad
@@ -9026,7 +8774,6 @@
 .:C4D7 00 63                    $00 $63 99
 
                                 *** DRAW
-
 .,C4D9 20 BF C7 JSR $C7BF       Prüft ob Grafik eingeschaltet ist
 .,C4DC 20 79 04 JSR $0479       CHRGOT-Routine
 .,C4DF F0 12    BEQ $C4F3       Folgt Trennzeichen ?, dann fertig
@@ -9052,14 +8799,12 @@
 .,C50C 4C E8 C4 JMP $C4E8       Weiter im Befehl
 
                                 *** LOCATE
-
 .,C50F 20 BF C7 JSR $C7BF       Prüft ob Grafik eingeschaltet ist
 .,C512 A2 04    LDX #$04
 .,C514 20 F7 C3 JSR $C3F7       Holt Koordinaten
 .,C517 4C 7B C3 JMP $C37B       Koordinaten als KO(0) speichern
 
                                 *** COLOR
-
 .,C51A 20 84 9D JSR $9D84       Holt Farbparameter
 .,C51D E0 05    CPX #$05        Farbparameter größer 4 ?
 .,C51F B0 43    BCS $C564       Ja, dann Fehler
@@ -9100,7 +8845,6 @@
 .,C564 4C 1C 99 JMP $991C       'ILLEGAL QUANTITY ERROR' ausgeben
 
                                 *** SCNCLR
-
 .,C567 A5 83    LDA $83         Grafikmodus ?
 .,C569 D0 05    BNE $C570       Ja, dann $c570
 .,C56B A9 93    LDA #$93        Holt 'CLR'
@@ -9143,7 +8887,6 @@
 .,C5B7 60       RTS             ENDE
 
                                 *** SCALE
-
 .,C5B8 20 84 9D JSR $9D84       (GETBYT) Holt SCALE-Byte
 .,C5BB E0 02    CPX #$02        Byte größer als 1 ?
 .,C5BD B0 A5    BCS $C564       Ja, dann Fehler
@@ -9151,7 +8894,6 @@
 .,C5C2 60       RTS             ENDE
 
                                 *** GRAPHIC
-
 .,C5C3 C9 9C    CMP #$9C        Folgt 'CLR'-Token ?
 .,C5C5 D0 0A    BNE $C5D1       Nein, dann $c5d1
 .,C5C7 20 38 C7 JSR $C738       Speicheraufteilung normalisieren
@@ -9206,7 +8948,6 @@
 .,C636 60       RTS             ENDE
 
                                 *** TABELLE DER GRAFIK-MODI
-
 .:C637 00                       $00 Text-Modus
 .:C638 20                       $20 Hochauflösende Grafik
 .:C639 60                       $60 Hochauflösende Grafik mit Text
@@ -9339,7 +9080,6 @@
 .,C736 D0 CB    BNE $C703       ... und weitermachen
 
                                 *** NORMALE SPEICHERAUFTEILUNG
-
 .,C738 A5 75    LDA $75         Speicheraufteilung bereits normal ?
 .,C73A D0 01    BNE $C73D       Nein, dann $c73d
 .,C73C 60       RTS             ENDE
@@ -9409,7 +9149,6 @@
 .,C7BE 60       RTS             ENDE
 
                                 *** GRAFIK PRÜFEN
-
 .,C7BF A5 75    LDA $75         Grafikspeicher eingerichtet ?
 .,C7C1 F0 01    BEQ $C7C4       Nein, dann $c7c4
 .,C7C3 60       RTS             ENDE
@@ -9417,7 +9156,6 @@
 .,C7C6 4C 83 86 JMP $8683       Fehlerausgabe
 
                                 *** GRAFIK ABSCHALTEN
-
 .,C7C9 AD 06 FF LDA $FF06       Löscht
 .,C7CC 29 DF    AND #$DF        ... Bitspeicher-
 .,C7CE 8D 06 FF STA $FF06       ... Freigabe-Bit
@@ -9436,7 +9174,6 @@
 .,C7EF 60       RTS             ENDE
 
                                 *** SPEICHERAUFTEILUNG FÜR GRAFIK
-
 .,C7F0 A5 37    LDA $37         Quellzeiger ($24-$25)
 .,C7F2 85 24    STA $24         ... gleich
 .,C7F4 A5 38    LDA $38         ... Basic-
@@ -9502,7 +9239,6 @@
 .,C869 F0 C2    BEQ $C82D       Springt nach $c82d
 
                                 *** (X-Reg., Y-Reg.) := LÄNGE DES STRINGBEREICHES
-
 .,C86B 38       SEC             Subtrahiert
 .,C86C A5 37    LDA $37         ... Stringbereich-Anfang
 .,C86E E5 33    SBC $33         ... von
@@ -9513,7 +9249,6 @@
 .,C876 60       RTS             ENDE
 
                                 *** R - ZEIGER KORRIGIEREN
-
 .,C877 A5 37    LDA $37         Schreibt
 .,C879 85 22    STA $22         ... Basic-Obergrenze
 .,C87B A5 38    LDA $38         ... nach
@@ -9552,7 +9287,6 @@
 .,C8BB 60       RTS             ENDE
 
                                 *** DIRECTORY
-
 .,C8BC 20 1F CB JSR $CB1F       DOS-Kommandoanalyse
 .,C8BF 29 E6    AND #$E6        SYNTAX OK?
 .,C8C1 D0 7B    BNE $C93E       Nein, dann Fehler
@@ -9611,7 +9345,6 @@
 .,C93E 4C A1 94 JMP $94A1       'SYNTAX ERROR' ausgeben
 
                                 *** DSAVE
-
 .,C941 A9 66    LDA #$66        Filename, Geräteadresse, Laufwerk, ?
 .,C943 20 21 CB JSR $CB21       DOS-Kommando-Analyse
 .,C946 20 B5 CC JSR $CCB5       Fehler, wenn Filename fehlt
@@ -9620,7 +9353,6 @@
 .,C94E 4C E1 A7 JMP $A7E1       SAVE-Routine
 
                                 *** DLOAD
-
 .,C951 A9 E6    LDA #$E6        Filename, Geräteadresse, Laufwerk ?
 .,C953 20 21 CB JSR $CB21       DOS-Kommando-Analyse
 .,C956 20 B5 CC JSR $CCB5       Fehler, wenn Filename fehlt
@@ -9632,7 +9364,6 @@
 .,C965 4C FA A7 JMP $A7FA       LOAD-Routine
 
                                 *** HEADER
-
 .,C968 20 1F CB JSR $CB1F       DOS-Kommando-Analyse
 .,C96B 20 AF CC JSR $CCAF       Syntax-Check
 .,C96E 29 11    AND #$11        Bits für Diskname und Laufwerk
@@ -9657,7 +9388,6 @@
 .,C999 4C 83 86 JMP $8683       Fehlerausgabe
 
                                 *** SCRATCH
-
 .,C99C 20 1F CB JSR $CB1F       DOS-Kommando-Analyse
 .,C99F 20 AF CC JSR $CCAF       Syntax-Check
 .,C9A2 20 2B CD JSR $CD2B       'ARE YOU SURE?'
@@ -9680,7 +9410,6 @@
 .,C9C9 4C D2 FF JMP $FFD2       (BSOUT) Zeichen ausgeben
 
                                 *** COLLECT
-
 .,C9CC 20 1F CB JSR $CB1F       DOS-Kommando-Analyse
 .,C9CF 29 E7    AND #$E7        Nur Gerätenummer und Laufwerk ?
 .,C9D1 D0 A1    BNE $C974       Nein, dann Fehler
@@ -9689,7 +9418,6 @@
 .,C9D8 D0 65    BNE $CA3F       Erzeugt Kommandostring
 
                                 *** COPY
-
 .,C9DA 20 1F CB JSR $CB1F       DOS-Kommando-Analyse
 .,C9DD 29 30    AND #$30        Zwei Laufwerknummern
 .,C9DF C9 30    CMP #$30        ... angegeben ?
@@ -9704,7 +9432,6 @@
 .,C9F2 D0 4B    BNE $CA3F       Erzeugt Kommandostring
 
                                 *** RENAME
-
 .,C9F4 A9 E4    LDA #$E4        2 Filenamen, Geräteadresse, Laufwerk ?
 .,C9F6 20 21 CB JSR $CB21       DOS-Kommando-Analyse
 .,C9F9 20 C6 CC JSR $CCC6       Fehler, wenn keine 2 Filenamen
@@ -9712,7 +9439,6 @@
 .,C9FE D0 3F    BNE $CA3F       Erzeugt Kommandostring
 
                                 *** BACKUP
-
 .,CA00 A9 C7    LDA #$C7        Geräteadresse, 2 Laufwerke
 .,CA02 20 21 CB JSR $CB21       DOS-Kommando-Analyse
 .,CA05 29 30    AND #$30        2 Laufwerke
@@ -9724,7 +9450,6 @@
 .,CA13 4C 3F CA JMP $CA3F       Erzeugt Kommandostring
 
                                 *** KOMMANDOSTRING SENDEN
-
 .,CA16 48       PHA             Endmarke in Tabelle auf Stack legen
 .,CA17 AD 5D 02 LDA $025D       Holt Länge des Filenamens
 .,CA1A A2 7C    LDX #$7C        Holt Adresse
@@ -9745,7 +9470,6 @@
 .,CA3E 60       RTS             ENDE
 
                                 *** KOMMANDOSTRING ERZEUGEN
-
 .,CA3F 20 57 CD JSR $CD57       Löscht Disk-Status
 .,CA42 A2 00    LDX #$00        Initialisiert
 .,CA44 8E 5D 02 STX $025D       ... Zähler für Kommandolänge
@@ -9841,7 +9565,6 @@
 .,CAF4 60       RTS             ENDE
 
                                 *** DOS-Tabelle
-
 .:CAF5 24 07 05 00 04 02        '$' $07 $05 $00 $04 $02 DIRECTORY
 .:CAFB 3A 06 00                 ':' $06 $00 DLOAD, DSAVE
 .:CAFE 4E 02 3A 06 09 80        'n' $02 ':' $06 $09 $80 HEADER
@@ -9852,7 +9575,6 @@
 .:CB1A 44 03 3D 02 80           'd' $03 '=' $02 $80 BACKUP
 
                                 *** DOS KOMMANDO-ANALYSE
-
 .,CB1F A9 00    LDA #$00        Testbyte für SYNTAX-Flag
 .,CB21 48       PHA             Testbyte auf Stack retten
 .,CB22 A9 00    LDA #$00        Vorbelegung
@@ -10060,7 +9782,6 @@
 .,CCCE 60       RTS             ENDE
 
                                 *** DS$ ÜBERNEHMEN
-
 .,CCCF A5 79    LDA $79         Holt Länge von DS$
 .,CCD1 D0 11    BNE $CCE4       DS$ gültig ?, dann $cce4
 .,CCD3 A9 28    LDA #$28        Setzt Länge
@@ -10107,7 +9828,6 @@
 .,CD28 4C 83 86 JMP $8683       Fehlerausgabe
 
                                 *** 'ARE YOU SURE ?'
-
 .,CD2B 24 81    BIT $81         Direktmodus ?
 .,CD2D 30 25    BMI $CD54       Nein, dann keine Meldung
 .,CD2F 20 4F FF JSR $FF4F       Meldung ausgeben
@@ -10128,7 +9848,6 @@
 .,CD56 60       RTS             ENDE
 
                                 *** DS$ LÖSCHEN
-
 .,CD57 98       TYA
 .,CD58 48       PHA
 .,CD59 A5 79    LDA $79         Holt Länge von DS$
@@ -10146,7 +9865,6 @@
 .,CD6D 60       RTS             ENDE
 
                                 *** RESTE VON KEY
-
 .:CD6E 2C 30 20 59 45 4B        .byte ',0 yek' := (KEY 0,) rückwärts
 .,CD74 AA       TAX
 .,CD75 98       TYA
@@ -10158,7 +9876,6 @@
 .,CD7E 60       RTS             ENDE
 
                                 *** RUCKSACK AUS LOOP
-
 .,CD7F 85 3A    STA $3A         Schreibt Zeilennummer (High)
 .,CD81 88       DEY
 .,CD82 AA       TAX             Zeilennummer (High)
@@ -10168,7 +9885,6 @@
 .,CD88 60       RTS             ENDE
 
                                 *** VERSCHLÜSSELTE AUTORENLISTE
-
 .:CD89 D8 1B 14 0C 07 7B 01 D7  t.ryan
 .:CD91 D8 11 07 10 1D 7B 17     b.herd
 .:CD98 D8 07 10 05 1A 1A 16 7B  j.cooper
@@ -10177,7 +9893,6 @@
 .:CDA9 47 D8
 
                                 *** AUTOREN AUSGEBEN
-
 .,CDAB A0 21    LDY #$21        Offset in Autorenliste
 .,CDAD B9 89 CD LDA $CD89,Y     Holt Zeichen aus Autorenliste
 .,CDB0 49 55    EOR #$55        Entschlüsselt Zeichen
@@ -10189,7 +9904,6 @@
                                 ADRESSBEREICH $CDBA-$CDC2 IST MIT $FF BELEGT! (Alte Betriebssystem-Version)
 
                                 *** DS$ ÜBERNEHMEN (TEIL 2)
-
 .,CDBA A9 79    LDA #$79        Richtet (Neue
 .,CDBC 91 7A    STA ($7A),Y     ... R-Zeiger Betriebssystem-
 .,CDBE A9 00    LDA #$00        ... auf Version)
@@ -10199,7 +9913,6 @@
                                 ADRESSBEREICH $CDC3-$CDFF IST MIT $FF BELEGT!!!
 
                                 *** INTERRUPT
-
 .,CE00 BA       TSX             Prüft
 .,CE01 BD 04 01 LDA $0104,X     ... auf
 .,CE04 29 10    AND #$10        ... Hardware-Interrupt
@@ -10295,7 +10008,6 @@
 .,CECC EA       NOP
 
                                 *** TONGENERATOREN BEARBEITEN
-
 .,CECD A2 01    LDX #$01        Index für Tongeneratoren (1 oder 2)
 .,CECF BD FC 04 LDA $04FC,X     Zähler von
 .,CED2 1D FE 04 ORA $04FE,X     ... Tongenerator (x) abgelaufen ?
@@ -10313,7 +10025,6 @@
 .:CEEE EF 9F                    .byte $ef, $9f
 
                                 *** UHR TAKT
-
 .,CEF0 E6 A5    INC $A5         Systemuhr
 .,CEF2 D0 06    BNE $CEFA       ... um
 .,CEF4 E6 A4    INC $A4         ... 1
@@ -10344,14 +10055,12 @@
 .,CF25 60       RTS             ENDE
 
                                 *** UHR LESEN
-
 .,CF26 78       SEI
 .,CF27 A5 A5    LDA $A5         Übergibt
 .,CF29 A6 A4    LDX $A4         ... Systemzeit
 .,CF2B A4 A3    LDY $A3         ... an Akku, X-Reg., Y-Reg.
 
                                 *** UHR STELLEN
-
 .,CF2D 78       SEI
 .,CF2E 85 A5    STA $A5         Übernimmt
 .,CF30 86 A4    STX $A4         ... Systemzeit
@@ -10360,7 +10069,6 @@
 .,CF35 60       RTS             ENDE
 
                                 *** MONITOR-MELDUNG
-
 .:CF36 0D 4D 4F 4E 49 54 4F 52  .byte $0d 'monitor' $8d
 .:CF3E 8D
 .:CF3F 0D 42 52 45 41 CB        .byte $0d 'break'
@@ -10372,7 +10080,6 @@
 .:CF60 20 45 52 52 4F D2        .byte ' erroR'
 
                                 *** MONITOR-MELDUNG AUSGEBEN
-
 .,CF66 BD 36 CF LDA $CF36,X     Holt Zeichen aus Text
 .,CF69 08       PHP
 .,CF6A 29 7F    AND #$7F        Löscht Bit 7
@@ -10383,7 +10090,6 @@
 .,CF73 60       RTS             ENDE
 
                                 *** ABSCHLUSS DER ZEILENÜBERNAHME
-
 .,CF74 A9 0D    LDA #$0D
 .,CF76 A6 98    LDX $98         Eingabekanal gleich
 .,CF78 E0 03    CPX #$03        ... Bildschirm ?
@@ -10396,7 +10102,6 @@
 .,CF87 4C B0 D9 JMP $D9B0       Register wiederherstellen
 
                                 *** DIVERSE PROGRAMMTEILE
-
 .,CF8A BD 13 01 LDA $0113,X     Holt Farbcodes im RAM
 .,CF8D 2C F9 07 BIT $07F9       Flag für Farbcodes im ROM gesetzt ?
 .,CF90 10 03    BPL $CF95       Nein, dann $cf95
@@ -10424,7 +10129,6 @@
 .,CFBE 60       RTS             ENDE
 
                                 *** DATASETTE UND UHR BEDIENEN
-
 .,CFBF AD 10 FD LDA $FD10       PLAY-Taste
 .,CFC2 29 04    AND #$04        ... gedrückt ?
 .,CFC4 D0 1B    BNE $CFE1       Nein, dann $cfe1
@@ -10451,7 +10155,6 @@
                                 DER BEREICH $CFF7-$CFFF IST MIT $FF BELEGT
 
                                 *** ZEICHENSATZ
-
                                 Zeichen: 0 Klammeraffe
 .:D000 3C                       .byte % 00111100
 .:D001 66                       .byte % 01100110
@@ -12760,7 +12463,6 @@
                                 (alt) d800 04 18 .byte $04 $18 (Alte Betriebssystem-Version)
 
                                 *** BILDSCHIRM-ZEILENADRESSEN
-
 .:D802 00 28 50 78 A0 C8 F0 18  Low-Bytes
 .:D80A 40 68 90 B8 E0 08 30 58
 .:D812 80 A8 D0 F8 20 48 70 98
@@ -12771,13 +12473,11 @@
 .:D833 0F
 
                                 *** SCREEN
-
 .,D834 A2 28    LDX #$28        Spaltenzahl 40 nach X-Reg.
 .,D836 A0 19    LDY #$19        Zeilenzahl 25 nach Y-Reg.
 .,D838 60       RTS             ENDE
 
                                 *** PLOT
-
 .,D839 B0 0E    BCS $D849       Carry=1 ?, dann $d849
 .,D83B 86 CD    STX $CD         Schreibt Zeile, in der sich der Cursor befindet
 .,D83D 86 C4    STX $C4         Schreibt X-Position des Cursors für Eingabe
@@ -12790,7 +12490,6 @@
 .,D84D 60       RTS             ENDE
 
                                 *** EDITOR RESET
-
 .,D84E A9 0C    LDA #$0C        Setzt Video-RAM-Anfang
 .,D850 8D 3E 05 STA $053E       ... auf Page 12
 .,D853 A9 03    LDA #$03        Ausgabekanal
@@ -12818,7 +12517,6 @@
 .,D888 20 70 DE JSR $DE70       Stellt vollen Bildschirm her
 
                                 *** CLEAR SCREEN
-
 .,D88B 20 9A D8 JSR $D89A       HOME
 .,D88E 20 AA D8 JSR $D8AA       Setzt Cursorzeiger auf Zeile (X-Reg.)
 .,D891 20 F7 DA JSR $DAF7       Löscht Zeile (X-Reg.)
@@ -12827,7 +12525,6 @@
 .,D898 90 F4    BCC $D88E       Nein, dann $d88e
 
                                 *** HOME
-
 .,D89A AE E6 07 LDX $07E6       Holt oberste Zeile
 .,D89D 86 CD    STX $CD         Schreibt Zeile, in der sich der Cursor befindet
 .,D89F 86 C4    STX $C4         Schreibt X-Position des Cursors für Eingabe
@@ -12848,7 +12545,6 @@
 .,D8C0 60       RTS             ENDE
 
                                 *** CODE AUS TASTENPUFFER HOLEN ***  (Alte Betriebssystem-Version)
-
                                 (alt) d8c1 ac 5d 05 ldy $055d Holt Funktionstasten-Index
                                 (alt) d8c4 f0 0e beq $d8d4 Keine Funktionstaste gedrückt ?, dann $d8d5
                                 (alt) d8c6 ac 5e 05 ldy $055e Holt Zeiger in Textpuffer
@@ -12871,7 +12567,6 @@
                                 (alt) d8e9 60 rts ENDE
 
                                 *** CODE AUS TASTENPUFFER HOLEN ***  (Neue Betriebssystem-Version)
-
 .,D8C1 AE 5D 05 LDX $055D       Holt Funktionstasten-Index
 .,D8C4 F0 0F    BEQ $D8D5       Keine Funktionstaste gedrückt ?, dann $d8d5
 .,D8C6 AC 5E 05 LDY $055E       Holt Zeiger in Textpuffer
@@ -12895,7 +12590,6 @@
 .,D8E9 60       RTS             ENDE
 
                                 *** EINGABE VOM BILDSCHIRM
-
 .,D8EA 20 49 DC JSR $DC49       PRINT
 .,D8ED 20 B4 D8 JSR $D8B4       Setzt Zeiger in Farb-RAM
 .,D8F0 A4 CA    LDY $CA         Holt Cursorspalte
@@ -12954,7 +12648,6 @@
 .,D962 4C 77 D9 JMP $D977       Zeile übernehmen
 
                                 *** ZEICHEN VOM BILDSCHIRM HOLEN
-
 .,D965 98       TYA             X-Reg.
 .,D966 48       PHA             ... und
 .,D967 8A       TXA             ... Y-Reg.
@@ -13002,7 +12695,6 @@
 .,D9B9 60       RTS             ENDE
 
                                 *** ANFÜHRUNGSZEICHEN-MODUS SETZEN/LÖSCHEN
-
 .,D9BA C9 22    CMP #$22        Zeichen gleich Anführungszeichen (") ?
 .,D9BC D0 08    BNE $D9C6       Nein, dann $d9c6
 .,D9BE A5 CB    LDA $CB         Holt Flag für Anführungszeichen-Modus
@@ -13012,7 +12704,6 @@
 .,D9C6 60       RTS             ENDE
 
                                 *** ABSCHLUSS VON PRINT
-
 .,D9C7 A5 CE    LDA $CE         Holt ausgegebenes Zeichen
 .,D9C9 8D EB 07 STA $07EB       Schreibt letztes ausgegebenes Zeichen
 .,D9CC 68       PLA             Holt Y-Reg.
@@ -13060,7 +12751,6 @@
 .,DA20 60       RTS             ENDE
 
                                 *** SCROLL AUF
-
 .,DA21 A6 CD    LDX $CD         Holt Cursorzeile
 .,DA23 EC E5 07 CPX $07E5       Cursorzeile kleiner unterste Bildschirmzeile ?
 .,DA26 90 10    BCC $DA38       Ja, dann $da38
@@ -13075,7 +12765,6 @@
 .,DA3A 4C A8 D8 JMP $D8A8       Setzt Cursorzeiger
 
                                 *** BILDSCHIRMZEILE UMKOPIEREN
-
 .,DA3D BD 02 D8 LDA $D802,X     Holt Adresse der Zeile (Low)
 .,DA40 85 A9    STA $A9         Schreibt Zeiger in Farb-RAM (Low)
 .,DA42 85 C0    STA $C0         Schreibt Zeiger in Zeichen-RAM (Low)
@@ -13094,7 +12783,6 @@
 .,DA5D 60       RTS             ENDE
 
                                 *** LEERZEILE EINFÜGEN
-
 .,DA5E A6 C4    LDX $C4         Holt letzten Zeilenwert
 .,DA60 30 06    BMI $DA68       Flag für 'Ganze Zeile' gesetzt ?, dann $da68
 .,DA62 E4 CD    CPX $CD         Letzter Zeilenwert kleiner Cursorzeile ?
@@ -13181,7 +12869,6 @@
 .,DB10 60       RTS             ENDE
 
                                 *** TASTATURABFRAGE
-
 .,DB11 A9 00    LDA #$00        Initialisiert
 .,DB13 8D 43 05 STA $0543       ... SHIFT-Flag
 .,DB16 A0 40    LDY #$40        Setzt Offset
@@ -13235,14 +12922,12 @@
 .,DB6D 6C 45 05 JMP ($0545)     KEYLOG
 
                                 *** DEKODER-ABFRAGE
-
 .,DB70 8D 30 FD STA $FD30       Tastaturdekoder Eingang
 .,DB73 8D 08 FF STA $FF08       Tastaturdekoder Ausgang
 .,DB76 AD 08 FF LDA $FF08       Holt Code
 .,DB79 60       RTS             ENDE
 
                                 *** KEYLOG
-
 .,DB7A AD 43 05 LDA $0543       Holt SHIFT-Flag
 .,DB7D C9 03    CMP #$03        SHIFT und Commodore-Taste gedrückt ?
 .,DB7F D0 19    BNE $DB9A       Nein, dann $db9a
@@ -13339,12 +13024,10 @@
 .,DC40 60       RTS             ENDE
 
                                 *** CODES FÜR FUNKTIONSTASTEN
-
 .:DC41 85 89 86 8A              .byte $85 $89 $86 $8a
 .:DC45 87 8B 88 8C              .byte $87 $8b $88 $8c
 
                                 *** PRINT
-
 .,DC49 85 CE    STA $CE         Speichert Code
 .,DC4B 48       PHA             Rettet
 .,DC4C 8A       TXA             ... X-Reg.
@@ -13382,7 +13065,6 @@
 .,DC89 4C 47 DD JMP $DD47       Bearbeitet SHIFT-Zeichen
 
                                 *** RETURN-CODE
-
 .,DC8C 20 95 DF JSR $DF95       Setzt Cursor ans Zeilenende
 .,DC8F E8       INX             Erhöht Zeilennummer um 1
 .,DC90 20 4A DF JSR $DF4A       (CLRBIT) Zeilentabelle
@@ -13391,7 +13073,6 @@
 .,DC98 20 21 DA JSR $DA21       Scroll auf
 
                                 *** ESC-O (FLAGS LÖSCHEN)
-
 .,DC9B A9 00    LDA #$00        Initialisiert
 .,DC9D 85 CF    STA $CF         ... Insert-Flag
 .,DC9F 85 C2    STA $C2         ... Reverse-Flag
@@ -13400,7 +13081,6 @@
 .,DCA6 60       RTS             ENDE
 
                                 *** STEUERCODES
-
 .,DCA7 C9 1B    CMP #$1B        'ESC'-Code ?
 .,DCA9 F0 4E    BEQ $DCF9       Ja, dann $dcf9
 .,DCAB A6 CF    LDX $CF         Insert-Modus aktiv ?
@@ -13443,13 +13123,11 @@
 .,DCF9 60       RTS             ENDE
 
                                 *** CURSOR RIGHT
-
 .,DCFA 20 BF DF JSR $DFBF       Cursor nach rechts
 .,DCFD B0 04    BCS $DD03       Rand überschritten ?, dann neue Zeile
 .,DCFF 60       RTS             ENDE
 
                                 *** CURSOR DOWN
-
 .,DD00 20 21 DA JSR $DA21       Zeilennummer erhöhen und ggf. Scroll auf
 .,DD03 20 39 DF JSR $DF39       (GETBIT) Zeilentabelle
 .,DD06 B0 03    BCS $DD0B       Bit gesetzt ?, dann $dd0b
@@ -13459,7 +13137,6 @@
 .,DD0C 60       RTS             ENDE
 
                                 *** CURSOR UP
-
 .,DD0D AE E6 07 LDX $07E6       Holt 1. Bildschirmzeile
 .,DD10 E4 CD    CPX $CD         Cursor bereits in 1. Zeile ?
 .,DD12 B0 F8    BCS $DD0C       Ja, dann fertig
@@ -13468,7 +13145,6 @@
 .,DD19 4C A8 D8 JMP $D8A8       Setzt Cursorzeiger
 
                                 *** CURSOR LEFT
-
 .,DD1C 20 D4 DF JSR $DFD4       Schiebt Cursor um 1 nach links
 .,DD1F B0 EB    BCS $DD0C       War Cursor in HOME-Position ?, dann fertig
 .,DD21 D0 E8    BNE $DD0B       Ist Cursor nicht am rechten Rand ?, dann $dd0b
@@ -13476,33 +13152,28 @@
 .,DD25 D0 ED    BNE $DD14       Cursor up
 
                                 *** TEXT-MODUS
-
 .,DD27 AD 13 FF LDA $FF13       Holt Basisadresse des Zeichengenerators (TED)
 .,DD2A 09 04    ORA #$04        Bit 2 setzen
 .,DD2C D0 15    BNE $DD43       Schreibt TED-Register
 
                                 *** SHIFT - C= - SPERRE
-
 .,DD2E A9 80    LDA #$80        Holt FLAG für SHIFT - C= - Sperre
 .,DD30 0D 47 05 ORA $0547       Setzt Flag
 .,DD33 30 05    BMI $DD3A       Byte zurückschreiben
 
                                 *** SHIFT - C= - FREIGABE
-
 .,DD35 A9 7F    LDA #$7F        Holt FLAG für SHIFT - C= - Freigabe
 .,DD37 2D 47 05 AND $0547       Setzt Flag
 .,DD3A 8D 47 05 STA $0547       Schreibt Byte zurück
 .,DD3D 60       RTS             ENDE
 
                                 *** GRAFIK-MODUS
-
 .,DD3E AD 13 FF LDA $FF13       Holt Basisadresse des Zeichengenerators (TED)
 .,DD41 29 FB    AND #$FB        Löscht Bit 2
 .,DD43 8D 13 FF STA $FF13       Schreibt TED-Register zurück
 .,DD46 60       RTS             ENDE
 
                                 *** SHIFT-CODES BEARBEITEN
-
 .,DD47 29 7F    AND #$7F        Löscht Bit 7
 .,DD49 C9 7F    CMP #$7F        Bit 0 Bit 6 gesetzt ?
 .,DD4B D0 02    BNE $DD4F       Nein, dann $dd4f
@@ -13543,7 +13214,6 @@
 .,DD96 4C E6 DC JMP $DCE6       Gibt ggf. Farbcode aus
 
                                 *** DELETE
-
 .,DD99 20 1C DD JSR $DD1C       Cursor left
 .,DD9C 20 F6 DF JSR $DFF6       Speichert Cursor-Position
 .,DD9F B0 10    BCS $DDB1       Cursor in HOME-Position ?, dann $ddb1
@@ -13567,7 +13237,6 @@
 .,DDCB 4C A1 DD JMP $DDA1       Zurück zum Anfang
 
                                 *** INSERT
-
 .,DDCE 20 F6 DF JSR $DFF6       Rettet Cursorposition
 .,DDD1 20 95 DF JSR $DF95       Setzt Cursor an Zeilenende
 .,DDD4 E4 FE    CPX $FE         Insert
@@ -13593,7 +13262,6 @@
 .,DE03 4C B1 DD JMP $DDB1       Stellt Cursorposition wieder her
 
                                 *** ESC-SEQUENZ
-
 .,DE06 29 7F    AND #$7F        Löscht Bit 7
 .,DE08 38       SEC             Verschiebt Code
 .,DE09 E9 41    SBC #$41        ... in den Bereich ($00-$16)
@@ -13608,7 +13276,6 @@
 .,DE19 60       RTS             Ruft Routine auf
 
                                 *** ESC-TABELLE
-
 .:DE1A 28 DF                    $df29          ESC-A  Auto-Insert einschalten
 .:DE1C 5F DE                    $de60          ESC-B  WINDOW-Untergrenze
 .:DE1E 25 DF                    $df26          ESC-C  Auto-Insert ausschalten
@@ -13634,7 +13301,6 @@
 .:DE46 03 DF                    $df03          ESC-W  Scroll ab
 
                                 *** ESC-R  BILDSCHIRMFENSTER MIT RAND
-
 .,DE48 20 70 DE JSR $DE70       Stellt gesamten Bildschirm zur Verfügung
 .,DE4B 20 8B D8 JSR $D88B       Löscht Bildschirm
 .,DE4E A9 01    LDA #$01        Setzt
@@ -13646,12 +13312,10 @@
 .,DE5B 4C 9A D8 JMP $D89A       Cursor in Home-Position
 
                                 *** ESC-T  WINDOW-OBERGRENZE
-
 .,DE5E 18       CLC             Flag für Obergrenze
 .:DE5F 24                       .byte $24
 
                                 *** ESC-B  WINDOW-UNTERGRENZE
-
 .,DE60 38       SEC             Flag für Untergrenze
 .,DE61 A6 CA    LDX $CA         Holt Cursorspalte
 .,DE63 A5 CD    LDA $CD         Holt Cursorzeile
@@ -13661,7 +13325,6 @@
 .,DE6D 4C 80 DE JMP $DE80       Löscht Zeilentabelle
 
                                 *** VOLLEN BILDSCHIRM HERSTELLEN
-
 .,DE70 A9 18    LDA #$18        Holt maximale
 .,DE72 A2 27    LDX #$27        ... Bildschirmgröße (25*40)
 .,DE74 20 67 DE JSR $DE67       Schreibt untere Bildschirmgrenze
@@ -13677,7 +13340,6 @@
 .,DE8A 60       RTS             ENDE
 
                                 *** ESC-I  ZEILE EINFÜGEN
-
 .,DE8B 20 5E DA JSR $DA5E       Scroll ab
 .,DE8E 20 A1 D8 JSR $D8A1       Setzt Cursorzeiger
 .,DE91 E8       INX             Erhöht Zeilenzeiger
@@ -13691,7 +13353,6 @@
 .,DE9F 60       RTS             ENDE
 
                                 *** ESC-D  ZEILE LÖSCHEN
-
 .,DEA0 20 87 DF JSR $DF87       Setzt Cursor an Zeilenanfang
 .,DEA3 AD E6 07 LDA $07E6       Holt 1. Zeile
 .,DEA6 48       PHA             Zeile auf Stack
@@ -13713,7 +13374,6 @@
 .,DEC8 4C A1 D8 JMP $D8A1       Setzt Cursor-Zeiger
 
                                 *** ESC-Q  ZEILE RECHTS VOM CURSOR LÖSCHEN
-
 .,DECB 20 F6 DF JSR $DFF6       Rettet Cursorposition
 .,DECE 20 FD DA JSR $DAFD       Löscht Zeile ab Cursor
 .,DED1 E6 CD    INC $CD         Erhöht Cursorzeile um 1
@@ -13724,7 +13384,6 @@
 .,DEDE 4C B1 DD JMP $DDB1       Stellt Cursorposition wieder her
 
                                 *** ESC-P  ZEILE LINKS VOM CURSOR LÖSCHEN
-
 .,DEE1 20 F6 DF JSR $DFF6       Rettet Cursorposition
 .,DEE4 20 FF DF JSR $DFFF       Gibt Leerzeichen aus
 .,DEE7 CC E7 07 CPY $07E7       Linker Rand erreicht ?
@@ -13735,7 +13394,6 @@
 .,DEF4 90 EE    BCC $DEE4       Springt immer nach $dee4
 
                                 *** ESC-V  SCROLL AUF
-
 .,DEF6 20 F6 DF JSR $DFF6       Rettet Cursorposition
 .,DEF9 8A       TXA             Cursorzeile auf
 .,DEFA 48       PHA             ... Stack retten
@@ -13745,7 +13403,6 @@
 .,DF01 4C DE DE JMP $DEDE       Stellt Cursorposition wieder her
 
                                 *** ESC-W  SCROLL AB
-
 .,DF04 20 F6 DF JSR $DFF6       Rettet Cursorposition
 .,DF07 20 39 DF JSR $DF39       (GETBIT) Zeilentabelle
 .,DF0A B0 03    BCS $DF0F       Bit gesetzt ?, dann $df0f
@@ -13758,29 +13415,24 @@
 .,DF1A 4C DE DE JMP $DEDE       Stellt Cursorposition wieder her
 
                                 *** ESC-L  SCROLLING FREIGEBEN
-
 .,DF1D A9 00    LDA #$00        Flag für Freigabe
 .:DF1F 2C                       .byte $2c
 
                                 *** ESC-M  SCROLLING SPERREN
-
 .,DF20 A9 80    LDA #$80        Flag für Sperre
 .,DF22 8D E9 07 STA $07E9       Schreibt Scroll-Flag
 .,DF25 60       RTS             ENDE
 
                                 *** ESC-C  AUTO-INSERT AUS
-
 .,DF26 A9 00    LDA #$00        Flag für AUS
 .:DF28 2C                       .byte $2c
 
                                 *** ESC-A  AUTO-INSERT EIN
-
 .,DF29 A9 FF    LDA #$FF        Flag für EIN
 .,DF2B 8D EA 07 STA $07EA       Schreibt Insert-Flag
 .,DF2E 60       RTS             ENDE
 
                                 *** ZEICHEN VOM BILDSCHIRM HOLEN
-
 .,DF2F A4 CA    LDY $CA         Holt Cursorzeiger
 .,DF31 B1 EA    LDA ($EA),Y     Holt Farbe an Stelle des Cursors
 .,DF33 8D ED 07 STA $07ED       Speichert Farbcode
@@ -13788,7 +13440,6 @@
 .,DF38 60       RTS             ENDE
 
                                 *** ZEILENTABELLE
-
                                 . (GETBIT)
 .,DF39 A6 CD    LDX $CD         Holt Cursorzeile
 .,DF3B 20 66 DF JSR $DF66       Erzeugt Bitposition
@@ -13829,7 +13480,6 @@
 .:DF7A 80 40 20 10 08 04 02 01
 
                                 *** ESC-J  SETZT CURSOR AN ZEILENANFANG
-
 .,DF82 AC E7 07 LDY $07E7       Setzt Cursorspalte
 .,DF85 84 CA    STY $CA         ... gleich linken Rand
 .,DF87 20 39 DF JSR $DF39       (GETBIT) Zeilentabelle
@@ -13840,7 +13490,6 @@
 .,DF92 4C A8 D8 JMP $D8A8       Setzt Cursorzeiger
 
                                 *** ESC-K  SETZT CURSOR ANS ZEILENENDE
-
 .,DF95 E6 CD    INC $CD         Erhöht aktuelle Zeile um 1
 .,DF97 20 39 DF JSR $DF39       (GETBIT) Zeilentabelle
 .,DF9A B0 F9    BCS $DF95       Bit gesetzt ?, dann $df95
@@ -13861,7 +13510,6 @@
 .,DFBE 60       RTS             ENDE
 
                                 *** CURSOR RECHTS
-
 .,DFBF 48       PHA             Akku auf Stack retten
 .,DFC0 A4 CA    LDY $CA         Holt Cursorspalte
 .,DFC2 CC E8 07 CPY $07E8       Cursor am rechten Rand ?
@@ -13876,7 +13524,6 @@
 .,DFD3 60       RTS             ENDE
 
                                 *** CURSOR LINKS
-
 .,DFD4 A4 CA    LDY $CA         Holt Cursorspalte
 .,DFD6 88       DEY             Cursorspalte um 1 verringern
 .,DFD7 30 05    BMI $DFDE       Linker Rand überschritten ?, dann $dfde
@@ -13896,7 +13543,6 @@
 .,DFF5 60       RTS             ENDE
 
                                 *** CURSORPOSITION RETTEN
-
 .,DFF6 A4 CA    LDY $CA         Speichert
 .,DFF8 84 CC    STY $CC         ... Cursorspalte
 .,DFFA A6 CD    LDX $CD         Speichert
@@ -13904,7 +13550,6 @@
 .,DFFE 60       RTS             ENDE
 
                                 *** SCHREIBT ZEICHEN AUF BILDSCHIRM
-
 .,DFFF A9 20    LDA #$20        Zeichen gleich Leerzeichen
 .,E001 A4 CA    LDY $CA         Holt Cursorspalte
 .,E003 91 C8    STA ($C8),Y     Schreibt Zeichen in Bildschirmzeile
@@ -13921,7 +13566,6 @@
 .,E01D 60       RTS             ENDE
 
                                 *** TASTENCODE-TABELLE
-
 .:E01E 26 E0                    $e026        Tabelle 1: Taste allein
 .:E020 67 E0                    $e067        Tabelle 2: SHIFT + Taste
 .:E022 A8 E0                    $e0ab        Tabelle 3: C= + Taste
@@ -13967,14 +13611,12 @@
 .:E129 FF
 
                                 *** RUN-TEXT
-
 .:E12A 44 CC 22 2A              'dL"*'
 .:E12E 0D                       CR-Code
 .:E12F 52 55 4E                 'run'
 .:E132 0D                       CR-Code
 
                                 *** FARB-TABELLEN
-
                                 CODES DER FARBTASTEN
 .:E133 90 05 1C 9F 9C 1E 1F 9E
 .:E13B 81 95 96 97 98 99 9A 9B
@@ -13983,12 +13625,10 @@
 .:E14B 48 29 5A 6B 5C 6D 2E 5F
 
                                 *** TALK
-
 .,E153 09 40    ORA #$40        TALK-Bit
 .:E155 2C                       .byte $2c
 
                                 *** LISTEN
-
 .,E156 09 20    ORA #$20        LISTEN-Bit
 .,E158 48       PHA             Geräteadresse auf Stack legen
 .,E159 24 94    BIT $94         Byte im Puffer ?
@@ -14012,7 +13652,6 @@
 .,E17E 20 DC E2 JSR $E2DC       Wartet 1 Millisekunde
 
                                 *** BYTE AUSGEBEN
-
 .,E181 78       SEI
 .,E182 20 C6 E2 JSR $E2C6       Gibt DATA 0 aus
 .,E185 20 D4 E2 JSR $E2D4       Data Eingabe
@@ -14074,7 +13713,6 @@
 .,E1F5 90 4B    BCC $E242       ... nach $e242
 
                                 *** SECOND
-
 .,E1F7 85 95    STA $95         Schreibt Sekundäradresse in Puffer für Ausgabe
 .,E1F9 20 77 E1 JSR $E177       Gibt Byte aus
 .,E1FC A5 01    LDA $01         Gibt
@@ -14083,7 +13721,6 @@
 .,E202 60       RTS             ENDE
 
                                 *** TKSA
-
 .,E203 85 95    STA $95         Schreibt Sekundäradresse in Puffer für Ausgabe
 .,E205 20 77 E1 JSR $E177       Gibt Byte aus
 .,E208 24 90    BIT $90         Holt Status
@@ -14099,7 +13736,6 @@
 .:E21C FF                       ???
 
                                 *** CIOUT
-
 .,E21D 24 94    BIT $94         Byte im Puffer ?
 .,E21F 30 05    BMI $E226       Ja, dann $e226
 .,E221 38       SEC             Setzt
@@ -14113,7 +13749,6 @@
 .,E22E 60       RTS             ENDE
 
                                 *** UNTALK
-
 .,E22F 78       SEI             Kein Interrupt zugelassen
 .,E230 20 BF E2 JSR $E2BF       Gibt Clock 1 aus
 .,E233 A5 01    LDA $01         Gibt
@@ -14123,7 +13758,6 @@
 .,E23B D0 02    BNE $E23F       Springt nach $e23f
 
                                 *** UNLISTEN
-
 .,E23D A9 3F    LDA #$3F        Holt Code für 'UNLISTEN'
 .,E23F 20 58 E1 JSR $E158       LISTEN/TALK
 .,E242 20 FC E1 JSR $E1FC       Gibt 'ATN' aus
@@ -14136,7 +13770,6 @@
 .,E24F 4C C6 E2 JMP $E2C6       Gibt Data 0 aus
 
                                 *** ACPTR: BYTE EMPFANGEN
-
 .,E252 78       SEI             Kein Interrupt zugelassen
 .,E253 A9 00    LDA #$00        Initialisiert
 .,E255 85 AA    STA $AA         ... Ende-Flag
@@ -14194,7 +13827,6 @@
 .,E2B7 60       RTS             ENDE
 
                                 *** BUS-AUSGABE
-
 .,E2B8 A5 01    LDA $01         Gibt
 .,E2BA 29 FD    AND #$FD        ... Clock 0
 .,E2BC 85 01    STA $01         ... aus
@@ -14213,7 +13845,6 @@
 .,E2D3 60       RTS             ENDE
 
                                 *** BUS-EMPFANG
-
 .,E2D4 A5 01    LDA $01         Ist Ein-/Ausgabe-Port
 .,E2D6 C5 01    CMP $01         ... stabil ?
 .,E2D8 D0 FA    BNE $E2D4       Nein, dann warten
@@ -14221,7 +13852,6 @@
 .,E2DB 60       RTS             ENDE
 
                                 *** ZEITSCHLEIFEN
-
 .,E2DC 20 F8 E2 JSR $E2F8       Setzt Timer 2 (1 Millisekunde)
 .,E2DF A9 10    LDA #$10        Unterlauf von
 .,E2E1 2C 09 FF BIT $FF09       ... Timer 2 ?
@@ -14256,7 +13886,6 @@
 .,E318 60       RTS             ENDE
 
                                 *** PRÜFT PLAY-TASTE
-
 .,E319 38       SEC             Einsprungadresse bei SAVE (Carry=1)
 .:E31A 24                       .byte $24
 .,E31B 18       CLC             Einsprungadresse bei LOAD/VERIFY (Carry=0)
@@ -14291,7 +13920,6 @@
 .,E363 60       RTS             ENDE
 
                                 *** KASSETTENPORT EINSCHALTEN
-
 .,E364 78       SEI             Kein Interrupt zugelassen
 .,E365 AD 06 FF LDA $FF06       Schaltet
 .,E368 29 EF    AND #$EF        ... Bildschirm
@@ -14303,7 +13931,6 @@
 .,E377 60       RTS             ENDE
 
                                 *** KASSETTENPORT AUSSCHALTEN
-
 .,E378 78       SEI             Kein Interrupt zugelassen
 .,E379 AD 06 FF LDA $FF06       Schaltet
 .,E37C 09 10    ORA #$10        ... Bildschirm
@@ -14316,7 +13943,6 @@
 .,E38C 60       RTS             ENDE
 
                                 *** MOTOR EINSCHALTEN
-
 .,E38D 08       PHP
 .,E38E 38       SEC             Setzt
 .,E38F 6E FC 07 ROR $07FC       Motor-Flag
@@ -14331,19 +13957,16 @@
 .,E3A1 60       RTS             ENDE
 
                                 *** COPYRIGHT
-
 .:E3A2 43 31 39 38 34 43 4F 4D  'c1984commodore'
 .:E3AA 4D 4F 44 4F 52 45
 
                                 *** MOTOR AUSSCHALTEN
-
 .,E3B0 A5 01    LDA $01         Schaltet
 .,E3B2 09 08    ORA #$08        ... Motor
 .,E3B4 85 01    STA $01         ... aus
 .,E3B6 60       RTS             ENDE
 
                                 *** KASSETTENPUFFER LÖSCHEN
-
 .,E3B7 A0 00    LDY #$00        Initialisiert Offset im Kassettenpuffer
 .,E3B9 A9 20    LDA #$20        Holt Leerzeichen
 .,E3BB 91 B6    STA ($B6),Y     Schreibt Leerzeichen in Puffer
@@ -14353,7 +13976,6 @@
 .,E3C2 60       RTS             ENDE
 
                                 *** INITIALISIERT PUFFERZEIGER
-
 .,E3C3 48       PHA
 .,E3C4 A9 33    LDA #$33        Setzt
 .,E3C6 85 B6    STA $B6         ... Zeiger
@@ -14363,7 +13985,6 @@
 .,E3CD 60       RTS             ENDE
 
                                 *** ABBRUCH DURCH STOP-TASTE
-
 .,E3CE 20 CB FB JSR $FBCB       STOP-Taste gedrückt ?
 .,E3D1 90 10    BCC $E3E3       Nein, dann $e3e3
 .,E3D3 20 B0 E3 JSR $E3B0       Motor ausschalten
@@ -14376,7 +13997,6 @@
 .,E3E3 60       RTS             ENDE
 
                                 *** TIMER SETZEN
-
 .,E3E4 AD 09 FF LDA $FF09       Ist Timer 1 abgelaufen
 .,E3E7 2D 0A FF AND $FF0A       ... und Kassettenport
 .,E3EA 29 08    AND #$08        ... eingeschaltet ?
@@ -14401,7 +14021,6 @@
 .,E412 60       RTS             ENDE
 
                                 *** PULS SCHREIBEN
-
 .,E413 38       SEC             Carry=1 (für einmalige Wiederholung)
 .,E414 B0 01    BCS $E417       Springt immer nach $e417
 .,E416 18       CLC             EINSPRUNG
@@ -14427,7 +14046,6 @@
 .,E446 60       RTS             ENDE
 
                                 *** ZEITEN SETZEN
-
 .,E447 A9 4E    LDA #$4E        Setzt
 .,E449 8D C8 07 STA $07C8       ... Zeit
 .,E44C A9 03    LDA #$03        ... gleich
@@ -14445,28 +14063,24 @@
 .,E467 60       RTS             ENDE
 
                                 *** BIT 0 SENDEN
-
 .,E468 20 52 E4 JSR $E452       Zeit gleich 208 Mikrosekunden
 .,E46B 20 13 E4 JSR $E413       Schreibt Puls
 .,E46E 20 5D E4 JSR $E45D       Zeit gleich 420 Mikrosekunden
 .,E471 4C 13 E4 JMP $E413       Schreibt Puls
 
                                 *** BIT 1 SENDEN
-
 .,E474 20 5D E4 JSR $E45D       Zeit gleich 420 Mikrosekunden
 .,E477 20 13 E4 JSR $E413       Schreibt Puls
 .,E47A 20 52 E4 JSR $E452       Zeit gleich 208 Mikrosekunden
 .,E47D 4C 13 E4 JMP $E413       Schreibt Puls
 
                                 *** STARTBIT SENDEN
-
 .,E480 20 47 E4 JSR $E447       Zeit gleich 846 Mikrosekunden
 .,E483 20 13 E4 JSR $E413       Schreibt Puls
 .,E486 20 5D E4 JSR $E45D       Zeit gleich 420 Mikrosekunden
 .,E489 4C 13 E4 JMP $E413       Schreibt Puls
 
                                 *** BYTE SCHREIBEN
-
 .,E48C 85 A7    STA $A7         Datenbyte zwischenspeichern
 .,E48E A9 01    LDA #$01        Holt Ein-/Ausgabe-Port
 .,E490 8D B1 07 STA $07B1       Schreibt Prüfsumme
@@ -14488,7 +14102,6 @@
 .,E4B9 60       RTS             ENDE
 
                                 *** STRING SCHREIBEN
-
 .,E4BA BA       TSX             Stack-Zeiger
 .,E4BB 8E BE 07 STX $07BE       ... zwischenspeichern
 .,E4BE A5 01    LDA $01         Legt
@@ -14562,7 +14175,6 @@
 .,E534 60       RTS             ENDE
 
                                 *** PUFFER SCHREIBEN
-
 .,E535 20 19 E3 JSR $E319       Prüft PLAY-Taste
 .,E538 20 64 E3 JSR $E364       Kassettenport einschalten
 .,E53B 20 8D E3 JSR $E38D       Motor einschalten
@@ -14589,7 +14201,6 @@
 .,E569 4C 78 E3 JMP $E378       Kassettenport ausschalten
 
                                 *** HEADERBLOCK SCHREIBEN
-
 .,E56C 20 C3 E3 JSR $E3C3       Initialisiert Pufferzeiger
 .,E56F 20 B7 E3 JSR $E3B7       Löscht Kassettenpuffer
 .,E572 A0 00    LDY #$00
@@ -14622,7 +14233,6 @@
 .,E5AD 4C 35 E5 JMP $E535       Schreibt Puffer auf Band
 
                                 *** SPEICHERBEREICH SCHREIBEN
-
 .,E5B0 20 19 E3 JSR $E319       Prüft PLAY-Taste
 .,E5B3 20 64 E3 JSR $E364       Kassettenport einschalten
 .,E5B6 20 8D E3 JSR $E38D       Motor einschalten
@@ -14654,7 +14264,6 @@
 .,E5ED 4C 78 E3 JMP $E378       Kassettenport ausschalten
 
                                 *** EOT-BLOCK SCHREIBEN
-
 .,E5F0 20 B7 E3 JSR $E3B7       Löscht Kassettenpuffer
 .,E5F3 A9 05    LDA #$05        Holt Filetyp 5
 .,E5F5 85 F8    STA $F8         ... (End Of Tape)
@@ -14662,7 +14271,6 @@
 .:E5FA 40 00 80                 .byte $40 $00 $80
 
                                 *** PULS LESEN
-
 .,E5FD AE B8 07 LDX $07B8       Holt Zeitkonstante
 .,E600 AC B9 07 LDY $07B9       ... für kurzen Puls
 .,E603 AD BB 07 LDA $07BB       Holt Zeitkonstante
@@ -14732,7 +14340,6 @@
 .:E68E 40 00 80                 .byte $40 $00 $80
 
                                 *** BIT LESEN
-
 .,E691 20 FD E5 JSR $E5FD       Puls lesen
 .,E694 B0 3D    BCS $E6D3       Kein Puls ?, dann Fehler
 .,E696 70 12    BVS $E6AA       Kurzer Puls ?, dann $e6aa
@@ -14776,7 +14383,6 @@
 .,E6D4 60       RTS             ENDE
 
                                 *** STARTBIT SUCHEN
-
 .,E6D5 BA       TSX             Stack-Zeiger
 .,E6D6 8E BF 07 STX $07BF       ... zwischenspeichern
 .,E6D9 18       CLC             Setzt
@@ -14791,7 +14397,6 @@
 .,E6EB 60       RTS             ENDE
 
                                 *** BYTE LESEN
-
 .,E6EC 2C CC 07 BIT $07CC       Flag für Startbit gesetzt ?
 .,E6EF 30 51    BMI $E742       Ja, dann Fehler
 .,E6F1 20 D5 E6 JSR $E6D5       Sucht Startbit
@@ -14840,7 +14445,6 @@
 .,E74A 60       RTS             ENDE
 
                                 *** STRING LESEN
-
 .,E74B BA       TSX             Stack-Zeiger
 .,E74C 8E BE 07 STX $07BE       ... zwischenspeichern
 .,E74F A5 93    LDA $93         Holt LOAD/VERIFY-Flag
@@ -15044,7 +14648,6 @@
 .:E8D1 41 FF                    .adr $ff41 $ffff - Länge des Kassettenpuffers ($be)
 
                                 *** BLOCK VOM BANDPUFFER LESEN
-
 .,E8D3 A0 03    LDY #$03        Kopiert
 .,E8D5 B9 CF E8 LDA $E8CF,Y     ... Adressen
 .,E8D8 99 C0 07 STA $07C0,Y     ... nach
@@ -15062,7 +14665,6 @@
 .,E8F0 4C C3 E3 JMP $E3C3       Initialisiert Pufferzeiger
 
                                 *** PROGRAMMFILE LESEN
-
 .,E8F3 A5 B2    LDA $B2         Schreibt
 .,E8F5 8D C0 07 STA $07C0       ... Ladeanfang
 .,E8F8 A5 B3    LDA $B3         ... in
@@ -15081,13 +14683,11 @@
 .,E914 4C 4B E7 JMP $E74B       String lesen
 
                                 *** PULSTABELLE
-
 .:E917 02 01                    .time $0102  Zeitvorgabe für 'Kurzen Puls'
 .:E919 02 02                    .time $0202  Zeitvorgabe für 'Langen Puls'
 .:E91B 0D 02                    .time $020d  Zeitvorgabe für 'Doppelt langen Puls'
 
                                 *** LESEN VORBEREITEN
-
 .,E91D A2 05    LDX #$05        Übernimmt
 .:E91F BD 17 E9                 ... Zeitkonstanten
 .:E922 9D B8 07                 ... aus
@@ -15172,7 +14772,6 @@
 .,E9CB 60       RTS             ENDE
 
                                 *** FILEHEADER LESEN
-
 .,E9CC 20 D3 E8 JSR $E8D3       Block vom Bandpuffer lesen
 .,E9CF B0 4D    BCS $EA1E       Fehler ?, dann $ea1e
 .,E9D1 A5 F8    LDA $F8         Holt File-Typ
@@ -15218,7 +14817,6 @@
 .,EA20 60       RTS             ENDE
 
                                 *** HEADER IDENTIFIZIEREN
-
 .,EA21 20 CC E9 JSR $E9CC       Fileheader lesen
 .,EA24 B0 2D    BCS $EA53       Abbruch ?, dann $ea53
 .,EA26 C9 05    CMP #$05        'End Of Tape' ?
@@ -15249,7 +14847,6 @@
 .,EA5A 60       RTS             ENDE
 
                                 *** RS-232 ROUTINEN
-
 .,EA5B AD D4 07 LDA $07D4       Holt ACIA-Status
 .,EA5E 29 10    AND #$10        Bit 4 gesetzt ?
 .,EA60 F0 32    BEQ $EA94       Nein, dann $ea94
@@ -15315,7 +14912,6 @@
 .,EAF0 60       RTS             ENDE
 
                                 *** RS-232 EINGABE
-
 .,EAF1 AD D3 07 LDA $07D3       Eingabepuffer leer ?
 .,EAF4 F0 34    BEQ $EB2A       Ja, dann $eb2a
 .,EAF6 08       PHP
@@ -15353,7 +14949,6 @@
 .,EB36 60       RTS             ENDE
 
                                 *** RS-232 AUSGABE
-
 .,EB37 2C CE 07 BIT $07CE       Ausgaberegister frei ?
 .,EB3A 30 FB    BMI $EB37       Nein, dann warten
 .,EB3C 8D CD 07 STA $07CD       Schreibt Datenbyte in Ausgaberegister
@@ -15362,7 +14957,6 @@
 .,EB43 4C 2A EB JMP $EB2A       Abschluß
 
                                 *** RS-232 ARBEITSBEREICH INITIALISIEREN
-
 .,EB46 A9 00    LDA #$00        Löscht
 .,EB48 A2 0B    LDX #$0B        ... Bereich
 .,EB4A 9D CD 07 STA $07CD,X     ... $07c3-$07cd
@@ -15374,7 +14968,6 @@
 .,EB57 60       RTS             ENDE
 
                                 *** EIN-/AUSGABE-MELDUNGEN
-
 .:EB58 0D                       .byte $0d CR-Code
 .:EB59 49 2F 4F 20 45 52 52 4F  .byte 'i/o error #'
 .:EB61 52 20 A3
@@ -15403,7 +14996,6 @@
 .:EBC5 8D                       .byte $0d CR-Code
 
                                 *** EIN-/AUSGABE-MELDUNGEN AUSGEBEN
-
 .,EBC6 24 9A    BIT $9A         Meldungen zugelassen ?
 .,EBC8 10 0D    BPL $EBD7       Nein, dann $ebd7
 .,EBCA B9 58 EB LDA $EB58,Y     Holt Zeichen aus Meldung
@@ -15417,7 +15009,6 @@
 .,EBD8 60       RTS             ENDE
 
                                 *** GETIN
-
 .,EBD9 A5 98    LDA $98         Eingabegerät gleich Tastatur ?
 .,EBDB D0 1A    BNE $EBF7       Nein, dann $ebf7
 .,EBDD A5 EF    LDA $EF         Tastaturpuffer-Index
@@ -15427,7 +15018,6 @@
 .,EBE5 4C C1 D8 JMP $D8C1       Holt Code aus Tastaturpuffer
 
                                 *** BASIN
-
 .,EBE8 A5 98    LDA $98         Eingabekanal gleich Tastatur ?
 .,EBEA D0 0B    BNE $EBF7       Nein, dann $ebf7
 .,EBEC A5 CA    LDA $CA         Holt aktuelle Cursorspalte
@@ -15457,7 +15047,6 @@
 .,EC23 60       RTS             ENDE
 
                                 *** BYTE VON KASSETTE HOLEN
-
 .,EC24 AC 39 05 LDY $0539       Holt Pufferzeiger
 .,EC27 C0 BF    CPY #$BF        Schon Pufferende erreicht ?
 .,EC29 90 06    BCC $EC31       Nein, dann $ec31
@@ -15480,7 +15069,6 @@
 .,EC4A 60       RTS             ENDE
 
                                 *** BSOUT
-
 .,EC4B 48       PHA             Datenbyte auf Stack retten
 .,EC4C A5 99    LDA $99         Holt Ausgabekanal
 .,EC4E C9 03    CMP #$03        Ausgabegerät gleich Bildschirm ?
@@ -15514,7 +15102,6 @@
 .,EC88 4C C1 FB JMP $FBC1       Stellt Akku, X- und Y-Register wieder her
 
                                 *** ACPTR
-
 .,EC8B 86 BA    STX $BA         X-Reg. zwischenspeichern
 .,EC8D 24 F9    BIT $F9         IEC-Bus ?
 .,EC8F 70 05    BVS $EC96       Ja, dann $ec96
@@ -15554,7 +15141,6 @@
 .,ECDE EA       NOP
 
                                 *** CIOUT
-
 .,ECDF 24 F9    BIT $F9         IEC-Bus ?
 .,ECE1 30 03    BMI $ECE6       Ja, dann $ece6
 .,ECE3 4C 1D E2 JMP $E21D       Byte auf seriellen Bus ausgeben
@@ -15582,7 +15168,6 @@
 .,ED15 4C DB ED JMP $EDDB       IEC-Abschluß
 
                                 *** CHKIN
-
 .,ED18 20 E8 EE JSR $EEE8       Sucht File in Tabelle
 .,ED1B F0 03    BEQ $ED20       File gefunden ?, dann $ed20
 .,ED1D 4C 79 F2 JMP $F279       'I/O ERROR #3' ausgeben (file not open)
@@ -15620,7 +15205,6 @@
 .,ED5D 4C 82 F2 JMP $F282       'I/O ERROR #6' ausgeben (not input file)
 
                                 *** CKOUT
-
 .,ED60 20 E8 EE JSR $EEE8       Sucht File in Tabelle
 .,ED63 F0 03    BEQ $ED68       File gefunden ?, dann $ed68
 .,ED65 4C 79 F2 JMP $F279       'I/O ERROR #3' ausgeben (file not open)
@@ -15659,7 +15243,6 @@
 .,EDA7 D0 D8    BNE $ED81       Ausgabekanal schreiben und ENDE
 
                                 *** IEC-BUS PRÜFEN
-
 .,EDA9 48       PHA             Akku und
 .,EDAA 86 BA    STX $BA         ... X-Reg. zwischenspeichern
 .,EDAC A2 30    LDX #$30        Holt Offset für Geräteadresse 8
@@ -15685,7 +15268,6 @@
 .,EDD3 60       RTS             ENDE
 
                                 *** IEC-ABSCHLUSS
-
                                 EINGABE
 .,EDD4 BD C2 FE LDA $FEC2,X
 .,EDD7 10 FB    BPL $EDD4
@@ -15701,7 +15283,6 @@
 .,EDE9 60       RTS             ENDE
 
                                 *** TEILE VON IOINIT
-
 .,EDEA 8D F2 FE STA $FEF2       (Akku = $40)
 .,EDED 8D C5 FE STA $FEC5
 .,EDF0 8D C2 FE STA $FEC2
@@ -15710,7 +15291,6 @@
 .,EDF7 4C EA CF JMP $CFEA       Schaltet Tongenerator ab und Ende
 
                                 *** TALK
-
 .,EDFA 20 A9 ED JSR $EDA9       IEC-Bus ?
 .,EDFD 90 03    BCC $EE02       Ja, dann $ee02
 .,EDFF 4C 53 E1 JMP $E153       TALK am seriellen Bus
@@ -15724,13 +15304,11 @@
 .,EE10 4C EC EC JMP $ECEC       Gibt TALK aus
 
                                 *** TKATN
-
 .,EE13 24 F9    BIT $F9         IEC-Bus ?
 .,EE15 70 35    BVS $EE4C       Ja, dann $ee4c
 .,EE17 4C 0C E2 JMP $E20C       Gibt 'ATN' aus
 
                                 *** TKSA
-
 .,EE1A 24 F9    BIT $F9         IEC-Bus ?
 .,EE1C 70 03    BVS $EE21       Ja, dann $ee21
 .,EE1E 4C 03 E2 JMP $E203       TALK am seriellen Bus
@@ -15743,7 +15321,6 @@
 .,EE29 4C EC EC JMP $ECEC       CIOUT
 
                                 *** LISTEN
-
 .,EE2C 20 A9 ED JSR $EDA9       IEC-Bus ?
 .,EE2F 90 03    BCC $EE34       Ja, dann $ee34
 .,EE31 4C 56 E1 JMP $E156       LISTEN am Seriellen Bus
@@ -15757,14 +15334,12 @@
 .,EE42 4C EC EC JMP $ECEC       Gibt 'LISTEN' aus
 
                                 *** LSTATN
-
 .,EE45 24 F9    BIT $F9         IEC-Bus ?
 .,EE47 30 03    BMI $EE4C       Ja, dann fertig
 .,EE49 4C FC E1 JMP $E1FC       Gibt 'ATN' am seriellen Bus aus
 .,EE4C 60       RTS             ENDE
 
                                 *** SECOND
-
 .,EE4D 24 F9    BIT $F9         IEC-Bus ?
 .,EE4F 30 03    BMI $EE54       Ja, dann $ee54
 .,EE51 4C F7 E1 JMP $E1F7       Gibt 'SECOND' am seriellen Bus aus
@@ -15774,7 +15349,6 @@
 .,EE5A 4C EC EC JMP $ECEC       Gibt Sekundäradresse aus
 
                                 *** CLOSE
-
 .,EE5D 66 BA    ROR $BA         Carry-Bit speichern
 .,EE5F 20 ED EE JSR $EEED       Sucht File in Tabelle
 .,EE62 F0 02    BEQ $EE66       File gefunden ?, dann ee66
@@ -15848,7 +15422,6 @@
 .,EEE7 60       RTS             ENDE
 
                                 *** FILE IN TABELLE SUCHEN
-
 .,EEE8 A9 00    LDA #$00        Initialisiert
 .,EEEA 85 90    STA $90         ... Status (ST)
 .,EEEC 8A       TXA             Holt logische Adresse
@@ -15867,12 +15440,10 @@
 .,EF07 60       RTS             ENDE
 
                                 *** CLALL
-
 .,EF08 A9 00    LDA #$00        Initialisiert
 .,EF0A 85 97    STA $97         Index der File-Tabelle
 
                                 *** CLRCH
-
 .,EF0C A2 03    LDX #$03        Ausgabekanal
 .,EF0E E4 99    CPX $99         ... nicht Bus ?
 .,EF10 B0 03    BCS $EF15       Ja, dann $ef15
@@ -15886,7 +15457,6 @@
 .,EF22 60       RTS             ENDE
 
                                 *** UNLISTEN
-
 .,EF23 24 F9    BIT $F9         IEC-Bus ?
 .,EF25 30 03    BMI $EF2A       Ja, dann $ef2a
 .,EF27 4C 3D E2 JMP $E23D       UNLISTEN am seriellen Bus
@@ -15900,7 +15470,6 @@
 .,EF38 4C EC EC JMP $ECEC       Gibt 'UNLISTEN' aus
 
                                 *** UNTALK
-
 .,EF3B 24 F9    BIT $F9         IEC-Bus ?
 .,EF3D 70 03    BVS $EF42       Ja, dann $ef42
 .,EF3F 4C 2F E2 JMP $E22F       UNTALK am seriellen Bus
@@ -15914,7 +15483,6 @@
 .,EF50 4C EC EC JMP $ECEC       Gibt 'UNTALK' aus
 
                                 *** OPEN
-
 .,EF53 A6 AC    LDX $AC         Sucht logische Adresse
 .,EF55 20 E8 EE JSR $EEE8       ... in File-Tabelle
 .,EF58 D0 03    BNE $EF5D       Nicht gefunden ?, dann $ef5d
@@ -15943,7 +15511,6 @@
 .,EF8A D0 2C    BNE $EFB8       Ja, dann OPEN Datasette
 
                                 *** OPEN RS-232
-
 .,EF8C 20 46 EB JSR $EB46       Löscht RS-232-Arbeitsbereich
 .,EF8F AA       TAX             Akku gleich 0
 .,EF90 E8       INX             Schreibt
@@ -15966,7 +15533,6 @@
 .,EFB7 60       RTS             ENDE
 
                                 *** OPEN DATASETTE
-
 .,EFB8 A5 AD    LDA $AD         Sekundäradresse
 .,EFBA 29 0F    AND #$0F        ... gleich Null ?
 .,EFBC D0 2C    BNE $EFEA       Nein, dann SCHREIBEN
@@ -16006,7 +15572,6 @@
 .,F004 60       RTS             ENDE
 
                                 *** OPEN BUS
-
 .,F005 A5 AD    LDA $AD         Holt Sekundäradresse
 .,F007 30 DF    BMI $EFE8       Bit 7 gesetzt ?, dann Kanal bereits offen
 .,F009 A4 AB    LDY $AB         Holt Länge des Filenamens
@@ -16038,7 +15603,6 @@
 .,F040 4C 23 F2 JMP $F223       UNLIST
 
                                 *** LOAD/VERIFY
-
 .,F043 86 B4    STX $B4         Holt
 .,F045 84 B5    STY $B5         ... Ladeadresse
 .,F047 6C 2E 03 JMP ($032E)     LOAD ($f04a)
@@ -16203,7 +15767,6 @@
 .,F191 4C C6 EB JMP $EBC6       Gibt 'LOADING' bzw. 'VERIFYING' aus
 
                                 *** SAVE
-
 .,F194 86 9D    STX $9D         Holt
 .,F196 84 9E    STY $9E         ... Endadresse
 .,F198 AA       TAX             Holt Zeiger auf Anfangsadresse
@@ -16304,7 +15867,6 @@
 .,F264 60       RTS             ENDE
 
                                 *** STOP
-
 .,F265 A5 91    LDA $91         Holt STOP-Flag
 .,F267 C9 7F    CMP #$7F        STOP-Taste gedrückt ?
 .,F269 D0 07    BNE $F272       Nein, dann fertig
@@ -16315,7 +15877,6 @@
 .,F272 60       RTS             ENDE
 
                                 *** I/O-FEHLER
-
 .,F273 A9 01    LDA #$01        'TOO MANY FILES'
 .:F275 2C                       .byte $2c
 .,F276 A9 02    LDA #$02        'FILE OPEN'
@@ -16348,7 +15909,6 @@
 .,F2A3 60       RTS             ENDE
 
                                 *** NMI und START
-
 .,F2A4 A2 FF    LDX #$FF
 .,F2A6 78       SEI             Kein Interrupt zugelassen
 .,F2A7 9A       TXS             Initialisiert
@@ -16370,13 +15930,11 @@
 .,F2CB 4C 00 80 JMP $8000       Basic-Kaltstart
 
                                 *** RESTOR
-
 .,F2CE A2 EB    LDX #$EB        Holt Adresse
 .,F2D0 A0 F2    LDY #$F2        ... der Vektor-Adressen ($f2eb)
 .,F2D2 18       CLC
 
                                 *** VECTOR
-
 .,F2D3 86 B8    STX $B8         Schreibt Ziel- bzw. Quelladresse
 .,F2D5 84 B9    STY $B9         ... nach $b8-$b9
 .,F2D7 A0 1F    LDY #$1F        Holt Offset
@@ -16391,7 +15949,6 @@
 .,F2EA 60       RTS             ENDE
 
                                 *** STANDARD-VEKTOR-ADRESSEN
-
 .:F2EB 42 CE                    .adr $ce42 Interrupt (Uhr)
 .:F2ED 0E CE                    .adr $ce0e Interrupt
 .:F2EF 4C F4                    .adr $f44c Break Interrupt
@@ -16410,7 +15967,6 @@
 .:F309 A4 F1                    .adr $f1a4 (SAVE)
 
                                 *** IOINIT
-
 .,F30B A9 0F    LDA #$0F        Bit 0-3 Ausgabe, Bit 4-7 Eingabe
 .,F30D 85 00    STA $00         Schreibt Datenrichtungsregister
 .,F30F A9 08    LDA #$08        Schaltet
@@ -16432,14 +15988,12 @@
 .,F335 4C 46 EB JMP $EB46       Springt nach $eb46
 
                                 *** TED-STANDARDWERTE
-
 .:F338 F1 39 00 00 00 00 1B 08
 .:F340 00 00 02 CC 00 00 00 00
 .:F348 00 00 04 D0 08 71 5B 75
 .:F350 77 6E
 
                                 *** RAMTAS
-
 .,F352 A9 00    LDA #$00
 .,F354 A8       TAY
 .,F355 99 02 00 STA $0002,Y     Löscht $0002-$0101
@@ -16502,7 +16056,6 @@
 .,F3D1 EA       NOP
 
                                 *** FUNKTIONSTASTEN
-
 .:F3D2 07 06 0A 07 06 04 05 05  Länge der Texte
 .:F3DA 47 52 41 50 48 49 43     .byte 'graphic' Funktionstaste 1
 .:F3E1 44 4C 4F 41 44 22        .byte 'dload"' Funktionstaste 2
@@ -16515,37 +16068,31 @@
 .:F407 48 45 4C 50 0D           .byte 'help' $0d HELP-Taste
 
                                 *** SETNAM
-
 .,F40C 85 AB    STA $AB         Schreibt Länge des Filenamens
 .,F40E 86 AF    STX $AF         Schreibt Adresse
 .,F410 84 B0    STY $B0         ... des Filenamens
 .,F412 60       RTS             ENDE
 
                                 *** SETNAM
-
 .,F413 85 AC    STA $AC         Schreibt logische Adresse
 .,F415 86 AE    STX $AE         Schreibt Geräteadresse
 .,F417 84 AD    STY $AD         Schreibt Sekundäradresse
 .,F419 60       RTS             ENDE
 
                                 *** SETMSG
-
 .,F41A 85 9A    STA $9A         Schreibt Flag für Systemmeldungen
 
                                 *** READST
-
 .,F41C A5 90    LDA $90         Liest Statuswort (ST)
 .,F41E 05 90    ORA $90         ODER-Verknüpfung von Akku und Status
 .,F420 85 90    STA $90         Status zurückschreiben
 .,F422 60       RTS             ENDE
 
                                 *** SETTMO
-
 .,F423 8D 35 05 STA $0535       Setzt Timeout-Flag für IEC-Bus
 .,F426 60       RTS             ENDE
 
                                 *** MEMTOP
-
 .,F427 90 06    BCC $F42F       Carry = 0 ?, dann Obergrenze setzen
 .,F429 AE 33 05 LDX $0533       Holt
 .,F42C AC 34 05 LDY $0534       ... RAM-Obergrenze
@@ -16554,7 +16101,6 @@
 .,F435 60       RTS             ENDE
 
                                 *** MEMBOT
-
 .,F436 90 06    BCC $F43E       Carry = 0 ?, dann Untergrenze setzen
 .,F438 AE 31 05 LDX $0531       Holt
 .,F43B AC 32 05 LDY $0532       ... RAM-Untergrenze
@@ -16563,13 +16109,11 @@
 .,F444 60       RTS             ENDE
 
                                 *** MONITOR
-
 .,F445 A2 00    LDX #$00        Initialisiert
 .,F447 8E 54 05 STX $0554       ... Prozessor-Flags
 .,F44A F0 0C    BEQ $F458       Springt immer nach $f458
 
                                 *** MONITOR-BREAK
-
 .,F44C D8       CLD             Kopiert
 .,F44D A2 05    LDX #$05        ... Break-Adr., PC, Akku, X-Reg. und Y-Reg.
 .,F44F 68       PLA             ... vom Stack
@@ -16593,7 +16137,6 @@
 .,F477 58       CLI             Interrupt zugelassen
 
                                 *** REGISTER-BEFEHL (R)
-
 .,F478 A2 0F    LDX #$0F
 .,F47A 20 66 CF JSR $CF66       Gibt Register-Kopfleiste aus
 .,F47D AD 52 05 LDA $0552       Holt Break-Adresse (High)
@@ -16607,7 +16150,6 @@
 .,F490 B0 03    BCS $F495       Springt nach $f495
 
                                 *** EINGABESCHLEIFE
-
 .,F492 20 0B FB JSR $FB0B       Gibt '?' aus
 .,F495 20 3A FB JSR $FB3A       Gibt CR-Code aus
 .,F498 A2 00    LDX #$00        Initialisiert
@@ -16643,7 +16185,6 @@
 .,F4D4 4C 6E F6 JMP $F66E       Führt Kommando aus
 
                                 *** MEMORY-DUMP (M)
-
 .,F4D7 B0 08    BCS $F4E1       Keine Adresse ?, dann $f4e1
 .,F4D9 20 5B FB JSR $FB5B       Kopiert Adresse nach Zeiger ($a1-$a2)
 .,F4DC 20 AD FA JSR $FAAD       Übernimmt 2. Adresse
@@ -16669,7 +16210,6 @@
 .,F507 4C 95 F4 JMP $F495       Eingabeschleife
 
                                 *** REGISTER-ÄNDERN (;)
-
 .,F50A B0 FB    BCS $F507       Keine Adresse ?, dann $f507
 .,F50C A5 F1    LDA $F1         Holt
 .,F50E A4 F2    LDY $F2         ... Adresse
@@ -16686,7 +16226,6 @@
 .,F527 B0 DE    BCS $F507       Springt immer nach $f507
 
                                 *** MEMORY-DUMP EDITIEREN (>)
-
 .,F529 B0 13    BCS $F53E       Keine Adresse ?, dann $f53e
 .,F52B 20 5B FB JSR $FB5B       Kopiert Adresse nach Zeiger ($a1-$a2)
 .,F52E A0 00    LDY #$00        Initialisiert Zähler
@@ -16704,7 +16243,6 @@
 .,F548 4C 95 F4 JMP $F495       Eingabeschleife
 
                                 *** GOTO (G)
-
 .,F54B B0 0A    BCS $F557       Keine Adresse ?, dann $f557
 .,F54D A5 F1    LDA $F1         Kopiert
 .,F54F 8D 53 05 STA $0553       ... angegebene Adresse
@@ -16724,7 +16262,6 @@
 .,F56F 40       RTI             Programmaufruf
 
                                 *** KOMMANDO-TABELLE
-
 .:F570 58 4D 52 47 54 43 44 41  .byte 'xmrgtcda.hf>;lsv'
 .:F578 2E 48 46 3E 3B 4C 53 56
 .:F580 02 80                    .adr $8002 (X) Exit
@@ -16742,7 +16279,6 @@
 .:F598 09 F5                    .adr $f509 (;) Register ändern
 
                                 *** ADRESSE, BYTES UND ZEICHEN DARSTELLEN
-
 .,F59A 20 3A FB JSR $FB3A       Gibt CR-Code aus
 .,F59D A9 3E    LDA #$3E        Holt '>'-Code
 .,F59F 20 D2 FF JSR $FFD2       (BSOUT) Gibt Zeichen aus
@@ -16769,12 +16305,10 @@
 .,F5CD 60       RTS             ENDE
 
                                 *** COMPARE (C)
-
 .,F5CE A9 00    LDA #$00        Holt Flag für 'COMPARE'
 .:F5D0 2C                       .byte $2c
 
                                 *** TRANSFER (C)
-
 .,F5D1 A9 80    LDA #$80        Holt Flag für 'TRANSFER'
 .,F5D3 85 BB    STA $BB         Setzt Flag für Compare/Transfer
 .,F5D5 20 A0 FB JSR $FBA0       Holt Quelladresse und Blocklänge
@@ -16803,7 +16337,6 @@
 .,F60D EA       NOP
 
                                 *** HIND (H)
-
 .,F60E 20 A0 FB JSR $FBA0       Holt Adresse und Blocklänge
 .,F611 B0 F7    BCS $F60A       Keine Adresse ?, dann Fehler
 .,F613 A0 00    LDY #$00        Initialisiert Zähler
@@ -16847,7 +16380,6 @@
 .,F66C 90 99    BCC $F607       Springt immer nach $f607
 
                                 *** LOAD (L), SAVE (S), VERIFY (V)
-
 .,F66E A0 01    LDY #$01        Vorbesetzung für Geräteadresse (Datasette)
 .,F670 84 AE    STY $AE         Schreibt Geräteadresse
 .,F672 84 AD    STY $AD         Schreibt Sekundäradresse
@@ -16922,7 +16454,6 @@
 .,F708 30 D9    BMI $F6E3       Springt immer zur Eingabeschleife
 
                                 *** FILL (F)
-
 .,F70A 20 A0 FB JSR $FBA0       Holt Zieladresse und Blocklänge
 .,F70D B0 98    BCS $F6A7       Keine Angaben ?, dann Fehler
 .,F70F 20 AD FA JSR $FAAD       Holt Füll-Code
@@ -16936,7 +16467,6 @@
 .,F722 90 BF    BCC $F6E3       Springt immer zur Eingabeschleife
 
                                 *** DISASSEMBLE (D)
-
 .,F724 B0 08    BCS $F72E       Keine Adresse ?, dann $f72e
 .,F726 20 5B FB JSR $FB5B       Kopiert Anfangsadresse nach Zeiger ($a1-$a2)
 .,F729 20 AD FA JSR $FAAD       Holt Endadresse
@@ -17085,7 +16615,6 @@
 .,F83A 4C 08 FB JMP $FB08       Leerzeichen ausgeben
 
                                 *** TABELLEN
-
                                 OFFSET FÜR ADRESSIERUNGS-FLAGS
 .:F83D 40 02 45 03 D0 08 40 09
 .:F845 30 22 45 33 D0 08 40 09
@@ -17124,7 +16653,6 @@
 .:F91B 0D 20 20 20
 
                                 *** ASSEMBLE (A/.)
-
 .,F91F 90 03    BCC $F924       Adresse angegeben ?, dann $f924
 .,F921 4C 92 F4 JMP $F492       Eingabeschleife
 .,F924 20 5B FB JSR $FB5B       Kopiert Adresse nach Zeiger ($a1-$a2)
@@ -17313,7 +16841,6 @@
 .,FAAA 60       RTS             ENDE
 
                                 *** ADRESSE ÜBERNEHMEN
-
 .,FAAB C6 F3    DEC $F3         Erniedrigt Puffer-Zeiger um 1
 .,FAAD A9 00    LDA #$00        Initialisiert
 .,FAAF 85 F1    STA $F1         ... Adressen-
@@ -17358,7 +16885,6 @@
 .,FAF8 4C 92 F4 JMP $F492       Fehler und Eingabeschleife
 
                                 *** ADRESSE AUSGEBEN
-
 .,FAFB A5 A1    LDA $A1         Holt Adresse (Low)
 .,FAFD A6 A2    LDX $A2         Holt Adresse (High)
 .,FAFF 48       PHA             Retten Low-Byte auf Stack
@@ -17486,7 +17012,6 @@
 .,FBD7 60       RTS             ENDE
 
                                 *** MELDUNG AUSGEBEN
-
 .,FBD8 48       PHA             Rettet Akku auf Stack
 .,FBD9 98       TYA             Rettet Y-Register
 .,FBDA 48       PHA             ... auf Stack
@@ -17532,13 +17057,11 @@
 .,FC18 60       RTS             ENDE
 
                                 *** IOBASE
-
 .,FC19 A2 00    LDX #$00        Holt Basisadresse der
 .,FC1B A0 FD    LDY #$FD        ... Ein-/Ausgaberegister ($fd00)
 .,FC1D 60       RTS             ENDE
 
                                 *** MODUL-RESET
-
 .,FC1E A2 03    LDX #$03        Initialisiert
 .,FC20 86 96    STX $96         ... Modulzeiger
 .,FC22 A9 00    LDA #$00        Löscht
@@ -17568,7 +17091,6 @@
 .:FC56 43 42 4D                 .byte 'cbm'
 
                                 *** MODULE INITIALISIEREN
-
 .,FC59 78       SEI             Kein Interrupt zugelassen
 .,FC5A A2 03    LDX #$03        Offset
 .,FC5C BD EC 05 LDA $05EC,X     Modul (X-Reg.) vorhanden ?
@@ -17591,7 +17113,6 @@
 .:FC7B 00 05 0A 0F              .byte $00, $05, $0a, $0f
 
                                 *** MODUL-ZUGRIFF
-
 .,FC7F 9D D0 FD STA $FDD0,X     Schaltet Modul (X-Reg.) ein
 .,FC82 AA       TAX             Übergibt ursprüngliches Modul an X-Reg.
 .,FC83 B1 BE    LDA ($BE),Y     Zugriff auf Modul
@@ -17599,7 +17120,6 @@
 .,FC88 60       RTS             ENDE
 
                                 *** MODUL-AUFRUF
-
 .,FC89 48       PHA             Rettet aktuelle Modul-Nummer auf Stack
 .,FC8A 86 FB    STX $FB         Schreibt Modul-Zgr. in akt. Modul-Konfigurat.
 .,FC8C 9D D0 FD STA $FDD0,X     Schaltet Modul (X-Reg.) ein
@@ -17622,7 +17142,6 @@
 .,FCB0 6C F0 05 JMP ($05F0)     Routinenausruf
 
                                 *** PULS
-
 .,FCB3 48       PHA             Rettet Akku,
 .,FCB4 8A       TXA             ... X-Register
 .,FCB5 48       PHA             ... und
@@ -17640,14 +17159,12 @@
 .,FCC8 40       RTI             ENDE
 
                                 *** MODUL EINSCHALTEN UND AUFRUFEN
-
 .,FCC9 A6 FB    LDX $FB         Holt Modul-Nummer
 .,FCCB 9D D0 FD STA $FDD0,X     Schaltet Modul ein
 .,FCCE 6C FE 02 JMP ($02FE)     Ruft Modul auf
                                 DER BEREICH $FCD1-$FCF0 ENTHÄLT $FF
 
                                 *** SPRUNGTABELLE 1
-
 .,FCF1 4C C9 FC JMP $FCC9       Modul einschalten und aufrufen
 .,FCF4 4C 59 FC JMP $FC59       Vorhandene Module initialisieren
 .,FCF7 4C 7F FC JMP $FC7F       LDA ($be),Y aus Modul (X-Reg.)
@@ -17661,7 +17178,6 @@
                                 DER BEREICH $FF40-$FF48 ENTHÄLT $FF
 
                                 *** SPRUNGTABELLE 2
-
 .,FF49 4C C2 B7 JMP $B7C2       Key-Definition
 .,FF4C 4C 49 DC JMP $DC49       Print
 .,FF4F 4C D8 FB JMP $FBD8       Meldung ausgeben
@@ -17671,7 +17187,6 @@
 .:FF7F 5E 85                    .byte $5e $85 (Neue Version)
 
                                 *** KERNEL-SPRUNGTABELLE
-
 .,FF81 4C 4E D8 JMP $D84E       (CINT) Editor Reset
 .,FF84 4C 0B F3 JMP $F30B       (IOINIT) Initialisiert Ein-/Ausgabe-Reg.
 .,FF87 4C 52 F3 JMP $F352       (RAMTAS) RAM-Test
@@ -17713,7 +17228,6 @@
 .,FFF3 4C 19 FC JMP $FC19       (IOBASE) Holt Basisadr. der I/O-Register
 
                                 *** SYSTEM-START
-
 .,FFF6 8D 3E FF STA $FF3E       Schaltet ROM ein
 .,FFF9 4C A4 F2 JMP $F2A4       NMI
 .:FFFC F6 FF                    .adr $fff6 START-Adresse

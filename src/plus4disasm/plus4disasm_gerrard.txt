@@ -26,11 +26,9 @@
 # The encoding is UTF-8.
 
                                 *** Module or Cold start
-
 .,8000 4C 19 80 JMP $8019
 
                                 *** Warm restart
-
 .,8003 4C 0A 80 JMP $800A
 .:8006 00
 .:8007 43 42 4D
@@ -42,7 +40,6 @@
 .,8016 4C 7E 86 JMP $867E
 
                                 *** Initialize
-
 .,8019 20 17 81 JSR $8117
 .,801C 20 2E 80 JSR $802E
 .,801F 20 C2 80 JSR $80C2
@@ -54,7 +51,6 @@
 .:802C 71 94
 
                                 *** Initialize Basic
-
 .,802E A9 4C    LDA #$4C
 .,8030 85 54    STA $54
 .,8032 8D 00 05 STA $0500
@@ -128,7 +124,6 @@
 .,80C9 20 4F FF JSR $FF4F
 
                                 *** Power up message
-
 .:80CC 93 0D 20 43 4F 4D 4D 4F  :COMMODOR
 .:80D4 44 4F 52 45 20 42 41 53  :E BASIC
 .:80DC 49 43 20 56 33 2E 35 20  :V3.5 .%7
@@ -146,7 +141,6 @@
 .,8102 4C 7B 8A JMP $8A7B
 
                                 *** Vectors for $300
-
 .:8105 86 86
 .:8107 12 87
 .:8109 56 89
@@ -158,7 +152,6 @@
 .:8115 8B 8C
 
                                 *** Initialize vectors
-
 .,8117 A2 11    LDX #$11
 .,8119 BD 05 81 LDA $8105,X
 .,811C 9D 00 03 STA $0300,X
@@ -167,7 +160,6 @@
 .,8122 60       RTS
 
                                 *** CHRGET
-
 .,8123 E6 3B    INC $3B
 .,8125 D0 02    BNE $8129
 .,8127 E6 3C    INC $3C
@@ -228,7 +220,6 @@
 .,818B 4C 94 04 JMP $0494
 
                                 *** Keywords
-
 .:818E 45 4E C4                 :ENDFORNE
 .:8191 46 4F D2
 .:8194 4E 45 58 D4              :XTDATAIN
@@ -439,7 +430,6 @@
 .:8419 DD A2
 
                                 *** Function vectors
-
 .:841B 00 05
 .:841D 62 9A
 .:841F 7D 9A
@@ -471,7 +461,6 @@
 .:8453 79
 
                                 *** Operator vectors
-
 .:8454 9D 9E
 .:8456 79
 .:8457 86 9E
@@ -493,7 +482,6 @@
 .:846F 27 96
 
                                 *** Error messages
-
 .:8471 54 4F 4F 20 4D 41 4E 59  :TOO MANY
 .:8479 20 46 49 4C 45 D3        : FILESFI
 .:847F 46 49 4C 45 20 4F 50 45  :LE OPENF
@@ -591,12 +579,10 @@
 .,867D 60       RTS
 
                                 *** Error routine
-
 .,867E A2 80    LDX #$80
 .:8680 2C
 
                                 *** 'out of memory'
-
 .,8681 A2 10    LDX #$10
 .,8683 6C 00 03 JMP ($0300)
 .,8686 8A       TXA
@@ -651,12 +637,10 @@
 .,86EE 20 D8 8A JSR $8AD8
 
                                 *** Break Entry
-
 .,86F1 20 4F FF JSR $FF4F
 .:86F4 20 45 52 52 4F 52 00
 
                                 *** 'ready.'
-
 .,86FB A4 3A    LDY $3A
 .,86FD C8       INY
 .,86FE F0 03    BEQ $8703
@@ -664,7 +648,6 @@
 .,8703 20 6F 86 JSR $866F
 
                                 *** Ready for Basic
-
 .,8706 A9 80    LDA #$80
 .,8708 20 90 FF JSR $FF90
 .,870B A9 00    LDA #$00
@@ -684,7 +667,6 @@
 .,872B 4C D9 8B JMP $8BD9
 
                                 *** Handle new line
-
 .,872E 20 3E 8E JSR $8E3E
 .,8731 20 53 89 JSR $8953
 .,8734 84 0B    STY $0B
@@ -808,7 +790,6 @@
 .,8815 4C 0F 87 JMP $870F
 
                                 *** Re-chain lines
-
 .,8818 A5 2B    LDA $2B
 .,881A A4 2C    LDY $2C
 .,881C 85 22    STA $22
@@ -848,7 +829,6 @@
 .,8859 60       RTS
 
                                 *** Receive input line
-
 .,885A A2 00    LDX #$00
 .,885C 20 91 A7 JSR $A791
 .,885F C9 0D    CMP #$0D
@@ -906,7 +886,6 @@
 .,88BF 60       RTS
 
                                 *** Move memory
-
 .,88C0 20 23 89 JSR $8923
 .,88C3 85 31    STA $31
 .,88C5 84 32    STY $32
@@ -947,7 +926,6 @@
 .,8904 60       RTS
 
                                 *** Check stack depth
-
 .,8905 8C F4 07 STY $07F4
 .,8908 38       SEC
 .,8909 A5 7C    LDA $7C
@@ -965,7 +943,6 @@
 .,8922 60       RTS
 
                                 *** Check memory space
-
 .,8923 C4 34    CPY $34
 .,8925 90 28    BCC $894F
 .,8927 D0 04    BNE $892D
@@ -996,7 +973,6 @@
 .,8950 4C 81 86 JMP $8681
 
                                 *** Crunch tokens
-
 .,8953 6C 04 03 JMP ($0304)
 .,8956 A5 3B    LDA $3B
 .,8958 48       PHA
@@ -1120,7 +1096,6 @@
 .,8A3C 60       RTS
 
                                 *** Find new Basic line
-
 .,8A3D A5 2B    LDA $2B
 .,8A3F A6 2C    LDX $2C
 .,8A41 A0 01    LDY #$01
@@ -1155,7 +1130,6 @@
 .,8A78 60       RTS
 
                                 *** Perform [NEW]
-
 .,8A79 D0 FD    BNE $8A78
 .,8A7B A9 00    LDA #$00
 .,8A7D A8       TAY
@@ -1174,7 +1148,6 @@
 .,8A96 A9 00    LDA #$00
 
                                 *** Perform [CLR]
-
 .,8A98 D0 52    BNE $8AEC
 .,8A9A 20 E7 FF JSR $FFE7
 .,8A9D A0 00    LDY #$00
@@ -1220,7 +1193,6 @@
 .,8AEC 60       RTS
 
                                 *** Back up text pointer
-
 .:8AED 20 2C 2E 24
 .,8AF1 18       CLC
 .,8AF2 A5 2B    LDA $2B
@@ -1232,7 +1204,6 @@
 .,8AFE 60       RTS
 
                                 *** Perform [LIST]
-
 .,8AFF 20 CA AE JSR $AECA
 .,8B02 A0 01    LDY #$01
 .,8B04 20 D1 04 JSR $04D1
@@ -1327,7 +1298,6 @@
 .,8BBB 60       RTS
 
                                 *** Perform [RUN]
-
 .,8BBC D0 06    BNE $8BC4
 .,8BBE 20 20 8D JSR $8D20
 .,8BC1 4C 93 8A JMP $8A93
@@ -1375,7 +1345,6 @@
 .,8C24 60       RTS
 
                                 *** Execute statement
-
 .,8C25 F0 FD    BEQ $8C24
 .,8C27 2C EB 02 BIT $02EB
 .,8C2A 10 13    BPL $8C3F
@@ -1434,7 +1403,6 @@
 .,8C97 4C D3 8B JMP $8BD3
 
                                 *** Perform [RESTORE]
-
 .,8C9A F0 15    BEQ $8CB1
 .,8C9C 20 E1 9D JSR $9DE1
 .,8C9F 84 14    STY $14
@@ -1456,7 +1424,6 @@
 .,8CBF 60       RTS
 
                                 *** Break
-
 .,8CC0 20 E1 FF JSR $FFE1
 .,8CC3 D0 FA    BNE $8CBF
 .,8CC5 08       PHP
@@ -1471,11 +1438,9 @@
 .,8CD7 28       PLP
 
                                 *** Perform [STOP]
-
 .,8CD8 B0 01    BCS $8CDB
 
                                 *** Perform [END]
-
 .,8CDA 18       CLC
 .,8CDB D0 E2    BNE $8CBF
 .,8CDD 24 81    BIT $81
@@ -1494,7 +1459,6 @@
 .,8D00 4C 7E 86 JMP $867E
 
                                 *** Perform [CONT]
-
 .,8D03 D0 BA    BNE $8CBF
 .,8D05 A2 1A    LDX #$1A
 .,8D07 AC 5C 02 LDY $025C
@@ -1515,7 +1479,6 @@
 .,8D29 4C 90 FF JMP $FF90
 
                                 *** Perform [GOSUB]
-
 .,8D2C A0 05    LDY #$05
 .,8D2E 20 05 89 JSR $8905
 .,8D31 88       DEY
@@ -1536,7 +1499,6 @@
 .,8D4A 20 79 04 JSR $0479
 
                                 *** Perform [GOTO]
-
 .,8D4D 20 3E 8E JSR $8E3E
 .,8D50 20 C1 8D JSR $8DC1
 .,8D53 38       SEC
@@ -1567,7 +1529,6 @@
 .,8D82 60       RTS
 
                                 *** Perform [RETURN]
-
 .,8D83 A9 8D    LDA #$8D
 .,8D85 85 02    STA $02
 .,8D87 20 71 88 JSR $8871
@@ -1592,7 +1553,6 @@
 .,8DAE 85 39    STA $39
 
                                 *** Perform [DATA]
-
 .,8DB0 20 BE 8D JSR $8DBE
 .,8DB3 98       TYA
 .,8DB4 18       CLC
@@ -1625,7 +1585,6 @@
 .,8DDF F0 E8    BEQ $8DC9
 
                                 *** Perform [IF]
-
 .,8DE1 20 2C 93 JSR $932C
 .,8DE4 20 79 04 JSR $0479
 .,8DE7 C9 89    CMP #$89
@@ -1645,7 +1604,6 @@
 .,8E08 4C 10 8E JMP $8E10
 
                                 *** Perform [REM]
-
 .,8E0B 20 C1 8D JSR $8DC1
 .,8E0E F0 A3    BEQ $8DB3
 .,8E10 20 79 04 JSR $0479
@@ -1654,7 +1612,6 @@
 .,8E18 4C 25 8C JMP $8C25
 
                                 *** Perform [ON]
-
 .,8E1B 20 84 9D JSR $9D84
 .,8E1E 48       PHA
 .,8E1F C9 8D    CMP #$8D
@@ -1709,7 +1666,6 @@
 .,8E79 4C 46 8E JMP $8E46
 
                                 *** Perform [LET]
-
 .,8E7C 20 A5 96 JSR $96A5
 .,8E7F 85 49    STA $49
 .,8E81 84 4A    STY $4A
@@ -1890,12 +1846,10 @@
 .,8FDF 60       RTS
 
                                 *** Perform [PRINT#]
-
 .,8FE0 20 E6 8F JSR $8FE6
 .,8FE3 4C FE 90 JMP $90FE
 
                                 *** Perform [CMD]
-
 .,8FE6 20 84 9D JSR $9D84
 .,8FE9 F0 05    BEQ $8FF0
 .,8FEB A9 2C    LDA #$2C
@@ -1909,7 +1863,6 @@
 .,8FFD 20 79 04 JSR $0479
 
                                 *** Perform [PRINT]
-
 .,9000 F0 3C    BEQ $903E
 .,9002 C9 FB    CMP #$FB
 .,9004 D0 03    BNE $9009
@@ -2010,7 +1963,6 @@
 .,90B7 60       RTS
 
                                 *** Perform [GET]
-
 .,90B8 20 86 9A JSR $9A86
 .,90BB 85 80    STA $80
 .,90BD C9 23    CMP #$23
@@ -2036,7 +1988,6 @@
 .,90ED 60       RTS
 
                                 *** Perform [INPUT#]
-
 .,90EE 20 84 9D JSR $9D84
 .,90F1 A9 2C    LDA #$2C
 .,90F3 20 93 94 JSR $9493
@@ -2050,7 +2001,6 @@
 .,9107 60       RTS
 
                                 *** Perform [INPUT]
-
 .,9108 C9 22    CMP #$22
 .,910A D0 0B    BNE $9117
 .,910C 20 4E 94 JSR $944E
@@ -2076,7 +2026,6 @@
 .,913F 4C B3 8D JMP $8DB3
 
                                 *** Prompt and input
-
 .,9142 A5 13    LDA $13
 .,9144 D0 06    BNE $914C
 .,9146 20 B0 90 JSR $90B0
@@ -2084,7 +2033,6 @@
 .,914C 4C 5A 88 JMP $885A
 
                                 *** Perform [READ]
-
 .,914F A6 41    LDX $41
 .,9151 A4 42    LDY $42
 .,9153 A9 98    LDA #$98
@@ -2233,7 +2181,6 @@
 .,9293 60       RTS
 
                                 *** Perform [NEXT]
-
 .,9294 D0 13    BNE $92A9
 .,9296 A0 FF    LDY #$FF
 .,9298 D0 14    BNE $92AE
@@ -2304,7 +2251,6 @@
 .,9313 60       RTS
 
                                 *** Type match check
-
 .,9314 20 2C 93 JSR $932C
 .,9317 18       CLC
 .,9318 90 01    BCC $931B
@@ -2320,7 +2266,6 @@
 .,9329 4C 83 86 JMP $8683
 
                                 *** Evaluate expression
-
 .,932C A6 3B    LDX $3B
 .,932E D0 02    BNE $9332
 .,9330 C6 3C    DEC $3C
@@ -2464,7 +2409,6 @@
 .,9436 4C 73 04 JMP $0473
 
                                 *** Constant pi
-
 .:9439 82 49 0F DA A1
 .,943E C9 2E    CMP #$2E
 .,9440 F0 DE    BEQ $9420
@@ -2507,7 +2451,6 @@
 .,9488 20 2C 93 JSR $932C
 
                                 *** ')'
-
 .,948B A9 29    LDA #$29
 .:948D 2C
 .,948E A9 28    LDA #$28
@@ -2515,7 +2458,6 @@
 .,9491 A9 2C    LDA #$2C
 
                                 *** comma..
-
 .,9493 A0 00    LDY #$00
 .,9495 85 78    STA $78
 .,9497 20 A5 04 JSR $04A5
@@ -2524,7 +2466,6 @@
 .,949E 4C 73 04 JMP $0473
 
                                 *** Syntax error
-
 .,94A1 A2 0B    LDX #$0B
 .,94A3 4C 83 86 JMP $8683
 .,94A6 A0 15    LDY #$15
@@ -2533,7 +2474,6 @@
 .,94AA 4C 88 93 JMP $9388
 
                                 *** Search for variable
-
 .,94AD 20 A5 96 JSR $96A5
 .,94B0 85 64    STA $64
 .,94B2 84 65    STY $65
@@ -2621,7 +2561,6 @@
 .,955F 29 0F    AND #$0F
 
                                 *** Set up FN reference
-
 .,9561 0A       ASL
 .,9562 85 0F    STA $0F
 .,9564 0A       ASL
@@ -2701,13 +2640,11 @@
 .:95FA 2C
 
                                 *** Perform [OR]
-
 .,95FB A0 00    LDY #$00
 .,95FD 84 0B    STY $0B
 .,95FF 20 86 98 JSR $9886
 
                                 *** Perform [AND]
-
 .,9602 A5 64    LDA $64
 .,9604 45 0B    EOR $0B
 .,9606 85 07    STA $07
@@ -2728,7 +2665,6 @@
 .,9625 4C 71 94 JMP $9471
 
                                 *** Compare
-
 .,9628 20 1B 93 JSR $931B
 .,962B B0 13    BCS $9640
 .,962D A5 6E    LDA $6E
@@ -2790,7 +2726,6 @@
 .,9698 20 91 94 JSR $9491
 
                                 *** Perform [DIM]
-
 .,969B AA       TAX
 .,969C 20 AA 96 JSR $96AA
 .,969F 20 79 04 JSR $0479
@@ -2798,7 +2733,6 @@
 .,96A4 60       RTS
 
                                 *** Locate variable
-
 .,96A5 A2 00    LDX #$00
 .,96A7 20 79 04 JSR $0479
 .,96AA 86 0C    STX $0C
@@ -2873,7 +2807,6 @@
 .,9738 D0 CF    BNE $9709
 
                                 *** Check Alphabetic
-
 .,973A C9 41    CMP #$41
 .,973C 90 05    BCC $9743
 .,973E E9 5B    SBC #$5B
@@ -2882,7 +2815,6 @@
 .,9743 60       RTS
 
                                 *** Create variable
-
 .,9744 68       PLA
 .,9745 48       PHA
 .,9746 C9 AF    CMP #$AF
@@ -3045,7 +2977,6 @@
 .,986B 60       RTS
 
                                 *** Value 32768
-
 .:986C 90 80 00 00 00
 .,9871 20 86 98 JSR $9886
 .,9874 A5 64    LDA $64
@@ -3053,7 +2984,6 @@
 .,9878 60       RTS
 
                                 *** Float-fixed
-
 .,9879 20 73 04 JSR $0473
 .,987C 20 2C 93 JSR $932C
 .,987F 20 17 93 JSR $9317
@@ -3070,7 +3000,6 @@
 .,9898 4C 27 A3 JMP $A327
 
                                 *** Set up array
-
 .,989B A5 0C    LDA $0C
 .,989D 05 0E    ORA $0E
 .,989F 48       PHA
@@ -3143,12 +3072,10 @@
 .:991B 2C
 
                                 *** 'bad subscript'
-
 .,991C A2 0E    LDX #$0E
 .,991E 4C 83 86 JMP $8683
 
                                 *** Illegal quantity
-
 .,9921 A2 13    LDX #$13
 .,9923 A5 0C    LDA $0C
 .,9925 D0 F7    BNE $991E
@@ -3298,7 +3225,6 @@
 .,9A2E 60       RTS
 
                                 *** Compute array size
-
 .,9A2F 84 22    STY $22
 .,9A31 20 D1 04 JSR $04D1
 .,9A34 85 28    STA $28
@@ -3332,7 +3258,6 @@
 .,9A61 60       RTS
 
                                 *** Perform [FRE]
-
 .,9A62 A5 0D    LDA $0D
 .,9A64 F0 03    BEQ $9A69
 .,9A66 20 4E 9C JSR $9C4E
@@ -3345,20 +3270,17 @@
 .,9A74 E5 32    SBC $32
 
                                 *** Fix-float
-
 .,9A76 20 92 9A JSR $9A92
 .,9A79 38       SEC
 .,9A7A 4C CE A2 JMP $A2CE
 
                                 *** Perform [POS]
-
 .,9A7D 38       SEC
 .,9A7E 20 F0 FF JSR $FFF0
 .,9A81 A9 00    LDA #$00
 .,9A83 4C 71 94 JMP $9471
 
                                 *** Check direct
-
 .,9A86 24 81    BIT $81
 .,9A88 30 A4    BMI $9A2E
 .,9A8A A2 15    LDX #$15
@@ -3373,7 +3295,6 @@
 .,9A9C 60       RTS
 
                                 *** Perform [DEF]
-
 .,9A9D 20 CB 9A JSR $9ACB
 .,9AA0 20 86 9A JSR $9A86
 .,9AA3 20 8E 94 JSR $948E
@@ -3397,7 +3318,6 @@
 .,9AC8 4C 3E 9B JMP $9B3E
 
                                 *** Check fn syntax
-
 .,9ACB A9 A5    LDA #$A5
 .,9ACD 20 93 94 JSR $9493
 .,9AD0 09 80    ORA #$80
@@ -3408,7 +3328,6 @@
 .,9ADB 4C 17 93 JMP $9317
 
                                 *** Perform [FN]
-
 .,9ADE 20 CB 9A JSR $9ACB
 .,9AE1 A5 4F    LDA $4F
 .,9AE3 48       PHA
@@ -3491,7 +3410,6 @@
 .,9B65 60       RTS
 
                                 *** Perform [STR$]
-
 .,9B66 20 17 93 JSR $9317
 .,9B69 A0 00    LDY #$00
 .,9B6B 20 71 A4 JSR $A471
@@ -3501,7 +3419,6 @@
 .,9B72 A0 00    LDY #$00
 
                                 *** Set up string
-
 .,9B74 A2 22    LDX #$22
 .,9B76 86 07    STX $07
 .,9B78 86 08    STX $08
@@ -3558,7 +3475,6 @@
 .,9BD9 60       RTS
 
                                 *** Concatenate
-
 .,9BDA A5 65    LDA $65
 .,9BDC 48       PHA
 .,9BDD A5 64    LDA $64
@@ -3629,7 +3545,6 @@
 .,9C50 A4 65    LDY $65
 
                                 *** Make room for string
-
 .,9C52 85 22    STA $22
 .,9C54 84 23    STY $23
 .,9C56 20 AA 9C JSR $9CAA
@@ -3696,7 +3611,6 @@
 .,9CBA 60       RTS
 
                                 *** Perform [CHR$]
-
 .,9CBB 20 87 9D JSR $9D87
 .,9CBE 8A       TXA
 .,9CBF 48       PHA
@@ -3710,7 +3624,6 @@
 .,9CCC 4C B0 9B JMP $9BB0
 
                                 *** Perform [LEFT$]
-
 .,9CCF 20 46 9D JSR $9D46
 .,9CD2 48       PHA
 .,9CD3 20 81 81 JSR $8181
@@ -3742,7 +3655,6 @@
 .,9D00 4C B0 9B JMP $9BB0
 
                                 *** Perform [RIGHT$]
-
 .,9D03 20 46 9D JSR $9D46
 .,9D06 48       PHA
 .,9D07 20 81 81 JSR $8181
@@ -3754,7 +3666,6 @@
 .,9D12 4C DC 9C JMP $9CDC
 
                                 *** Perform [MID$]
-
 .,9D15 A9 FF    LDA #$FF
 .,9D17 85 65    STA $65
 .,9D19 20 79 04 JSR $0479
@@ -3806,12 +3717,10 @@
 .,9D60 60       RTS
 
                                 *** Perform [LEN]
-
 .,9D61 20 67 9D JSR $9D67
 .,9D64 4C 81 9A JMP $9A81
 
                                 *** Exit string mode
-
 .,9D67 20 4B 9C JSR $9C4B
 .,9D6A A2 00    LDX #$00
 .,9D6C 86 0D    STX $0D
@@ -3819,7 +3728,6 @@
 .,9D6F 60       RTS
 
                                 *** Perform [ASC]
-
 .,9D70 20 67 9D JSR $9D67
 .,9D73 F0 06    BEQ $9D7B
 .,9D75 A0 00    LDY #$00
@@ -3840,7 +3748,6 @@
 .,9D90 4C 79 04 JMP $0479
 
                                 *** Perform [VAL]
-
 .,9D93 20 67 9D JSR $9D67
 .,9D96 F0 37    BEQ $9DCF
 .,9D98 A6 3B    LDX $3B
@@ -3883,12 +3790,10 @@
 .,9DDB 4C 84 9D JMP $9D84
 
                                 *** Parameters for SOUND
-
 .,9DDE 20 91 94 JSR $9491
 .,9DE1 20 14 93 JSR $9314
 
                                 *** Float-fixed
-
 .,9DE4 A5 66    LDA $66
 .,9DE6 30 96    BMI $9D7E
 .,9DE8 A5 61    LDA $61
@@ -3902,7 +3807,6 @@
 .,9DF9 60       RTS
 
                                 *** Perform [PEEK]
-
 .,9DFA A5 15    LDA $15
 .,9DFC 48       PHA
 .,9DFD A5 14    LDA $14
@@ -3918,7 +3822,6 @@
 .,9E0F 4C 81 9A JMP $9A81
 
                                 *** Perform [POKE]
-
 .,9E12 20 D2 9D JSR $9DD2
 .,9E15 8A       TXA
 .,9E16 A0 00    LDY #$00
@@ -3926,7 +3829,6 @@
 .,9E1A 60       RTS
 
                                 *** Perform [DEC]
-
 .,9E1B 20 67 9D JSR $9D67
 .,9E1E 85 24    STA $24
 .,9E20 A0 00    LDY #$00
@@ -3970,7 +3872,6 @@
 .,9E67 4C 1C 99 JMP $991C
 
                                 *** Perform [WAIT]
-
 .,9E6A 20 D2 9D JSR $9DD2
 .,9E6D 86 49    STX $49
 .,9E6F A2 00    LDX #$00
@@ -3986,7 +3887,6 @@
 .,9E86 60       RTS
 
                                 *** Perform [subtract]
-
 .,9E87 A5 66    LDA $66
 .,9E89 49 FF    EOR #$FF
 .,9E8B 85 66    STA $66
@@ -3999,7 +3899,6 @@
 .,9E9B 20 07 A1 JSR $A107
 
                                 *** Perform [add]
-
 .,9E9E D0 03    BNE $9EA3
 .,9EA0 4C 81 A2 JMP $A281
 .,9EA3 A6 70    LDX $70
@@ -4113,7 +4012,6 @@
 .,9F7A 60       RTS
 
                                 *** Complement FAC#1
-
 .,9F7B A5 66    LDA $66
 .,9F7D 49 FF    EOR #$FF
 .,9F7F 85 66    STA $66
@@ -4144,7 +4042,6 @@
 .,9FB1 60       RTS
 
                                 *** 'overflow'
-
 .,9FB2 A2 0F    LDX #$0F
 .,9FB4 4C 83 86 JMP $8683
 
@@ -4194,7 +4091,6 @@
 .:A019 80 31 72 17 F8
 
                                 *** Perform [LOG]
-
 .,A01E 20 B0 A2 JSR $A2B0
 .,A021 F0 02    BEQ $A025
 .,A023 10 03    BPL $A028
@@ -4236,7 +4132,6 @@
 .,A078 20 07 A1 JSR $A107
 
                                 *** Perform [multiply]
-
 .,A07B D0 03    BNE $A080
 .,A07D 4C DB A0 JMP $A0DB
 .,A080 20 37 A1 JSR $A137
@@ -4258,7 +4153,6 @@
 .,A0A6 4C 0C A2 JMP $A20C
 
                                 *** Multiply-a-bit
-
 .,A0A9 D0 03    BNE $A0AE
 .,A0AB 4C B7 9F JMP $9FB7
 .,A0AE 4A       LSR
@@ -4289,7 +4183,6 @@
 .,A0DB 60       RTS
 
                                 *** Memory to FAC#2
-
 .,A0DC 85 22    STA $22
 .,A0DE 84 23    STY $23
 .,A0E0 A0 04    LDY #$04
@@ -4316,7 +4209,6 @@
 .,A106 60       RTS
 
                                 *** Adjust FAC#1/2
-
 .,A107 85 22    STA $22
 .,A109 84 23    STY $23
 .,A10B A0 04    LDY #$04
@@ -4359,7 +4251,6 @@
 .,A153 60       RTS
 
                                 *** Underflow/overflow
-
 .,A154 A5 66    LDA $66
 .,A156 49 FF    EOR #$FF
 .,A158 30 05    BMI $A15F
@@ -4369,7 +4260,6 @@
 .,A15F 4C B2 9F JMP $9FB2
 
                                 *** Multiply by 10
-
 .,A162 20 91 A2 JSR $A291
 .,A165 AA       TAX
 .,A166 F0 10    BEQ $A178
@@ -4389,7 +4279,6 @@
 .:A179 84 20 00 00 00
 
                                 *** Divide by 10
-
 .,A17E A2 14    LDX #$14
 .,A180 4C 83 86 JMP $8683
 .,A183 20 91 A2 JSR $A291
@@ -4402,7 +4291,6 @@
 .,A194 20 07 A1 JSR $A107
 
                                 *** Perform [divide]
-
 .,A197 F0 E5    BEQ $A17E
 .,A199 20 A0 A2 JSR $A2A0
 .,A19C A9 00    LDA #$00
@@ -4478,7 +4366,6 @@
 .,A21C 4C 0B 9F JMP $9F0B
 
                                 *** Memory to FAC#1
-
 .,A21F 18       CLC
 .:A220 24
 .,A221 38       SEC
@@ -4505,7 +4392,6 @@
 .,A24B 60       RTS
 
                                 *** FAC#1 to memory
-
 .,A24C A2 5C    LDX #$5C
 .:A24E 2C
 .,A24F A2 57    LDX #$57
@@ -4537,7 +4423,6 @@
 .,A280 60       RTS
 
                                 *** FAC#2 to FAC#1
-
 .,A281 A5 6E    LDA $6E
 .,A283 85 66    STA $66
 .,A285 A2 05    LDX #$05
@@ -4549,7 +4434,6 @@
 .,A290 60       RTS
 
                                 *** FAC#1 to FAC#2
-
 .,A291 20 A0 A2 JSR $A2A0
 .,A294 A2 06    LDX #$06
 .,A296 B5 60    LDA $60,X
@@ -4560,7 +4444,6 @@
 .,A29F 60       RTS
 
                                 *** Round FAC#1
-
 .,A2A0 A5 61    LDA $61
 .,A2A2 F0 FB    BEQ $A29F
 .,A2A4 06 70    ASL $70
@@ -4570,7 +4453,6 @@
 .,A2AD 4C 6C 9F JMP $9F6C
 
                                 *** Get sign
-
 .,A2B0 A5 61    LDA $61
 .,A2B2 F0 09    BEQ $A2BD
 .,A2B4 A5 66    LDA $66
@@ -4581,7 +4463,6 @@
 .,A2BD 60       RTS
 
                                 *** Perform [SGN]
-
 .,A2BE 20 B0 A2 JSR $A2B0
 .,A2C1 85 62    STA $62
 .,A2C3 A9 00    LDA #$00
@@ -4592,7 +4473,6 @@
 .,A2CD 2A       ROL
 
                                 *** Fixed float
-
 .,A2CE A9 00    LDA #$00
 .,A2D0 85 65    STA $65
 .,A2D2 85 64    STA $64
@@ -4602,7 +4482,6 @@
 .,A2DA 4C 06 9F JMP $9F06
 
                                 *** Perform [ABS]
-
 .,A2DD 46 66    LSR $66
 .,A2DF 60       RTS
 
@@ -4645,7 +4524,6 @@
 .,A31D 4C B6 A2 JMP $A2B6
 
                                 *** Float-fixed
-
 .,A320 B1 22    LDA ($22),Y
 .,A322 B0 22    BCS $A346
 .,A324 4C B0 04 JMP $04B0
@@ -4677,7 +4555,6 @@
 .,A357 60       RTS
 
                                 *** Perform [int]
-
 .,A358 A5 61    LDA $61
 .,A35A C9 A0    CMP #$A0
 .,A35C B0 20    BCS $A37E
@@ -4700,7 +4577,6 @@
 .,A37E 60       RTS
 
                                 *** String to FAC
-
 .,A37F A0 00    LDY #$00
 .,A381 A2 0A    LDX #$0A
 .,A383 94 5D    STY $5D,X
@@ -4771,7 +4647,6 @@
 .,A407 4C 96 A3 JMP $A396
 
                                 *** Get ASCII digit
-
 .,A40A 48       PHA
 .,A40B 20 91 A2 JSR $A291
 .,A40E 68       PLA
@@ -4807,14 +4682,12 @@
 .:A44E 9E 6E 6B 28 00
 
                                 *** Print 'IN..'
-
 .,A453 20 4F FF JSR $FF4F
 .:A456 20 49 4E 20 00
 .,A45B A5 3A    LDA $3A
 .,A45D A6 39    LDX $39
 
                                 *** Print line number
-
 .,A45F 85 62    STA $62
 .,A461 86 63    STX $63
 .,A463 A2 90    LDX #$90
@@ -4824,7 +4697,6 @@
 .,A46C 4C 88 90 JMP $9088
 
                                 *** Float to ASCII
-
 .,A46F A0 01    LDY #$01
 .,A471 A9 20    LDA #$20
 .,A473 24 66    BIT $66
@@ -4983,7 +4855,6 @@
 .,A5A2 60       RTS
 
                                 *** Decimal constants
-
 .:A5A3 80 00 00 00 00
 .:A5A8 FA 0A 1F 00
 .:A5AC 00 98 96 80
@@ -4996,7 +4867,6 @@
 .:A5C8 FF FF FF FF
 
                                 *** TI constants
-
 .:A5CC FF DF 0A 80
 .:A5D0 00 03 4B C0
 .:A5D4 FF FF 73 60
@@ -5005,14 +4875,12 @@
 .:A5E0 00 00 00 3C
 
                                 *** Perform [SQR]
-
 .,A5E4 20 91 A2 JSR $A291
 .,A5E7 A9 A3    LDA #$A3
 .,A5E9 A0 A5    LDY #$A5
 .,A5EB 20 21 A2 JSR $A221
 
                                 *** Perform [power]
-
 .,A5EE F0 70    BEQ $A660
 .,A5F0 A5 69    LDA $69
 .,A5F2 D0 03    BNE $A5F7
@@ -5042,7 +4910,6 @@
 .,A625 90 0A    BCC $A631
 
                                 *** Perform [negative]
-
 .,A627 A5 61    LDA $61
 .,A629 F0 06    BEQ $A631
 .,A62B A5 66    LDA $66
@@ -5061,7 +4928,6 @@
 .:A65B 81 00 00 00 00
 
                                 *** Perform [EXP]
-
 .,A660 A9 32    LDA #$32
 .,A662 A0 A6    LDY #$A6
 .,A664 20 5C A0 JSR $A05C
@@ -5150,7 +5016,6 @@
 .:A702 68 28 B1 46 00
 
                                 *** Perform [RND]
-
 .,A707 20 B0 A2 JSR $A2B0
 .,A70A 30 2E    BMI $A73A
 .,A70C D0 17    BNE $A725
@@ -5192,7 +5057,6 @@
 .,A75D 4C 59 A2 JMP $A259
 
                                 *** Save Basic stack
-
 .,A760 A5 7C    LDA $7C
 .,A762 85 3D    STA $3D
 .,A764 A5 7D    LDA $7D
@@ -5200,7 +5064,6 @@
 .,A768 60       RTS
 
                                 *** Restore Basic stack
-
 .,A769 A5 3D    LDA $3D
 .,A76B 85 7C    STA $7C
 .,A76D A5 3E    LDA $3E
@@ -5208,7 +5071,6 @@
 .,A771 60       RTS
 
                                 *** Trim Basic stack
-
 .,A772 98       TYA
 .,A773 18       CLC
 .,A774 65 7C    ADC $7C
@@ -5218,7 +5080,6 @@
 .,A77C 60       RTS
 
                                 *** Kernal calls
-
 .,A77D AA       TAX
 .,A77E D0 02    BNE $A782
 .,A780 A2 1E    LDX #$1E
@@ -5250,7 +5111,6 @@
 .,A7B4 60       RTS
 
                                 *** Perform [SYS]
-
 .,A7B5 20 E1 9D JSR $9DE1
 .,A7B8 A9 A7    LDA #$A7
 .,A7BA 48       PHA
@@ -5272,7 +5132,6 @@
 .,A7DD 60       RTS
 
                                 *** Perform [SAVE]
-
 .,A7DE 20 6B A8 JSR $A86B
 .,A7E1 A6 2D    LDX $2D
 .,A7E3 A4 2E    LDY $2E
@@ -5283,12 +5142,10 @@
 .,A7EF 60       RTS
 
                                 *** Perform [VERIFY]
-
 .,A7F0 A9 01    LDA #$01
 .:A7F2 2C
 
                                 *** Perform [LOAD]
-
 .,A7F3 A9 00    LDA #$00
 .,A7F5 85 0A    STA $0A
 .,A7F7 20 6B A8 JSR $A86B
@@ -5329,7 +5186,6 @@
 .,A84A 4C D5 8A JMP $8AD5
 
                                 *** Perform [OPEN]
-
 .,A84D 20 B0 A8 JSR $A8B0
 .,A850 18       CLC
 .,A851 20 85 A7 JSR $A785
@@ -5338,7 +5194,6 @@
 .,A859 60       RTS
 
                                 *** Perform [CLOSE]
-
 .,A85A 20 B0 A8 JSR $A8B0
 .,A85D A5 49    LDA $49
 .,A85F 18       CLC
@@ -5381,7 +5236,6 @@
 .,A8A4 60       RTS
 
                                 *** Check for comma
-
 .,A8A5 20 91 94 JSR $9491
 .,A8A8 20 79 04 JSR $0479
 .,A8AB D0 F7    BNE $A8A4
@@ -5432,7 +5286,6 @@
 .,A905 60       RTS
 
                                 *** Make room for string
-
 .,A906 46 0F    LSR $0F
 .,A908 AA       TAX
 .,A909 F0 38    BEQ $A943
@@ -5479,7 +5332,6 @@
 .,A951 4C 81 86 JMP $8681
 
                                 *** Garbage collection
-
 .,A954 A6 16    LDX $16
 .,A956 E0 19    CPX #$19
 .,A958 F0 10    BEQ $A96A
@@ -5635,13 +5487,11 @@
 .,AA6F 60       RTS
 
                                 *** Perform [COS]
-
 .,AA70 A9 EC    LDA #$EC
 .,AA72 A0 AA    LDY #$AA
 .,AA74 20 66 A0 JSR $A066
 
                                 *** Perform [SIN]
-
 .,AA77 20 91 A2 JSR $A291
 .,AA7A A9 F1    LDA #$F1
 .,AA7C A0 AA    LDY #$AA
@@ -5676,7 +5526,6 @@
 .,AABD 4C B3 A6 JMP $A6B3
 
                                 *** Perform [TAN]
-
 .,AAC0 20 4F A2 JSR $A24F
 .,AAC3 A9 00    LDA #$00
 .,AAC5 85 12    STA $12
@@ -5708,7 +5557,6 @@
 .:AB15 83 49 0F DA A2
 
                                 *** Perform [ATN]
-
 .,AB1A A5 66    LDA $66
 .,AB1C 48       PHA
 .,AB1D 10 03    BPL $AB22
@@ -5749,7 +5597,6 @@
 .:AB87 89 8A 8D A7 8C D6 D7 D5
 
                                 *** Perform [RENUMBER]
-
 .,AB8F 20 DE B6 JSR $B6DE
 .,AB92 A9 00    LDA #$00
 .,AB94 A2 0A    LDX #$0A
@@ -6016,7 +5863,6 @@
 .,ADC9 60       RTS
 
                                 *** Perform [FOR]
-
 .,ADCA A9 80    LDA #$80
 .,ADCC 85 10    STA $10
 .,ADCE 20 7C 8E JSR $8E7C
@@ -6089,11 +5935,9 @@
 .,AE56 60       RTS
 
                                 *** Print using
-
 .,AE57 4C A1 94 JMP $94A1
 
                                 *** Perform [DELETE]
-
 .,AE5A 20 DE B6 JSR $B6DE
 .,AE5D 20 79 04 JSR $0479
 .,AE60 F0 F5    BEQ $AE57
@@ -6765,7 +6609,6 @@
 .,B428 4C 81 9A JMP $9A81
 
                                 *** Perform [TRAP]
-
 .,B42B 20 86 9A JSR $9A86
 .,B42E 20 79 04 JSR $0479
 .,B431 F0 07    BEQ $B43A
@@ -6777,7 +6620,6 @@
 .,B43F 60       RTS
 
                                 *** Perform [RESUME]
-
 .,B440 20 86 9A JSR $9A86
 .,B443 AE F1 04 LDX $04F1
 .,B446 E8       INX
@@ -6835,7 +6677,6 @@
 .,B4BB 4C 83 86 JMP $8683
 
                                 *** Perform [ERR$]
-
 .,B4BE 20 87 9D JSR $9D87
 .,B4C1 CA       DEX
 .,B4C2 8A       TXA
@@ -6880,7 +6721,6 @@
 .,B506 60       RTS
 
                                 *** Perform [HEX$]
-
 .,B507 20 17 93 JSR $9317
 .,B50A A5 14    LDA $14
 .,B50C 48       PHA
@@ -6916,7 +6756,6 @@
 .,B543 60       RTS
 
                                 *** Perform [PUDEF]
-
 .,B544 20 48 9C JSR $9C48
 .,B547 A8       TAY
 .,B548 88       DEY
@@ -6929,7 +6768,6 @@
 .,B556 60       RTS
 
                                 *** Perform [DO]
-
 .,B557 A0 01    LDY #$01
 .,B559 B9 3B 00 LDA $003B,Y
 .,B55C 99 F8 04 STA $04F8,Y
@@ -6971,7 +6809,6 @@
 .,B5AB 60       RTS
 
                                 *** Perform [EXIT]
-
 .,B5AC 20 14 B6 JSR $B614
 .,B5AF 20 79 04 JSR $0479
 .,B5B2 F0 06    BEQ $B5BA
@@ -7014,7 +6851,6 @@
 .,B600 4C B0 8D JMP $8DB0
 
                                 *** Perform [LOOP]
-
 .,B603 F0 2D    BEQ $B632
 .,B605 C9 FD    CMP #$FD
 .,B607 F0 24    BEQ $B62D
@@ -7053,12 +6889,10 @@
 .,B64F 4C 2C 93 JMP $932C
 
                                 *** Perform [TRON]
-
 .,B652 A9 FF    LDA #$FF
 .:B654 2C
 
                                 *** Perform [TROFF]
-
 .,B655 A9 00    LDA #$00
 .,B657 8D EB 02 STA $02EB
 .,B65A 60       RTS
@@ -7117,7 +6951,6 @@
 .,B6CA 4C 1C 99 JMP $991C
 
                                 *** Perform [AUTO]
-
 .,B6CD 20 DE B6 JSR $B6DE
 .,B6D0 20 3E 8E JSR $8E3E
 .,B6D3 A5 14    LDA $14
@@ -7132,7 +6965,6 @@
 .,B6E5 4C 83 86 JMP $8683
 
                                 *** Perform [HELP]
-
 .,B6E8 AE EF 04 LDX $04EF
 .,B6EB E8       INX
 .,B6EC F0 1B    BEQ $B709
@@ -7165,7 +6997,6 @@
 .,B728 60       RTS
 
                                 *** Perform [KEY]
-
 .,B729 D0 7C    BNE $B7A7
 .,B72B A2 00    LDX #$00
 .,B72D A0 00    LDY #$00
@@ -7240,7 +7071,6 @@
 .,B7BF 4C 81 86 JMP $8681
 
                                 *** Key redefinition
-
 .,B7C2 85 77    STA $77
 .,B7C4 A2 08    LDX #$08
 .,B7C6 20 3E B8 JSR $B83E
@@ -7305,7 +7135,6 @@
 .,B847 90 F8    BCC $B841
 
                                 *** Perform [SOUND]
-
 .,B849 20 84 9D JSR $9D84
 .,B84C CA       DEX
 .,B84D E0 03    CPX #$03
@@ -7365,7 +7194,6 @@
 .:B8BA 10 20 40
 
                                 *** Perform [VOL]
-
 .,B8BD 20 84 9D JSR $9D84
 .,B8C0 E0 09    CPX #$09
 .,B8C2 B0 F1    BCS $B8B5
@@ -7377,7 +7205,6 @@
 .,B8D0 60       RTS
 
                                 *** Perform [PAINT]
-
 .,B8D1 20 B6 C3 JSR $C3B6
 .,B8D4 A2 04    LDX #$04
 .,B8D6 20 D9 C3 JSR $C3D9
@@ -7499,7 +7326,6 @@
 .,B9D3 60       RTS
 
                                 *** Perform [CHAR]
-
 .,B9D4 20 B9 C3 JSR $C3B9
 .,B9D7 20 D8 9D JSR $9DD8
 .,B9DA E0 28    CPX #$28
@@ -7638,7 +7464,6 @@
 .,BAE1 60       RTS
 
                                 *** Perform [BOX]
-
 .,BAE2 20 B6 C3 JSR $C3B6
 .,BAE5 A2 1F    LDX #$1F
 .,BAE7 20 F4 C3 JSR $C3F4
@@ -7918,7 +7743,6 @@
 .,BD34 60       RTS
 
                                 *** Perform [GSHAPE]
-
 .,BD35 20 BF C7 JSR $C7BF
 .,BD38 20 48 9C JSR $9C48
 .,BD3B 8D CF 02 STA $02CF
@@ -8023,7 +7847,6 @@
 .,BE26 4C 7A BD JMP $BD7A
 
                                 *** Perform [SSHAPE]
-
 .,BE29 20 BF C7 JSR $C7BF
 .,BE2C 20 A5 96 JSR $96A5
 .,BE2F 8D DB 02 STA $02DB
@@ -8174,7 +7997,6 @@
 .,BF76 4C 94 BE JMP $BE94
 
                                 *** Perform [RGR]
-
 .,BF79 A5 83    LDA $83
 .,BF7B 18       CLC
 .,BF7C 2A       ROL
@@ -8185,12 +8007,10 @@
 .,BF82 4C 81 9A JMP $9A81
 
                                 *** Perform [RCLR]
-
 .,BF85 38       SEC
 .:BF86 24
 
                                 *** Perform [RLUM]
-
 .,BF87 18       CLC
 .,BF88 08       PHP
 .,BF89 20 87 9D JSR $9D87
@@ -8225,7 +8045,6 @@
 .,BFBE 4C 1C 99 JMP $991C
 
                                 *** Perform [RJOY]
-
 .,BFC1 20 87 9D JSR $9D87
 .,BFC4 CA       DEX
 .,BFC5 E0 02    CPX #$02
@@ -8254,7 +8073,6 @@
 .:BFFB FA FD
 
                                 *** Perform [RDOT]
-
 .,BFFD 20 87 9D JSR $9D87
 .,C000 E0 02    CPX #$02
 .,C002 90 0D    BCC $C011
@@ -8273,7 +8091,6 @@
 .,C01B 4C 71 94 JMP $9471
 
                                 *** Perform [CIRCLE]
-
 .,C01E 20 B6 C3 JSR $C3B6
 .,C021 A2 1F    LDX #$1F
 .,C023 20 D9 C3 JSR $C3D9
@@ -8688,7 +8505,6 @@
 .,C378 4C 25 C3 JMP $C325
 
                                 *** Set graphics cursor
-
 .,C37B A0 00    LDY #$00
 .,C37D 20 82 C3 JSR $C382
 .,C380 A0 02    LDY #$02
@@ -8857,7 +8673,6 @@
 .:C4D7 00 63
 
                                 *** Perform [DRAW]
-
 .,C4D9 20 BF C7 JSR $C7BF
 .,C4DC 20 79 04 JSR $0479
 .,C4DF F0 12    BEQ $C4F3
@@ -8883,14 +8698,12 @@
 .,C50C 4C E8 C4 JMP $C4E8
 
                                 *** Perform [LOCATE]
-
 .,C50F 20 BF C7 JSR $C7BF
 .,C512 A2 04    LDX #$04
 .,C514 20 F7 C3 JSR $C3F7
 .,C517 4C 7B C3 JMP $C37B
 
                                 *** Perform [COLOR]
-
 .,C51A 20 84 9D JSR $9D84
 .,C51D E0 05    CPX #$05
 .,C51F B0 43    BCS $C564
@@ -8931,7 +8744,6 @@
 .,C564 4C 1C 99 JMP $991C
 
                                 *** Perform [SCNCLR]
-
 .,C567 A5 83    LDA $83
 .,C569 D0 05    BNE $C570
 .,C56B A9 93    LDA #$93
@@ -8973,7 +8785,6 @@
 .,C5B7 60       RTS
 
                                 *** Perform [SCALE]
-
 .,C5B8 20 84 9D JSR $9D84
 .,C5BB E0 02    CPX #$02
 .,C5BD B0 A5    BCS $C564
@@ -8981,7 +8792,6 @@
 .,C5C2 60       RTS
 
                                 *** Perform [GRAPHIC]
-
 .,C5C3 C9 9C    CMP #$9C
 .,C5C5 D0 0A    BNE $C5D1
 .,C5C7 20 38 C7 JSR $C738
@@ -9233,7 +9043,6 @@
 .,C7BE 60       RTS
 
                                 *** Confirm graphics
-
 .,C7BF A5 75    LDA $75
 .,C7C1 F0 01    BEQ $C7C4
 .,C7C3 60       RTS
@@ -9364,7 +9173,6 @@
 .,C8BB 60       RTS
 
                                 *** Perform [DIRECTORY]
-
 .,C8BC 20 1F CB JSR $CB1F
 .,C8BF 29 E6    AND #$E6
 .,C8C1 D0 7B    BNE $C93E
@@ -9423,7 +9231,6 @@
 .,C93E 4C A1 94 JMP $94A1
 
                                 *** Perform [DSAVE]
-
 .,C941 A9 66    LDA #$66
 .,C943 20 21 CB JSR $CB21
 .,C946 20 B5 CC JSR $CCB5
@@ -9432,7 +9239,6 @@
 .,C94E 4C E1 A7 JMP $A7E1
 
                                 *** Perform [DLOAD]
-
 .,C951 A9 E6    LDA #$E6
 .,C953 20 21 CB JSR $CB21
 .,C956 20 B5 CC JSR $CCB5
@@ -9444,7 +9250,6 @@
 .,C965 4C FA A7 JMP $A7FA
 
                                 *** Perform [HEADER]
-
 .,C968 20 1F CB JSR $CB1F
 .,C96B 20 AF CC JSR $CCAF
 .,C96E 29 11    AND #$11
@@ -9469,7 +9274,6 @@
 .,C999 4C 83 86 JMP $8683
 
                                 *** Perform [SCRATCH]
-
 .,C99C 20 1F CB JSR $CB1F
 .,C99F 20 AF CC JSR $CCAF
 .,C9A2 20 2B CD JSR $CD2B
@@ -9492,7 +9296,6 @@
 .,C9C9 4C D2 FF JMP $FFD2
 
                                 *** Perform [COLLECT]
-
 .,C9CC 20 1F CB JSR $CB1F
 .,C9CF 29 E7    AND #$E7
 .,C9D1 D0 A1    BNE $C974
@@ -9501,7 +9304,6 @@
 .,C9D8 D0 65    BNE $CA3F
 
                                 *** Perform [COPY]
-
 .,C9DA 20 1F CB JSR $CB1F
 .,C9DD 29 30    AND #$30
 .,C9DF C9 30    CMP #$30
@@ -9516,7 +9318,6 @@
 .,C9F2 D0 4B    BNE $CA3F
 
                                 *** Perform [RENAME]
-
 .,C9F4 A9 E4    LDA #$E4
 .,C9F6 20 21 CB JSR $CB21
 .,C9F9 20 C6 CC JSR $CCC6
@@ -9524,7 +9325,6 @@
 .,C9FE D0 3F    BNE $CA3F
 
                                 *** Perform [BACKUP]
-
 .,CA00 A9 C7    LDA #$C7
 .,CA02 20 21 CB JSR $CB21
 .,CA05 29 30    AND #$30
@@ -9647,7 +9447,6 @@
 .:CB1A 44 03 3D 02 80
 
                                 *** Parse DOS command
-
 .,CB1F A9 00    LDA #$00
 .,CB21 48       PHA
 .,CB22 A9 00    LDA #$00
@@ -9939,7 +9738,6 @@
 .:CDA9 47 D8
 
                                 *** List of names!
-
 .,CDAB A0 21    LDY #$21
 .,CDAD B9 89 CD LDA $CD89,Y
 .,CDB0 49 55    EOR #$55
@@ -9950,7 +9748,6 @@
 .:CDB9 00
 
                                 *** Interrupt entry
-
 .,CE00 BA       TSX
 .,CE01 BD 04 01 LDA $0104,X
 .,CE04 29 10    AND #$10
@@ -9959,7 +9756,6 @@
 .,CE0B 6C 16 03 JMP ($0316)
 
                                 *** IRQ sequence
-
 .,CE0E AD 09 FF LDA $FF09
 .,CE11 29 02    AND #$02
 .,CE13 F0 03    BEQ $CE18
@@ -9997,7 +9793,6 @@
 .,CE5D 4C BE FC JMP $FCBE
 
                                 *** Do split screen
-
 .,CE60 AD 1C FF LDA $FF1C
 .,CE63 29 01    AND #$01
 .,CE65 D0 39    BNE $CEA0
@@ -10060,7 +9855,6 @@
 .:CEEE EF 9F
 
                                 *** Kernal UDTIM
-
 .,CEF0 E6 A5    INC $A5
 .,CEF2 D0 06    BNE $CEFA
 .,CEF4 E6 A4    INC $A4
@@ -10080,7 +9874,6 @@
 .,CF0F 86 A5    STX $A5
 
                                 *** Log PIA key reading
-
 .,CF11 A9 7F    LDA #$7F
 .,CF13 20 70 DB JSR $DB70
 .,CF16 85 EE    STA $EE
@@ -10093,14 +9886,12 @@
 .,CF25 60       RTS
 
                                 *** Get time
-
 .,CF26 78       SEI
 .,CF27 A5 A5    LDA $A5
 .,CF29 A6 A4    LDX $A4
 .,CF2B A4 A3    LDY $A3
 
                                 *** Set time
-
 .,CF2D 78       SEI
 .,CF2E 85 A5    STA $A5
 .,CF30 86 A4    STX $A4
@@ -10140,7 +9931,6 @@
 .,CF87 4C B0 D9 JMP $D9B0
 
                                 *** Get colour code
-
 .,CF8A BD 13 01 LDA $0113,X
 .,CF8D 2C F9 07 BIT $07F9
 .,CF90 10 03    BPL $CF95
@@ -10148,7 +9938,6 @@
 .,CF95 60       RTS
 
                                 *** Fetch memory
-
 .,CF96 2C F8 07 BIT $07F8
 .,CF99 30 03    BMI $CF9E
 .,CF9B B1 A1    LDA ($A1),Y
@@ -10170,7 +9959,6 @@
 .,CFBE 60       RTS
 
                                 *** Handle tape motor
-
 .,CFBF AD 10 FD LDA $FD10
 .,CFC2 29 04    AND #$04
 .,CFC4 D0 1B    BNE $CFE1
@@ -10463,7 +10251,6 @@
 .:D802 00 28 50 78 A0 C8 F0 18
 
                                 *** Screen in address low
-
 .:D80A 40 68
 .:D80C 90 B8 E0 08 30 58 80 A8
 .:D814 D0 F8
@@ -10475,13 +10262,11 @@
 .:D82F 0F 0F 0F 0F 0F
 
                                 *** Get screen size
-
 .,D834 A2 28    LDX #$28
 .,D836 A0 19    LDY #$19
 .,D838 60       RTS
 
                                 *** Put/get row/column
-
 .,D839 B0 0E    BCS $D849
 .,D83B 86 CD    STX $CD
 .,D83D 86 C4    STX $C4
@@ -10491,13 +10276,11 @@
 .,D846 20 A8 D8 JSR $D8A8
 
                                 *** Get I/O address
-
 .,D849 A6 CD    LDX $CD
 .,D84B A4 CA    LDY $CA
 .,D84D 60       RTS
 
                                 *** Initialize I/O
-
 .,D84E A9 0C    LDA #$0C
 .,D850 8D 3E 05 STA $053E
 .,D853 A9 03    LDA #$03
@@ -10524,26 +10307,22 @@
 .,D885 8D 41 05 STA $0541
 
                                 *** ESC-n normal screen
-
 .,D888 20 70 DE JSR $DE70
 .,D88B 20 9A D8 JSR $D89A
 .,D88E 20 AA D8 JSR $D8AA
 
                                 *** Clear screen
-
 .,D891 20 F7 DA JSR $DAF7
 .,D894 EC E5 07 CPX $07E5
 .,D897 E8       INX
 .,D898 90 F4    BCC $D88E
 
                                 *** Home cursor
-
 .,D89A AE E6 07 LDX $07E6
 .,D89D 86 CD    STX $CD
 .,D89F 86 C4    STX $C4
 
                                 *** Set screen pointers
-
 .,D8A1 AC E7 07 LDY $07E7
 .,D8A4 84 CA    STY $CA
 .,D8A6 84 C5    STY $C5
@@ -10569,7 +10348,6 @@
 .,D8D3 60       RTS
 
                                 *** Input from keyboard
-
 .,D8D4 AC 27 05 LDY $0527
 .,D8D7 A2 00    LDX #$00
 .,D8D9 BD 28 05 LDA $0528,X
@@ -10640,7 +10418,6 @@
 .,D962 4C 77 D9 JMP $D977
 
                                 *** Input from screen
-
 .,D965 98       TYA
 .,D966 48       PHA
 .,D967 8A       TXA
@@ -10688,7 +10465,6 @@
 .,D9B9 60       RTS
 
                                 *** Quote test
-
 .,D9BA C9 22    CMP #$22
 .,D9BC D0 08    BNE $D9C6
 .,D9BE A5 CB    LDA $CB
@@ -10698,7 +10474,6 @@
 .,D9C6 60       RTS
 
                                 *** Setup screen print
-
 .,D9C7 A5 CE    LDA $CE
 .,D9C9 8D EB 07 STA $07EB
 .,D9CC 68       PLA
@@ -10862,7 +10637,6 @@
 .,DB10 60       RTS
 
                                 *** Read keyboard
-
 .,DB11 A9 00    LDA #$00
 .,DB13 8D 43 05 STA $0543
 .,DB16 A0 40    LDY #$40
@@ -11015,7 +10789,6 @@
 .:DC41 85 89 86 8A 87 8B 88 8C
 
                                 *** Output to screen
-
 .,DC49 85 CE    STA $CE
 .,DC4B 48       PHA
 .,DC4C 8A       TXA
@@ -11098,7 +10871,6 @@
 .,DCE4 F0 4F    BEQ $DD35
 
                                 *** Set colour code
-
 .,DCE6 A2 0F    LDX #$0F
 .,DCE8 DD 33 E1 CMP $E133,X
 .,DCEB F0 04    BEQ $DCF1
@@ -11140,13 +10912,11 @@
 .,DD2C D0 15    BNE $DD43
 
                                 *** Lock shift
-
 .,DD2E A9 80    LDA #$80
 .,DD30 0D 47 05 ORA $0547
 .,DD33 30 05    BMI $DD3A
 
                                 *** Unlock shift
-
 .,DD35 A9 7F    LDA #$7F
 .,DD37 2D 47 05 AND $0547
 .,DD3A 8D 47 05 STA $0547
@@ -11239,7 +11009,6 @@
 .,DE03 4C B1 DD JMP $DDB1
 
                                 *** Decode escapes
-
 .,DE06 29 7F    AND #$7F
 .,DE08 38       SEC
 .,DE09 E9 41    SBC #$41
@@ -11254,7 +11023,6 @@
 .,DE19 60       RTS
 
                                 *** ESC vectors
-
 .:DE1A 28 DF
 .:DE1C 5F DE
 .:DE1E 25 DF
@@ -11311,7 +11079,6 @@
 .,DE8A 60       RTS
 
                                 *** ESC-I; Insert line
-
 .,DE8B 20 5E DA JSR $DA5E
 .,DE8E 20 A1 D8 JSR $D8A1
 .,DE91 E8       INX
@@ -11540,7 +11307,6 @@
 .:E0A3 A0 02 D1 83 FF
 
                                 *** Keyboard 3 - 'comm'
-
 .:E0A8 94 8D A8 88 8A 87 8B A4
 .:E0B0 96 B3
 .:E0B2 B0 97 AD AE B1 01 98 B2
@@ -11556,7 +11322,6 @@
 .:E0E4 A0 02 AB 83 FF
 
                                 *** Keyboard 4
-
 .:E0E9 FF FF 1C FF FF FF FF FF
 .:E0F1 1C 17
 .:E0F3 01 9F 1A 13 05 FF 9C 12
@@ -11578,7 +11343,6 @@
 .:E132 0D
 
                                 *** Colour code table
-
 .:E133 90 05 1C 9F 9C 1E 1F 9E
 .:E13B 81 95
 .:E13D 96 97 98 99 9A 9B
@@ -11590,7 +11354,6 @@
 .,E156 09 20    ORA #$20
 
                                 *** Send 'listen'
-
 .,E158 48       PHA
 .,E159 24 94    BIT $94
 .,E15B 10 0A    BPL $E167
@@ -11613,7 +11376,6 @@
 .,E17E 20 DC E2 JSR $E2DC
 
                                 *** Send to serial bus
-
 .,E181 78       SEI
 .,E182 20 C6 E2 JSR $E2C6
 .,E185 20 D4 E2 JSR $E2D4
@@ -11670,7 +11432,6 @@
 .,E1EB 4C F0 E1 JMP $E1F0
 
                                 *** Serial timeout
-
 .,E1EE A9 03    LDA #$03
 .,E1F0 20 1E F4 JSR $F41E
 .,E1F3 58       CLI
@@ -11678,24 +11439,20 @@
 .,E1F5 90 4B    BCC $E242
 
                                 *** Send listen SA
-
 .,E1F7 85 95    STA $95
 .,E1F9 20 77 E1 JSR $E177
 
                                 *** Clear ATN
-
 .,E1FC A5 01    LDA $01
 .,E1FE 29 FB    AND #$FB
 .,E200 85 01    STA $01
 .,E202 60       RTS
 
                                 *** Send talk SA
-
 .,E203 85 95    STA $95
 .,E205 20 77 E1 JSR $E177
 
                                 *** Wait for clock
-
 .,E208 24 90    BIT $90
 .,E20A 30 36    BMI $E242
 .,E20C 78       SEI
@@ -11723,7 +11480,6 @@
 .,E22E 60       RTS
 
                                 *** Send 'untalk'
-
 .,E22F 78       SEI
 .,E230 20 BF E2 JSR $E2BF
 .,E233 A5 01    LDA $01
@@ -11735,7 +11491,6 @@
 .,E23F 20 58 E1 JSR $E158
 
                                 *** Send 'unlisten
-
 .,E242 20 FC E1 JSR $E1FC
 .,E245 8A       TXA
 .,E246 A2 14    LDX #$14
@@ -11805,7 +11560,6 @@
 .,E2B7 60       RTS
 
                                 *** Serial clock on
-
 .,E2B8 A5 01    LDA $01
 .,E2BA 29 FD    AND #$FD
 .,E2BC 85 01    STA $01
@@ -11820,7 +11574,6 @@
 .,E2CC 60       RTS
 
                                 *** Serial clock off
-
 .,E2CD A5 01    LDA $01
 .,E2CF 09 01    ORA #$01
 .,E2D1 85 01    STA $01
@@ -11862,7 +11615,6 @@
 .,E310 60       RTS
 
                                 *** Delay 1 ms.
-
 .,E311 8A       TXA
 .,E312 A2 05    LDX #$05
 .,E314 CA       DEX
@@ -11871,12 +11623,10 @@
 .,E318 60       RTS
 
                                 *** 'press record'
-
 .,E319 38       SEC
 .:E31A 24
 
                                 *** 'press play'
-
 .,E31B 18       CLC
 .,E31C AD 10 FD LDA $FD10
 .,E31F 29 04    AND #$04
@@ -11885,7 +11635,6 @@
 .,E324 20 D8 FB JSR $FBD8
 
                                 *** Tape message
-
 .:E327 0D 50 52 45 53 53 20 50  :PRESS PL
 .:E32F 4C 41 59 20 00           :AY .(..
 .,E334 28       PLP
@@ -11906,7 +11655,6 @@
 .,E363 60       RTS
 
                                 *** Blank screen
-
 .,E364 78       SEI
 .,E365 AD 06 FF LDA $FF06
 .,E368 29 EF    AND #$EF
@@ -11918,7 +11666,6 @@
 .,E377 60       RTS
 
                                 *** Screen on
-
 .,E378 78       SEI
 .,E379 AD 06 FF LDA $FF06
 .,E37C 09 10    ORA #$10
@@ -11931,7 +11678,6 @@
 .,E38C 60       RTS
 
                                 *** Start tape
-
 .,E38D 08       PHP
 .,E38E 38       SEC
 .,E38F 6E FC 07 ROR $07FC
@@ -11946,12 +11692,10 @@
 .,E3A1 60       RTS
 
                                 *** Copyright message
-
 .:E3A2 43 31 39 38 34 43 4F 4D
 .:E3AA 4D 4F 44 4F 52 45
 
                                 *** Kill motor
-
 .,E3B0 A5 01    LDA $01
 .,E3B2 09 08    ORA #$08
 .,E3B4 85 01    STA $01
@@ -12132,7 +11876,6 @@
 .,E534 60       RTS
 
                                 *** Write tape header
-
 .,E535 20 19 E3 JSR $E319
 .,E538 20 64 E3 JSR $E364
 .,E53B 20 8D E3 JSR $E38D
@@ -12189,7 +11932,6 @@
 .,E5AD 4C 35 E5 JMP $E535
 
                                 *** Initiate tape write
-
 .,E5B0 20 19 E3 JSR $E319
 .,E5B3 20 64 E3 JSR $E364
 .,E5B6 20 8D E3 JSR $E38D
@@ -12570,7 +12312,6 @@
 .,E8F0 4C C3 E3 JMP $E3C3
 
                                 *** Initiate tape read
-
 .,E8F3 A5 B2    LDA $B2
 .,E8F5 8D C0 07 STA $07C0
 .,E8F8 A5 B3    LDA $B3
@@ -12862,14 +12603,12 @@
 .,EB57 60       RTS
 
                                 *** I/O error
-
 .:EB58 0D 49 2F 4F 20 45 52 52  :ERROR #.
 .:EB60 4F 52 20 A3
 .:EB64 0D 53 45 41 52 43 48 49  :SEARCHIN
 .:EB6C 4E 47 A0 46 4F 52 A0     :G FOR .P
 
                                 *** Tape messages...
-
 .:EB73 0D 50 52 45 53 53 20 50  :RESS PLA
 .:EB7B 4C 41 59 20 4F 4E 20 54  :Y ON TAP
 .:EB83 41 50 C5                 :EPRESS R
@@ -12885,7 +12624,6 @@
 .:EBC2 0D 4F 4B 8D
 
                                 *** Print if direct
-
 .,EBC6 24 9A    BIT $9A
 .,EBC8 10 0D    BPL $EBD7
 .,EBCA B9 58 EB LDA $EB58,Y
@@ -12899,7 +12637,6 @@
 .,EBD8 60       RTS
 
                                 *** Get...
-
 .,EBD9 A5 98    LDA $98
 .,EBDB D0 1A    BNE $EBF7
 .,EBDD A5 EF    LDA $EF
@@ -12909,7 +12646,6 @@
 .,EBE5 4C C1 D8 JMP $D8C1
 
                                 *** Input
-
 .,EBE8 A5 98    LDA $98
 .,EBEA D0 0B    BNE $EBF7
 .,EBEC A5 CA    LDA $CA
@@ -12959,7 +12695,6 @@
 .,EC4A 60       RTS
 
                                 *** Output
-
 .,EC4B 48       PHA
 .,EC4C A5 99    LDA $99
 .,EC4E C9 03    CMP #$03
@@ -13054,7 +12789,6 @@
 .,ED15 4C DB ED JMP $EDDB
 
                                 *** Set input device
-
 .,ED18 20 E8 EE JSR $EEE8
 .,ED1B F0 03    BEQ $ED20
 .,ED1D 4C 79 F2 JMP $F279
@@ -13090,7 +12824,6 @@
 .,ED5D 4C 82 F2 JMP $F282
 
                                 *** Set output device
-
 .,ED60 20 E8 EE JSR $EEE8
 .,ED63 F0 03    BEQ $ED68
 .,ED65 4C 79 F2 JMP $F279
@@ -13167,7 +12900,6 @@
 .,EDF7 4C EA CF JMP $CFEA
 
                                 *** Send 'talk'
-
 .,EDFA 20 A9 ED JSR $EDA9
 .,EDFD 90 03    BCC $EE02
 .,EDFF 4C 53 E1 JMP $E153
@@ -13214,7 +12946,6 @@
 .,EE5A 4C EC EC JMP $ECEC
 
                                 *** Close file
-
 .,EE5D 66 BA    ROR $BA
 .,EE5F 20 ED EE JSR $EEED
 .,EE62 F0 02    BEQ $EE66
@@ -13294,7 +13025,6 @@
 .,EEF7 60       RTS
 
                                 *** Set file values
-
 .,EEF8 BD 09 05 LDA $0509,X
 .,EEFB 85 AC    STA $AC
 .,EEFD BD 1D 05 LDA $051D,X
@@ -13304,12 +13034,10 @@
 .,EF07 60       RTS
 
                                 *** Abort all files
-
 .,EF08 A9 00    LDA #$00
 .,EF0A 85 97    STA $97
 
                                 *** Restore default I/O
-
 .,EF0C A2 03    LDX #$03
 .,EF0E E4 99    CPX $99
 .,EF10 B0 03    BCS $EF15
@@ -13345,7 +13073,6 @@
 .,EF50 4C EC EC JMP $ECEC
 
                                 *** Do open file
-
 .,EF53 A6 AC    LDX $AC
 .,EF55 20 E8 EE JSR $EEE8
 .,EF58 D0 03    BNE $EF5D
@@ -13429,7 +13156,6 @@
 .,F004 60       RTS
 
                                 *** Send SA
-
 .,F005 A5 AD    LDA $AD
 .,F007 30 DF    BMI $EFE8
 .,F009 A4 AB    LDY $AB
@@ -13461,7 +13187,6 @@
 .,F040 4C 23 F2 JMP $F223
 
                                 *** Load program
-
 .,F043 86 B4    STX $B4
 .,F045 84 B5    STY $B5
 .,F047 6C 2E 03 JMP ($032E)
@@ -13479,7 +13204,6 @@
 .,F061 4C F0 F0 JMP $F0F0
 
                                 *** From serial
-
 .,F064 A4 AB    LDY $AB
 .,F066 D0 03    BNE $F06B
 .,F068 4C 88 F2 JMP $F288
@@ -13547,7 +13271,6 @@
 .,F0EF 60       RTS
 
                                 *** From tape
-
 .,F0F0 20 1B E3 JSR $E31B
 .,F0F3 B0 FA    BCS $F0EF
 .,F0F5 20 60 F1 JSR $F160
@@ -13606,7 +13329,6 @@
 .,F15E D0 8F    BNE $F0EF
 
                                 *** 'searching'
-
 .,F160 A5 9A    LDA $9A
 .,F162 10 24    BPL $F188
 .,F164 A0 0C    LDY #$0C
@@ -13617,7 +13339,6 @@
 .,F16F 20 CA EB JSR $EBCA
 
                                 *** Print filename
-
 .,F172 A4 AB    LDY $AB
 .,F174 F0 12    BEQ $F188
 .,F176 A0 00    LDY #$00
@@ -13640,7 +13361,6 @@
 .,F191 4C C6 EB JMP $EBC6
 
                                 *** Save program
-
 .,F194 86 9D    STX $9D
 .,F196 84 9E    STY $9E
 .,F198 AA       TAX
@@ -13651,7 +13371,6 @@
 .,F1A1 6C 30 03 JMP ($0330)
 
                                 *** Save link
-
 .,F1A4 A5 AE    LDA $AE
 .,F1A6 D0 03    BNE $F1AB
 .,F1A8 4C 8B F2 JMP $F28B
@@ -13662,7 +13381,6 @@
 .,F1B3 90 7F    BCC $F234
 
                                 *** Save to serial
-
 .,F1B5 A9 61    LDA #$61
 .,F1B7 85 AD    STA $AD
 .,F1B9 A4 AB    LDY $AB
@@ -13701,7 +13419,6 @@
 .,F205 60       RTS
 
                                 *** Bump r/w pointer
-
 .,F206 E6 9B    INC $9B
 .,F208 D0 DA    BNE $F1E4
 .,F20A E6 9C    INC $9C
@@ -13720,7 +13437,6 @@
 .,F227 60       RTS
 
                                 *** Print 'saving'
-
 .,F228 A5 9A    LDA $9A
 .,F22A 10 38    BPL $F264
 .,F22C A0 51    LDY #$51
@@ -13728,7 +13444,6 @@
 .,F231 4C 72 F1 JMP $F172
 
                                 *** Save to tape
-
 .,F234 20 19 E3 JSR $E319
 .,F237 B0 29    BCS $F262
 .,F239 20 28 F2 JSR $F228
@@ -13754,7 +13469,6 @@
 .,F264 60       RTS
 
                                 *** Check stop key
-
 .,F265 A5 91    LDA $91
 .,F267 C9 7F    CMP #$7F
 .,F269 D0 07    BNE $F272
@@ -13799,7 +13513,6 @@
 .,F2A3 60       RTS
 
                                 *** Power reset entry
-
 .,F2A4 A2 FF    LDX #$FF
 .,F2A6 78       SEI
 .,F2A7 9A       TXS
@@ -13821,13 +13534,11 @@
 .,F2CB 4C 00 80 JMP $8000
 
                                 *** Kernal reset
-
 .,F2CE A2 EB    LDX #$EB
 .,F2D0 A0 F2    LDY #$F2
 .,F2D2 18       CLC
 
                                 *** Kernal move
-
 .,F2D3 86 B8    STX $B8
 .,F2D5 84 B9    STY $B9
 .,F2D7 A0 1F    LDY #$1F
@@ -13842,7 +13553,6 @@
 .,F2EA 60       RTS
 
                                 *** IRQ vectors
-
 .:F2EB 42 CE
 .:F2ED 0E CE
 .:F2EF 4C F4
@@ -13861,7 +13571,6 @@
 .:F309 A4 F1
 
                                 *** Initialize I/O
-
 .,F30B A9 0F    LDA #$0F
 .,F30D 85 00    STA $00
 .,F30F A9 08    LDA #$08
@@ -13965,35 +13674,29 @@
 .:F407 48 45 4C 50 0D           :P..+./.0
 
                                 *** Save filename data
-
 .,F40C 85 AB    STA $AB
 .,F40E 86 AF    STX $AF
 .,F410 84 B0    STY $B0
 .,F412 60       RTS
 
                                 *** Save file details
-
 .,F413 85 AC    STA $AC
 .,F415 86 AE    STX $AE
 .,F417 84 AD    STY $AD
 .,F419 60       RTS
 
                                 *** Flag status
-
 .,F41A 85 9A    STA $9A
 
                                 *** Get status
-
 .,F41C A5 90    LDA $90
 
                                 *** Set status
-
 .,F41E 05 90    ORA $90
 .,F420 85 90    STA $90
 .,F422 60       RTS
 
                                 *** Set timeout
-
 .,F423 8D 35 05 STA $0535
 .,F426 60       RTS
 
@@ -14003,12 +13706,10 @@
 .,F427 90 06    BCC $F42F
 
                                 *** Read top of memory
-
 .,F429 AE 33 05 LDX $0533
 .,F42C AC 34 05 LDY $0534
 
                                 *** Set top of memory
-
 .,F42F 8E 33 05 STX $0533
 .,F432 8C 34 05 STY $0534
 .,F435 60       RTS
@@ -14024,13 +13725,11 @@
 .,F444 60       RTS
 
                                 *** Perform [MONITOR]
-
 .,F445 A2 00    LDX #$00
 .,F447 8E 54 05 STX $0554
 .,F44A F0 0C    BEQ $F458
 
                                 *** BRK/USR entry
-
 .,F44C D8       CLD
 .,F44D A2 05    LDX #$05
 .,F44F 68       PLA
@@ -14054,7 +13753,6 @@
 .,F477 58       CLI
 
                                 *** Perform ['R']
-
 .,F478 A2 0F    LDX #$0F
 .,F47A 20 66 CF JSR $CF66
 .,F47D AD 52 05 LDA $0552
@@ -14101,7 +13799,6 @@
 .,F4D4 4C 6E F6 JMP $F66E
 
                                 *** Perform ['M']
-
 .,F4D7 B0 08    BCS $F4E1
 .,F4D9 20 5B FB JSR $FB5B
 .,F4DC 20 AD FA JSR $FAAD
@@ -14141,7 +13838,6 @@
 .,F527 B0 DE    BCS $F507
 
                                 *** Perform ['>']
-
 .,F529 B0 13    BCS $F53E
 .,F52B 20 5B FB JSR $FB5B
 .,F52E A0 00    LDY #$00
@@ -14158,7 +13854,6 @@
 .,F548 4C 95 F4 JMP $F495
 
                                 *** Perform ['G']
-
 .,F54B B0 0A    BCS $F557
 .,F54D A5 F1    LDA $F1
 .,F54F 8D 53 05 STA $0553
@@ -14178,7 +13873,6 @@
 .,F56F 40       RTI
 
                                 *** Monitor commands
-
 .:F570 58 4D 52 47 54 43 44 41
 .:F578 2E 48 46 3E 3B 4C 53 56
 .:F580 02 80
@@ -14223,12 +13917,10 @@
 .,F5CD 60       RTS
 
                                 *** Perform ['C']
-
 .,F5CE A9 00    LDA #$00
 .:F5D0 2C
 
                                 *** Perform ['T']
-
 .,F5D1 A9 80    LDA #$80
 .,F5D3 85 BB    STA $BB
 .,F5D5 20 A0 FB JSR $FBA0
@@ -14257,7 +13949,6 @@
 .,F60D EA       NOP
 
                                 *** Perform ['H']
-
 .,F60E 20 A0 FB JSR $FBA0
 .,F611 B0 F7    BCS $F60A
 .,F613 A0 00    LDY #$00
@@ -14345,7 +14036,6 @@
 .,F6C7 20 AD FA JSR $FAAD
 
                                 *** Print '?'
-
 .,F6CA B0 DB    BCS $F6A7
 .,F6CC 20 3A FB JSR $FB3A
 .,F6CF A6 F1    LDX $F1
@@ -14358,7 +14048,6 @@
 .,F6DE A9 A1    LDA #$A1
 
                                 *** Perform ['S']
-
 .,F6E0 20 D8 FF JSR $FFD8
 .,F6E3 4C 95 F4 JMP $F495
 .,F6E6 AD 5B 05 LDA $055B
@@ -14368,11 +14057,9 @@
 .,F6EF D0 B6    BNE $F6A7
 
                                 *** Perform ['L']
-
 .,F6F1 A9 00    LDA #$00
 
                                 *** Perform ['V']
-
 .,F6F3 20 D5 FF JSR $FFD5
 .,F6F6 A5 90    LDA $90
 .,F6F8 29 10    AND #$10
@@ -14385,7 +14072,6 @@
 .,F708 30 D9    BMI $F6E3
 
                                 *** Perform ['F']
-
 .,F70A 20 A0 FB JSR $FBA0
 .,F70D B0 98    BCS $F6A7
 .,F70F 20 AD FA JSR $FAAD
@@ -14399,7 +14085,6 @@
 .,F722 90 BF    BCC $F6E3
 
                                 *** Perform ['D']
-
 .,F724 B0 08    BCS $F72E
 .,F726 20 5B FB JSR $FB5B
 .,F729 20 AD FA JSR $FAAD
@@ -14577,7 +14262,6 @@
 .:F91B 0D 20 20 20
 
                                 *** Perform ['A']
-
 .,F91F 90 03    BCC $F924
 .,F921 4C 92 F4 JMP $F492
 .,F924 20 5B FB JSR $FB5B
@@ -14918,7 +14602,6 @@
 .,FBD7 60       RTS
 
                                 *** Output messages
-
 .,FBD8 48       PHA
 .,FBD9 98       TYA
 .,FBDA 48       PHA
@@ -14964,13 +14647,11 @@
 .,FC18 60       RTS
 
                                 *** Get I/O address
-
 .,FC19 A2 00    LDX #$00
 .,FC1B A0 FD    LDY #$FD
 .,FC1D 60       RTS
 
                                 *** Check 8-rom
-
 .,FC1E A2 03    LDX #$03
 .,FC20 86 96    STX $96
 .,FC22 A9 00    LDA #$00
@@ -14999,11 +14680,9 @@
 .,FC55 60       RTS
 
                                 *** 8-rom mask
-
 .:FC56 43 42 4D
 
                                 *** Phoenix routine
-
 .,FC59 78       SEI
 .,FC5A A2 03    LDX #$03
 .,FC5C BD EC 05 LDA $05EC,X
@@ -15026,7 +14705,6 @@
 .:FC7B 00 05 0A 0F
 
                                 *** Long fetch routine
-
 .,FC7F 9D D0 FD STA $FDD0,X
 .,FC82 AA       TAX
 .,FC83 B1 BE    LDA ($BE),Y
@@ -15034,7 +14712,6 @@
 .,FC88 60       RTS
 
                                 *** Long jump routine
-
 .,FC89 48       PHA
 .,FC8A 86 FB    STX $FB
 .,FC8C 9D D0 FD STA $FDD0,X
@@ -15057,7 +14734,6 @@
 .,FCB0 6C F0 05 JMP ($05F0)
 
                                 *** IRQ entry
-
 .,FCB3 48       PHA
 .,FCB4 8A       TXA
 .,FCB5 48       PHA
@@ -15065,7 +14741,6 @@
 .,FCB7 48       PHA
 
                                 *** Long IRQ routine
-
 .,FCB8 8D D0 FD STA $FDD0
 .,FCBB 4C 00 CE JMP $CE00
 .,FCBE A6 FB    LDX $FB
@@ -15080,17 +14755,14 @@
 .,FCCB 9D D0 FD STA $FDD0,X
 
                                 *** ROM banking routines
-
 .,FCCE 6C FE 02 JMP ($02FE)
 .,FCF1 4C C9 FC JMP $FCC9
 .,FCF4 4C 59 FC JMP $FC59
 
                                 *** Long fetch entry
-
 .,FCF7 4C 7F FC JMP $FC7F
 
                                 *** Long jump entry
-
 .,FCFA 4C 89 FC JMP $FC89
 
                                 *** Long IRQ entry
@@ -15099,11 +14771,9 @@
                                 *** Cartridge Bank port
                                 *** DMA disk system
                                 *** Ted chip
-
 .,FCFD 4C B8 FC JMP $FCB8
 
                                 *** Jump table
-
 .,FF49 4C C2 B7 JMP $B7C2
 .,FF4C 4C 49 DC JMP $DC49
 .,FF4F 4C D8 FB JMP $FBD8
@@ -15111,7 +14781,6 @@
 .:FF55 FF FF
 
                                 *** Jumbo jump table
-
 .,FF81 4C 4E D8 JMP $D84E
 .,FF84 4C 0B F3 JMP $F30B
 .,FF87 4C 52 F3 JMP $F352
@@ -15153,7 +14822,6 @@
 .,FFF3 4C 19 FC JMP $FC19
 
                                 *** Hardware vectors
-
 .,FFF6 8D 3E FF STA $FF3E
 .,FFF9 4C A4 F2 JMP $F2A4
 .:FFFC F6 FF

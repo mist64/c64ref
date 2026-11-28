@@ -50,7 +50,6 @@
 .:8007 43 42 4D
 
                                 *** BASIC melegindítás
-
 .,800A 20 CC FF JSR $FFCC       clrchn
 .,800D 20 D8 8A JSR $8AD8       verem inicializálása
 .,8010 85 13    STA $13         input : billentyűzet
@@ -59,7 +58,6 @@
 .,8016 4C 7E 86 JMP $867E       ready
 
                                 *** BASIC hidegindítás
-
 .,8019 20 17 81 JSR $8117       vektorok átmásolása
 .,801C 20 2E 80 JSR $802E       BASIC inicializálása
 .,801F 20 C2 80 JSR $80C2       logo szöveg képernyőre
@@ -71,7 +69,6 @@
 .:802C 71 94                    egész -> lebegőpontos
 
                                 *** BASIC inicializálása
-
 .,802E A9 4C    LDA #$4C        jmp
 .,8030 85 54    STA $54         függvényekhez
 .,8032 8D 00 05 STA $0500       usr-hez
@@ -142,7 +139,6 @@
 .:80BC 64 5F 6F 24 22 3B        ram-ból tölt
 
                                 *** BASIC logo hidegindításkor
-
 .,80C2 A5 2B    LDA $2B         programterület kezdete
 .,80C4 A4 2C    LDY $2C
 .,80C6 20 23 89 JSR $8923       sztring helyfoglalás
@@ -180,7 +176,6 @@
 .,8122 60       RTS
 
                                 *** chrget rutin
-
 .,8123 E6 3B    INC $3B         ram-ba másolandó
 .,8125 D0 02    BNE $8129       0473-tól kezdve
 .,8127 E6 3C    INC $3C
@@ -211,7 +206,6 @@
 .:8152 00 00 00                 másolandó rutinok vége
 
                                 *** ram-ból töltés
-
 .,8155 A9 43    LDA #$43
 .,8157 D0 32    BNE $818B
 .,8159 A9 4E    LDA #$4E
@@ -242,7 +236,6 @@
 .,818B 4C 94 04 JMP $0494       töltő rutinra
 
                                 *** BASIC alapszavak
-
 .:818E 45 4E C4                 128
 .:8191 46 4F D2                 129
 .:8194 4E 45 58 D4              130
@@ -373,7 +366,6 @@
 .:8382 00
 
                                 *** BASIC rutinok kezdőcíme-1
-
 .:8383 D9 8C                    end        ;utasítások
 .:8385 C9 AD                    for
 .:8387 93 92                    next
@@ -500,7 +492,6 @@
 .:846F 27 96
 
                                 *** BASIC hibaüzenetek
-
 .:8471 54 4F 4F 20 4D 41 4E 59  1
 .:8479 20 46 49 4C 45 D3
 .:847F 46 49 4C 45 20 4F 50 45  2
@@ -595,7 +586,6 @@
 .,867D 60       RTS
 
                                 *** READY végrehajtás után
-
 .,867E A2 80    LDX #$80        'ready.'
 .:8680 2C
 .,8681 A2 10    LDX #$10        'out of memory'
@@ -665,7 +655,6 @@
 .,870D 85 81    STA $81         program-mód törlése
 
                                 *** Vége egy parancs végrehajtásának
-
 .,870F 6C 02 03 JMP ($0302)     ready (8712)
 
 .,8712 A2 FF    LDX #$FF        parancs-mód
@@ -804,7 +793,6 @@
 .,8815 4C 0F 87 JMP $870F       vége -> ready
 
                                 *** Láncolás helyreállítása
-
 .,8818 A5 2B    LDA $2B         BASIC program kezdete
 .,881A A4 2C    LDY $2C
 .,881C 85 22    STA $22
@@ -844,7 +832,6 @@
 .,8859 60       RTS
 
                                 *** Egy sor inputra vár
-
 .,885A A2 00    LDX #$00        beolvasott jelek száma
 .,885C 20 91 A7 JSR $A791       egy karakter be
 .,885F C9 0D    CMP #$0D        cr?
@@ -858,7 +845,6 @@
 .,886E 4C 31 90 JMP $9031       sor lezárása és rts
 
                                 *** Keresés a BASIC-veremben
-
 .,8871 20 60 A7 JSR $A760       veremmutató mentése
 .,8874 A5 3D    LDA $3D         veremmutató
 .,8876 C9 B0    CMP #$B0        =07b0?
@@ -902,7 +888,6 @@
 .,88BF 60       RTS             visszatér
 
                                 *** Memóriaterület másolása
-
 .,88C0 20 23 89 JSR $8923       van elég hely?
 .,88C3 85 31    STA $31         új változóvég
 .,88C5 84 32    STY $32
@@ -943,7 +928,6 @@
 .,8904 60       RTS             nincs több -> visszatér
 
                                 *** Van elegendő hely a BASIC veremben?
-
 .,8905 8C F4 07 STY $07F4       ennyi hely kellene
 .,8908 38       SEC
 .,8909 A5 7C    LDA $7C         veremmutató
@@ -961,7 +945,6 @@
 .,8922 60       RTS
 
                                 *** Van elég sztring-terület?
-
 .,8923 C4 34    CPY $34         sztring kezdőcíme (A,Y)
 .,8925 90 28    BCC $894F       < sztringter. kezdete?
 .,8927 D0 04    BNE $892D
@@ -993,7 +976,6 @@
 .,8950 4C 81 86 JMP $8681       hibajelzés : out of mem.
 
                                 *** Egy sor tokenizálása
-
 .,8953 6C 04 03 JMP ($0304)     vektoron át(8956)
 
 .,8956 A5 3B    LDA $3B         aktuális program-mutató
@@ -1062,7 +1044,6 @@
 .,89D3 60       RTS
 
                                 *** Beépített felhasználói utasítás
-
 .,89D4 48       PHA             utasításkód verembe
 .,89D5 88       DEY
 .,89D6 88       DEY
@@ -1077,7 +1058,6 @@
 .,89E7 4C 62 89 JMP $8962       következő utasítás
 
                                 *** Sor maradékának előrehúzása
-
 .,89EA 18       CLC
 .,89EB 98       TYA             hossz
 .,89EC 65 3B    ADC $3B         + kezdőcím
@@ -1094,7 +1074,6 @@
 .,8A02 60       RTS
 
                                 *** Kulcsszó azonosítása
-
 .,8A03 A9 81    LDA #$81        kulcsszó-táblázat címe
 .,8A05 A0 8E    LDY #$8E
 .,8A07 85 23    STA $23
@@ -1130,7 +1109,6 @@
 .,8A3C 60       RTS
 
                                 *** Adott sorszámú sor keresése
-
 .,8A3D A5 2B    LDA $2B         BASIC program kezdete
 .,8A3F A6 2C    LDX $2C
 .,8A41 A0 01    LDY #$01
@@ -1182,7 +1160,6 @@
 .,8A96 A9 00    LDA #$00        mindenképp clr jön
 
                                 *** CLR
-
 .,8A98 D0 52    BNE $8AEC       ha nem magában áll, hiba
 .,8A9A 20 E7 FF JSR $FFE7       clall
 .,8A9D A0 00    LDY #$00
@@ -1230,7 +1207,6 @@
 .:8AED 20 2C 2E 24              pudef jelek alapfelt.
 
                                 *** Program-mutató program elejére állítása
-
 .,8AF1 18       CLC
 .,8AF2 A5 2B    LDA $2B         BASIC terület eleje
 .,8AF4 69 FF    ADC #$FF        -1
@@ -1241,7 +1217,6 @@
 .,8AFE 60       RTS
 
                                 *** LIST
-
 .,8AFF 20 CA AE JSR $AECA       listázandó tartomány?
 .,8B02 A0 01    LDY #$01
 .,8B04 20 D1 04 JSR $04D1       következő sor címe/m
@@ -1295,7 +1270,6 @@
 .,8B69 F0 50    BEQ $8BBB       sor vége?
 
                                 *** Kulcsszó outputra token alapján
-
 .,8B6B 6C 06 03 JMP ($0306)     BASIC vektor (8b6e)
 
 .,8B6E 10 DF    BPL $8B4F       nem token
@@ -1343,7 +1317,6 @@
 .,8BBB 60       RTS
 
                                 *** RUN
-
 .,8BBC D0 06    BNE $8BC4       jön sorszám is
 .,8BBE 20 20 8D JSR $8D20       jelzők átáll. pr. módra
 .,8BC1 4C 93 8A JMP $8A93       program-mut. elejére,clr
@@ -1355,7 +1328,6 @@
 .,8BD0 4C DC 8B JMP $8BDC       interpreter-ciklusra
 
                                 *** Interpreter-ciklus
-
 .,8BD3 6C 08 03 JMP ($0308)     BASIC vektor (8bd6)
 
 .,8BD6 20 73 04 JSR $0473       chrget
@@ -1398,7 +1370,6 @@
 .,8C24 60       RTS
 
                                 *** BASIC rutin hívása
-
 .,8C25 F0 FD    BEQ $8C24       sorvég
 .,8C27 2C EB 02 BIT $02EB       nyomozási mód?
 .,8C2A 10 13    BPL $8C3F       nem
@@ -1463,7 +1434,6 @@
 .,8C97 4C D3 8B JMP $8BD3       az volt, köv. utasítás
 
                                 *** RESTORE
-
 .,8C9A F0 15    BEQ $8CB1       nem követi sorszám
 .,8C9C 20 E1 9D JSR $9DE1       sorszám konvertálása
 .,8C9F 84 14    STY $14
@@ -1486,7 +1456,6 @@
 .,8CBF 60       RTS
 
                                 *** Stop vizsgálata
-
 .,8CC0 20 E1 FF JSR $FFE1       stop billentyű?
 .,8CC3 D0 FA    BNE $8CBF       nem, return
 .,8CC5 08       PHP             programmutató mentése
@@ -1502,11 +1471,9 @@
 .,8CD7 28       PLP
 
                                 *** STOP
-
 .,8CD8 B0 01    BCS $8CDB       END-re
 
                                 *** END
-
 .,8CDA 18       CLC
 .,8CDB D0 E2    BNE $8CBF
 .,8CDD 24 81    BIT $81         program-módban vagyunk?
@@ -1526,7 +1493,6 @@
 .,8D00 4C 7E 86 JMP $867E       ready üzenet ki
 
                                 *** CONT
-
 .,8D03 D0 BA    BNE $8CBF       nem sor vége, vissza
 .,8D05 A2 1A    LDX #$1A        can't continue
 .,8D07 AC 5C 02 LDY $025C       folytatható?
@@ -1548,7 +1514,6 @@
 .,8D29 4C 90 FF JMP $FF90       setmsg
 
                                 *** GOSUB
-
 .,8D2C A0 05    LDY #$05        Van még öt hely a
 .,8D2E 20 05 89 JSR $8905       BASIC veremben?
 .,8D31 88       DEY             program-mutató
@@ -1569,7 +1534,6 @@
 .,8D4A 20 79 04 JSR $0479       chrgot és ...
 
                                 *** GOTO
-
 .,8D4D 20 3E 8E JSR $8E3E       sorszám konvertálása
 .,8D50 20 C1 8D JSR $8DC1       y-ba kar. mutató sorban
 .,8D53 38       SEC
@@ -1600,7 +1564,6 @@
 .,8D82 60       RTS
 
                                 *** RETURN
-
 .,8D83 A9 8D    LDA #$8D        GOSUB tokent
 .,8D85 85 02    STA $02
 .,8D87 20 71 88 JSR $8871       keresünk a veremben
@@ -1626,7 +1589,6 @@
 .,8DAE 85 39    STA $39
 
                                 *** DATA
-
 .,8DB0 20 BE 8D JSR $8DBE       y-ba kar. mutató sorban
 .,8DB3 98       TYA             program-mutatót a
 .,8DB4 18       CLC             következő utasításra
@@ -1637,7 +1599,6 @@
 .,8DBD 60       RTS             és vége
 
                                 *** Következő utasítás keresése
-
 .,8DBE A2 3A    LDX #$3A        kettőspont
 .:8DC0 2C
 .,8DC1 A2 00    LDX #$00        sor vége jel
@@ -1658,7 +1619,6 @@
 .,8DDF F0 E8    BEQ $8DC9       igen, csere
 
                                 *** IF
-
 .,8DE1 20 2C 93 JSR $932C       frmevl, kifejezés kiért.
 .,8DE4 20 79 04 JSR $0479       chrgot
 .,8DE7 C9 89    CMP #$89        GOTO?
@@ -1678,7 +1638,6 @@
 .,8E08 4C 10 8E JMP $8E10       és ELSE
 
                                 *** REM, ELSE
-
 .,8E0B 20 C1 8D JSR $8DC1       prog.-mutatót sor végére
 .,8E0E F0 A3    BEQ $8DB3       és vége
 .,8E10 20 79 04 JSR $0479       kifejezés igaz, chrgot
@@ -1688,7 +1647,6 @@
 .,8E18 4C 25 8C JMP $8C25       megfelelő rutinra
 
                                 *** ON
-
 .,8E1B 20 84 9D JSR $9D84       egybyte-os kif. kiért.
 .,8E1E 48       PHA             köv. jel verembe
 .,8E1F C9 8D    CMP #$8D        GOSUB
@@ -1710,7 +1668,6 @@
 .,8E3D 60       RTS
 
                                 *** Sorszám átváltása cím alakba
-
 .,8E3E A2 00    LDX #$00        flag
 .,8E40 86 08    STX $08
 .,8E42 86 14    STX $14         sorszám cím alakban
@@ -1744,7 +1701,6 @@
 .,8E79 4C 46 8E JMP $8E46       folytatjuk
 
                                 *** LET
-
 .,8E7C 20 A5 96 JSR $96A5       változó címe
 .,8E7F 85 49    STA $49
 .,8E81 84 4A    STY $4A
@@ -1933,12 +1889,10 @@
 .,8FDF 60       RTS
 
                                 *** PRINT#
-
 .,8FE0 20 E6 8F JSR $8FE6       CMD
 .,8FE3 4C FE 90 JMP $90FE       clrchn
 
                                 *** CMD
-
 .,8FE6 20 84 9D JSR $9D84       file-sorszám
 .,8FE9 F0 05    BEQ $8FF0       terminátor következik
 .,8FEB A9 2C    LDA #$2C        vessző
@@ -1953,7 +1907,6 @@
 .,8FFD 20 79 04 JSR $0479       chrgot
 
                                 *** PRINT
-
 .,9000 F0 3C    BEQ $903E       utasítás terminátor
 .,9002 C9 FB    CMP #$FB        'using'
 .,9004 D0 03    BNE $9009       nem
@@ -1993,7 +1946,6 @@
 .,904E 60       RTS
 
                                 *** Decimális tabulátor
-
 .,904F 38       SEC
 .,9050 20 F0 FF JSR $FFF0       kurzorpozíció
 .,9053 98       TYA             a-ba
@@ -2005,7 +1957,6 @@
 .,905D D0 16    BNE $9075       és tovább
 
                                 *** Tab( és spc(
-
 .,905F 08       PHP             megjegyezzük carry-t
 .,9060 38       SEC
 .,9061 20 F0 FF JSR $FFF0       kurzorpozíció
@@ -2031,7 +1982,6 @@
 .,9086 D0 EF    BNE $9077       és vissza
 
                                 *** Sztring outputra
-
 .,9088 20 74 9B JSR $9B74       átmásoljuk
 .,908B 20 4E 9C JSR $9C4E       frestr
 .,908E AA       TAX             hossza
@@ -2048,7 +1998,6 @@
 .,90A3 4C 92 90 JMP $9092       és tovább
 
                                 *** Egy karakter outputra
-
 .,90A6 A5 13    LDA $13         i/o csatorna
 .,90A8 F0 03    BEQ $90AD       billentyűzet?
 .,90AA A9 20    LDA #$20        space
@@ -2061,7 +2010,6 @@
 .,90B7 60       RTS
 
                                 *** GET
-
 .,90B8 20 86 9A JSR $9A86       ha parancsmód -> hiba
 .,90BB 85 80    STA $80
 .,90BD C9 23    CMP #$23        '#'?
@@ -2088,7 +2036,6 @@
 .,90ED 60       RTS
 
                                 *** INPUT#
-
 .,90EE 20 84 9D JSR $9D84       egybyte-os frmevl
 .,90F1 A9 2C    LDA #$2C        vessző
 .,90F3 20 93 94 JSR $9493       kell következzen
@@ -2102,7 +2049,6 @@
 .,9107 60       RTS
 
                                 *** INPUT
-
 .,9108 C9 22    CMP #$22        idézőjel?
 .,910A D0 0B    BNE $9117       nem, tovább
 .,910C 20 4E 94 JSR $944E       igen, promptot be
@@ -2135,7 +2081,6 @@
 .,914C 4C 5A 88 JMP $885A       inputra vár
 
                                 *** READ
-
 .,914F A6 41    LDX $41         DATA pointer
 .,9151 A4 42    LDY $42
 .,9153 A9 98    LDA #$98        read jelző
@@ -2288,7 +2233,6 @@
 .,9293 60       RTS
 
                                 *** NEXT
-
 .,9294 D0 13    BNE $92A9       változónév következik?
 .,9296 A0 FF    LDY #$FF        nem
 .,9298 D0 14    BNE $92AE       tovább
@@ -2360,16 +2304,13 @@
 .,9313 60       RTS
 
                                 *** FRMNUM
-
 .,9314 20 2C 93 JSR $932C       numerikus kif., frmevl
 
                                 *** CHKNUM
-
 .,9317 18       CLC             vizsgálat numerikusra
 .,9318 90 01    BCC $931B
 
                                 *** CHKSTR
-
 .,931A 38       SEC             vizsgálat sztringre
 .,931B 24 0D    BIT $0D         sztring jelző
 .,931D 30 03    BMI $9322
@@ -2383,7 +2324,6 @@
 .,9329 4C 83 86 JMP $8683       hiba output
 
                                 *** FRMEVL
-
 .,932C A6 3B    LDX $3B         kifejezés kiértékelés
 .,932E D0 02    BNE $9332       programszámláló vissza
 .,9330 C6 3C    DEC $3C
@@ -2517,7 +2457,6 @@
 .,9413 60       RTS
 
                                 *** TRMEVL
-
 .,9414 6C 0A 03 JMP ($030A)     TRMEVL vektor(9417)
 
 .,9417 A9 00    LDA #$00        numerikus elem kiért.
@@ -2560,7 +2499,6 @@
 .,9463 D0 43    BNE $94A8
 
                                 *** NOT
-
 .,9465 20 86 98 JSR $9886       float -> int konv.
 .,9468 A5 65    LDA $65         fac-ban lévő egész
 .,946A 49 FF    EOR #$FF        logikai komplemense
@@ -2579,7 +2517,6 @@
 .,9482 4C 99 95 JMP $9599       függvényekhez
 
                                 *** Zárójeles kifejezés
-
 .,9485 20 8E 94 JSR $948E       nyitózárójelet vár
 .,9488 20 2C 93 JSR $932C       frmevl csukóig
 .,948B A9 29    LDA #$29        következő karakter ')'
@@ -2603,7 +2540,6 @@
 .,94AA 4C 88 93 JMP $9388       vissza
 
                                 *** Változó értéke fac-ba
-
 .,94AD 20 A5 96 JSR $96A5       változót megkeres
 .,94B0 85 64    STA $64         hivatkozást lementjük
 .,94B2 84 65    STY $65
@@ -2727,7 +2663,6 @@
 .,9596 4C 1F A2 JMP $A21F       változó értéke fac-ba
 
                                 *** Függvények kiértékelése
-
 .,9599 C9 D5    CMP #$D5        függvények cb-d4
 .,959B B0 58    BCS $95F5       nem az
 .,959D C9 CB    CMP #$CB
@@ -2782,12 +2717,10 @@
 .,95F5 4C A1 94 JMP $94A1       'syntax' outputra
 
                                 *** OR
-
 .,95F8 A0 FF    LDY #$FF
 .:95FA 2C
 
                                 *** AND
-
 .,95FB A0 00    LDY #$00
 .,95FD 84 0B    STY $0B
 .,95FF 20 86 98 JSR $9886       float -> int konv.
@@ -2811,7 +2744,6 @@
 .,9625 4C 71 94 JMP $9471       int -> float konv.
 
                                 *** Ősszehasonlítás
-
 .,9628 20 1B 93 JSR $931B       azonos tipusú kif.?
 .,962B B0 13    BCS $9640       sztring?
 .,962D A5 6E    LDA $6E         előjelbit memória-
@@ -2825,7 +2757,6 @@
 .,963D 4C 73 96 JMP $9673       eredmény fac-ba
 
                                 *** Sztringek összehasonlítása
-
 .,9640 A9 00    LDA #$00        sztring jelző törlése
 .,9642 85 0D    STA $0D
 .,9644 C6 4D    DEC $4D
@@ -2877,7 +2808,6 @@
 .,9698 20 91 94 JSR $9491       chkcom
 
                                 *** DIM
-
 .,969B AA       TAX
 .,969C 20 AA 96 JSR $96AA       dimenzionálás
 .,969F 20 79 04 JSR $0479       chrgot
@@ -2885,7 +2815,6 @@
 .,96A4 60       RTS
 
                                 *** Változó keresés, lefoglalás
-
 .,96A5 A2 00    LDX #$00        DIM jelzőt töröljük
 .,96A7 20 79 04 JSR $0479       chrgot
 .,96AA 86 0C    STX $0C         DIM jelző
@@ -3338,7 +3267,6 @@
 .,99EE 4C 81 86 JMP $8681       'out of memory'
 
                                 *** Tömbelem keresése
-
 .,99F1 C8       INY
 .,99F2 A5 72    LDA $72
 .,99F4 05 71    ORA $71
@@ -3377,7 +3305,6 @@
 .,9A2E 60       RTS
 
                                 *** Szorzó rutin cím kiszámításhoz
-
 .,9A2F 84 22    STY $22         mentés
 .,9A31 20 D1 04 JSR $04D1       lda (5f),y
 .,9A34 85 28    STA $28         egyik tényező
@@ -3411,7 +3338,6 @@
 .,9A61 60       RTS
 
                                 *** FRE
-
 .,9A62 A5 0D    LDA $0D         sztring?
 .,9A64 F0 03    BEQ $9A69       nem
 .,9A66 20 4E 9C JSR $9C4E       frestr
@@ -3427,14 +3353,12 @@
 .,9A7A 4C CE A2 JMP $A2CE       int -> float konv.
 
                                 *** POS
-
 .,9A7D 38       SEC
 .,9A7E 20 F0 FF JSR $FFF0       kurzorpozíció
 .,9A81 A9 00    LDA #$00        felső byte 0
 .,9A83 4C 71 94 JMP $9471       a/y fac-ba mint float
 
                                 *** parancsmód ellenőrzése
-
 .,9A86 24 81    BIT $81         utasítás mód?
 .,9A88 30 A4    BMI $9A2E       igen, OK
 .,9A8A A2 15    LDX #$15        'illegal direct'
@@ -3443,7 +3367,6 @@
 .,9A8F 4C 83 86 JMP $8683       outputra
 
                                 *** a/y fac-ba
-
 .,9A92 A2 00    LDX #$00
 .,9A94 86 0D    STX $0D         sztring jelző törlése
 .,9A96 85 62    STA $62
@@ -3452,7 +3375,6 @@
 .,9A9C 60       RTS
 
                                 *** DEF FN
-
 .,9A9D 20 CB 9A JSR $9ACB       FN név ellenőrzése
 .,9AA0 20 86 9A JSR $9A86       utasítás mód ellenőrzése
 .,9AA3 20 8E 94 JSR $948E       '(' kell következzen
@@ -3476,7 +3398,6 @@
 .,9AC8 4C 3E 9B JMP $9B3E       FN változó vermből
 
                                 *** FN
-
 .,9ACB A9 A5    LDA #$A5        FN token
 .,9ACD 20 93 94 JSR $9493       kell következzen
 .,9AD0 09 80    ORA #$80
@@ -3556,7 +3477,6 @@
 .,9B53 60       RTS
 
                                 *** Helyfoglalás sztring számára
-
 .,9B54 A6 64    LDX $64         sztring leíró cIme
 .,9B56 A4 65    LDY $65
 .,9B58 86 50    STX $50
@@ -3568,7 +3488,6 @@
 .,9B65 60       RTS
 
                                 *** STR$
-
 .,9B66 20 17 93 JSR $9317       numerikus?
 .,9B69 A0 00    LDY #$00
 .,9B6B 20 71 A4 JSR $A471       float -> sztring konv.
@@ -3578,7 +3497,6 @@
 .,9B72 A0 00    LDY #$00
 
                                 *** Sztring átmásolása
-
 .,9B74 A2 22    LDX #$22
 .,9B76 86 07    STX $07
 .,9B78 86 08    STX $08
@@ -3612,7 +3530,6 @@
 .,9BAD 20 2C 9C JSR $9C2C       átmásolja
 
                                 *** Sztring verem kezelés
-
 .,9BB0 A6 16    LDX $16         veremmutató
 .,9BB2 E0 22    CPX #$22        tele?
 .,9BB4 D0 05    BNE $9BBB
@@ -3639,7 +3556,6 @@
 .,9BD9 60       RTS
 
                                 *** Sztringek összefűzése
-
 .,9BDA A5 65    LDA $65         első sztringleíró címe
 .,9BDC 48       PHA             verembe
 .,9BDD A5 64    LDA $64
@@ -3700,7 +3616,6 @@
 .,9C47 60       RTS
 
                                 *** frestr
-
 .,9C48 20 2C 93 JSR $932C       frmevl
 .,9C4B 20 1A 93 JSR $931A       kötelezően sztring
 .,9C4E A5 64    LDA $64         leíró címe
@@ -3769,7 +3684,6 @@
 .,9CBA 60       RTS
 
                                 *** CHR$
-
 .,9CBB 20 87 9D JSR $9D87       egybyte-os érték be
 .,9CBE 8A       TXA
 .,9CBF 48       PHA             verembe
@@ -3783,7 +3697,6 @@
 .,9CCC 4C B0 9B JMP $9BB0       leíró sztring verembe
 
                                 *** LEFT$
-
 .,9CCF 20 46 9D JSR $9D46       sztring par. veremből
 .,9CD2 48       PHA
 .,9CD3 20 81 81 JSR $8181       lda (50),y hossz
@@ -3815,7 +3728,6 @@
 .,9D00 4C B0 9B JMP $9BB0       leirót sztring-verembe
 
                                 *** RIGHT$
-
 .,9D03 20 46 9D JSR $9D46       sztring par. veremből
 .,9D06 48       PHA
 .,9D07 20 81 81 JSR $8181       hossz
@@ -3827,7 +3739,6 @@
 .,9D12 4C DC 9C JMP $9CDC       folyt., mint LEFT$
 
                                 *** MID$
-
 .,9D15 A9 FF    LDA #$FF
 .,9D17 85 65    STA $65
 .,9D19 20 79 04 JSR $0479       chrgot
@@ -3875,12 +3786,10 @@
 .,9D60 60       RTS
 
                                 *** LEN
-
 .,9D61 20 67 9D JSR $9D67       frestr
 .,9D64 4C 81 9A JMP $9A81       byte -> float konv.
 
                                 *** Sztring paraméter be
-
 .,9D67 20 4B 9C JSR $9C4B       hossz a-ba
 .,9D6A A2 00    LDX #$00
 .,9D6C 86 0D    STX $0D         tipus-> numerikus
@@ -3888,7 +3797,6 @@
 .,9D6F 60       RTS
 
                                 *** ASC
-
 .,9D70 20 67 9D JSR $9D67       sztring paraméter
 .,9D73 F0 06    BEQ $9D7B       hossz 0 -> hiba
 .,9D75 A0 00    LDY #$00
@@ -3899,7 +3807,6 @@
 .,9D7E 4C 1C 99 JMP $991C       'illegal quantity'
 
                                 *** getbyt
-
 .,9D81 20 73 04 JSR $0473       chrget
 .,9D84 20 14 93 JSR $9314       frmnum
 .,9D87 20 7F 98 JSR $987F       float -> int konv.
@@ -3909,7 +3816,6 @@
 .,9D90 4C 79 04 JMP $0479       chrgot
 
                                 *** VAL
-
 .,9D93 20 67 9D JSR $9D67       sztring paraméter
 .,9D96 F0 37    BEQ $9DCF       ha 0
 .,9D98 A6 3B    LDX $3B         programszámlálót mentjük
@@ -3945,14 +3851,12 @@
 .,9DCF 4C 2B 9F JMP $9F2B       fac := 0
 
                                 *** getadr + chkcom + getbyt
-
 .,9DD2 20 14 93 JSR $9314       frmevl
 .,9DD5 20 E4 9D JSR $9DE4       getadr
 .,9DD8 20 91 94 JSR $9491       chkcom
 .,9DDB 4C 84 9D JMP $9D84       getbyt
 
                                 *** getadr
-
 .,9DDE 20 91 94 JSR $9491       chkcom
 .,9DE1 20 14 93 JSR $9314       frmevl
 .,9DE4 A5 66    LDA $66         előjel
@@ -3968,7 +3872,6 @@
 .,9DF9 60       RTS
 
                                 *** PEEK
-
 .,9DFA A5 15    LDA $15         14/15 mentése
 .,9DFC 48       PHA
 .,9DFD A5 14    LDA $14
@@ -3984,7 +3887,6 @@
 .,9E0F 4C 81 9A JMP $9A81       y fac-ba
 
                                 *** POKE
-
 .,9E12 20 D2 9D JSR $9DD2       getadr + chkcom + getbyt
 .,9E15 8A       TXA
 .,9E16 A0 00    LDY #$00
@@ -3992,7 +3894,6 @@
 .,9E1A 60       RTS
 
                                 *** DEC
-
 .,9E1B 20 67 9D JSR $9D67       frestr
 .,9E1E 85 24    STA $24         sztring hossza
 .,9E20 A0 00    LDY #$00
@@ -4037,7 +3938,6 @@
 .,9E67 4C 1C 99 JMP $991C       'illegal quantity'
 
                                 *** WAIT
-
 .,9E6A 20 D2 9D JSR $9DD2       getadr + chkcom + getbyt
 .,9E6D 86 49    STX $49         1. byte
 .,9E6F A2 00    LDX #$00
@@ -4053,7 +3953,6 @@
 .,9E86 60       RTS
 
                                 *** fac := arg - fac
-
 .,9E87 A5 66    LDA $66         fac előjelének
 .,9E89 49 FF    EOR #$FF        komplemense
 .,9E8B 85 66    STA $66         vissza
@@ -4066,11 +3965,9 @@
 .,9E99 90 3C    BCC $9ED7       kiegyenlítése és tovább
 
                                 *** fac := változó + fac
-
 .,9E9B 20 07 A1 JSR $A107       a/y tartalma arg-ba
 
                                 *** fac := arg + fac
-
 .,9E9E D0 03    BNE $9EA3       fac nem 0?
 .,9EA0 4C 81 A2 JMP $A281       fac := arg és return
 
@@ -4219,7 +4116,6 @@
 .,9FB4 4C 83 86 JMP $8683       outputra
 
                                 *** Regiszter jobbra léptetése
-
 .,9FB7 A2 25    LDX #$25        regiszter offsetje
 .,9FB9 B4 04    LDY $04,X       léptetés 1 byte-tal
 .,9FBB 84 70    STY $70
@@ -4253,7 +4149,6 @@
 .,9FEF 60       RTS
 
                                 *** LOG
-
 .:9FF0 81 00 00 00 00           1.0
 .:9FF5 03                       polinom foka
 .:9FF6 7F 5E 56 CB 79           0.434255942
@@ -4297,30 +4192,25 @@
 .,A05F 4C 7B A0 JMP $A07B       fac := fac * arg
 
                                 *** fac := fac + 0.5
-
 .,A062 A9 A3    LDA #$A3
 .,A064 A0 A5    LDY #$A5        konstans 0.5
 .,A066 20 DC A0 JSR $A0DC       arg := konstans
 .,A069 4C 9E 9E JMP $9E9E       fac := fac * arg
 
                                 *** fac := konstans - fac
-
 .,A06C 20 DC A0 JSR $A0DC       arg := konstans
 .,A06F 4C 87 9E JMP $9E87       fac := arg -fac
 
                                 a
 
                                 *** fac := konstans / fac
-
 .,A072 20 DC A0 JSR $A0DC       arg := konstans
 .,A075 4C 97 A1 JMP $A197       fac := arg / fac
 
                                 *** fac :  változó * fac
-
 .,A078 20 07 A1 JSR $A107       arg := (a/y)
 
                                 *** fac := arg * fac
-
 .,A07B D0 03    BNE $A080       fac <>0?
 .,A07D 4C DB A0 JMP $A0DB       fac =0, return
 
@@ -4373,7 +4263,6 @@
 .,A0DB 60       RTS
 
                                 *** arg := konstans
-
 .,A0DC 85 22    STA $22         konstans címe
 .,A0DE 84 23    STY $23
 .,A0E0 A0 04    LDY #$04
@@ -4400,7 +4289,6 @@
 .,A106 60       RTS
 
                                 *** arg := változó
-
 .,A107 85 22    STA $22         változó címe
 .,A109 84 23    STY $23
 .,A10B A0 04    LDY #$04
@@ -4427,7 +4315,6 @@
 .,A136 60       RTS
 
                                 *** fac és arg kitevőjének összeadása
-
 .,A137 A5 69    LDA $69         arg kitevője
 .,A139 F0 1F    BEQ $A15A       =0?
 .,A13B 18       CLC
@@ -4456,7 +4343,6 @@
 .,A15F 4C B2 9F JMP $9FB2       'overflow' outputra
 
                                 *** fac := fac * 10
-
 .,A162 20 91 A2 JSR $A291       arg := fac
 .,A165 AA       TAX             kitevő
 .,A166 F0 10    BEQ $A178       =0? -> fac := 0
@@ -4475,7 +4361,6 @@
 .,A180 4C 83 86 JMP $8683       hiba outputra
 
                                 *** fac := fac / 10
-
 .,A183 20 91 A2 JSR $A291       fac kerekítése, arg:=fac
 .,A186 A9 79    LDA #$79
 .,A188 A0 A1    LDY #$A1        konstans 10
@@ -4485,7 +4370,6 @@
 .,A191 4C 97 A1 JMP $A197       fac := arg / fac
 
                                 *** fac := arg / fac
-
 .,A194 20 07 A1 JSR $A107       arg := változó
 .,A197 F0 E5    BEQ $A17E       fac = 0?
 .,A199 20 A0 A2 JSR $A2A0       fac kerekítése
@@ -4564,7 +4448,6 @@
 .,A21C 4C 0B 9F JMP $9F0B
 
                                 *** fac := (a/y)
-
 .,A21F 18       CLC             változó RAM-ból
 .:A220 24
 .,A221 38       SEC             konstans ROM-ból
@@ -4591,7 +4474,6 @@
 .,A24B 60       RTS
 
                                 *** fac memóriába
-
 .,A24C A2 5C    LDX #$5C        célmező 5c-60
 .:A24E 2C
 .,A24F A2 57    LDX #$57        célmező 57-5b
@@ -4623,7 +4505,6 @@
 .,A280 60       RTS
 
                                 *** fac := arg
-
 .,A281 A5 6E    LDA $6E
 .,A283 85 66    STA $66
 .,A285 A2 05    LDX #$05
@@ -4635,7 +4516,6 @@
 .,A290 60       RTS
 
                                 *** arg := fac
-
 .,A291 20 A0 A2 JSR $A2A0       fac kerekítése
 .,A294 A2 06    LDX #$06
 .,A296 B5 60    LDA $60,X
@@ -4646,7 +4526,6 @@
 .,A29F 60       RTS
 
                                 *** fac kerekitése
-
 .,A2A0 A5 61    LDA $61         fac = 0 ?
 .,A2A2 F0 FB    BEQ $A29F       igen
 .,A2A4 06 70    ASL $70         kerekítési -> carry
@@ -4656,7 +4535,6 @@
 .,A2AD 4C 6C 9F JMP $9F6C       normalizálás és return
 
                                 *** fac előjele?
-
 .,A2B0 A5 61    LDA $61         kitevő
 .,A2B2 F0 09    BEQ $A2BD       fac = 0 ?
 .,A2B4 A5 66    LDA $66         előjel
@@ -4667,7 +4545,6 @@
 .,A2BD 60       RTS
 
                                 *** SGN
-
 .,A2BE 20 B0 A2 JSR $A2B0       előjelvizsgálat
 .,A2C1 85 62    STA $62         eredmény
 .,A2C3 A9 00    LDA #$00        többi byte megfelelően
@@ -4685,12 +4562,10 @@
 .,A2DA 4C 06 9F JMP $9F06       komplemensképzés/norm.
 
                                 *** ABS
-
 .,A2DD 46 66    LSR $66         előjel bit 7 := 0
 .,A2DF 60       RTS
 
                                 *** fac és szám összehasonlítása
-
 .,A2E0 85 24    STA $24         szám címe
 .,A2E2 84 25    STY $25
 .,A2E4 A0 00    LDY #$00
@@ -4731,7 +4606,6 @@
 .,A324 4C B0 04 JMP $04B0       RAM-ból
 
                                 *** float -> int konverzió
-
 .,A327 A5 61    LDA $61         fac = 0 ?
 .,A329 F0 4A    BEQ $A375       igen
 .,A32B 38       SEC
@@ -4761,7 +4635,6 @@
 .,A357 60       RTS
 
                                 *** INT
-
 .,A358 A5 61    LDA $61         kitevő
 .,A35A C9 A0    CMP #$A0        < a0
 .,A35C B0 20    BCS $A37E       nem, fac mint egész OK
@@ -4785,7 +4658,6 @@
 .,A37E 60       RTS
 
                                 *** sztring -> float konv.
-
 .,A37F A0 00    LDY #$00        5d-67 nullázása
 .,A381 A2 0A    LDX #$0A
 .,A383 94 5D    STY $5D,X
@@ -4896,14 +4768,12 @@
 .:A44E 9E 6E 6B 28 00           100000000
 
                                 *** Sorszám outputra
-
 .,A453 20 4F FF JSR $FF4F       üzenet outputra
 .:A456 20 49 4E 20 00
 .,A45B A5 3A    LDA $3A
 .,A45D A6 39    LDX $39         sorszámparaméter
 
                                 *** a/x outputra
-
 .,A45F 85 62    STA $62         fac első byte
 .,A461 86 63    STX $63         második
 .,A463 A2 90    LDX #$90        kitevő
@@ -4913,7 +4783,6 @@
 .,A46C 4C 88 90 JMP $9088       sztring outputra
 
                                 *** float -> sztring konv.
-
 .,A46F A0 01    LDY #$01        cím sztringpufferben
 .,A471 A9 20    LDA #$20
 .,A473 24 66    BIT $66         fac előjele
@@ -5090,14 +4959,12 @@
 .:A5E0 00 00 00 3C              60
 
                                 *** SQR
-
 .,A5E4 20 91 A2 JSR $A291       fac kerekítése, arg := fac
 .,A5E7 A9 A3    LDA #$A3
 .,A5E9 A0 A5    LDY #$A5        0.5 címe
 .,A5EB 20 21 A2 JSR $A221       fac := konstans
 
                                 *** arg hatványozása, kitevő fac-ban
-
 .,A5EE F0 70    BEQ $A660       fac = 0 ?
 .,A5F0 A5 69    LDA $69         arg = 0 ?
 .,A5F2 D0 03    BNE $A5F7       nem
@@ -5128,7 +4995,6 @@
 .,A625 90 0A    BCC $A631       igen
 
                                 *** fac előjelet vált
-
 .,A627 A5 61    LDA $61         fac = 0 ?
 .,A629 F0 06    BEQ $A631       igen
 .,A62B A5 66    LDA $66         előjel
@@ -5148,7 +5014,6 @@
 .:A65B 81 00 00 00 00           1.0
 
                                 *** EXP
-
 .,A660 A9 32    LDA #$32
 .,A662 A0 A6    LDY #$A6        1/ln 2
 .,A664 20 5C A0 JSR $A05C       fac := fac * konstans
@@ -5191,7 +5056,6 @@
 .,A6B2 60       RTS
 
                                 *** Polinom kiértékelése
-
 .,A6B3 85 71    STA $71
 .,A6B5 84 72    STY $72         polinomfok címe
 .,A6B7 20 4F A2 JSR $A24F       fc3 := fac
@@ -5203,7 +5067,6 @@
 .,A6C6 4C 78 A0 JMP $A078       fac := fac * fc3
 
                                 *** Polinomszámítás
-
 .,A6C9 85 71    STA $71
 .,A6CB 84 72    STY $72         polinomfok címe
 .,A6CD 20 4C A2 JSR $A24C       fc4 := fac
@@ -5236,7 +5099,6 @@
 .:A702 68 28 B1 46 00           3.92767774 e-4
 
                                 *** RND
-
 .,A707 20 B0 A2 JSR $A2B0       fac előjele?
 .,A70A 30 2E    BMI $A73A       negatív
 .,A70C D0 17    BNE $A725
@@ -5279,7 +5141,6 @@
 .,A75D 4C 59 A2 JMP $A259       fac kerekítése és return
 
                                 *** BASIC verem segédrutinjai
-
 .,A760 A5 7C    LDA $7C         veremmutató mentése
 .,A762 85 3D    STA $3D
 .,A764 A5 7D    LDA $7D
@@ -5301,7 +5162,6 @@
 .,A77C 60       RTS
 
                                 *** KERNAL alprogramok hívása BASIC-ből
-
 .,A77D AA       TAX             hibakód
 .,A77E D0 02    BNE $A782
 .,A780 A2 1E    LDX #$1E        'break'
@@ -5339,7 +5199,6 @@
 .,A7B4 60       RTS
 
                                 *** SYS
-
 .,A7B5 20 E1 9D JSR $9DE1       cím be
 .,A7B8 A9 A7    LDA #$A7        visszatérési cím verembe
 .,A7BA 48       PHA
@@ -5362,7 +5221,6 @@
 .,A7DD 60       RTS
 
                                 *** SAVE
-
 .,A7DE 20 6B A8 JSR $A86B       paraméter be
 .,A7E1 A6 2D    LDX $2D
 .,A7E3 A4 2E    LDY $2E         program végcíme
@@ -5373,12 +5231,10 @@
 .,A7EF 60       RTS
 
                                 *** VERIFY
-
 .,A7F0 A9 01    LDA #$01
 .:A7F2 2C
 
                                 *** LOAD
-
 .,A7F3 A9 00    LDA #$00
 .,A7F5 85 0A    STA $0A         load/verify jelző
 .,A7F7 20 6B A8 JSR $A86B       paraméterek be
@@ -5422,7 +5278,6 @@
 .,A84A 4C D5 8A JMP $8AD5       restore, clr verem,indít
 
                                 *** OPEN
-
 .,A84D 20 B0 A8 JSR $A8B0       paraméter be
 .,A850 18       CLC
 .,A851 20 85 A7 JSR $A785       open
@@ -5431,7 +5286,6 @@
 .,A859 60       RTS
 
                                 *** CLOSE
-
 .,A85A 20 B0 A8 JSR $A8B0       paraméter be
 .,A85D A5 49    LDA $49         file sorszám
 .,A85F 18       CLC
@@ -5441,7 +5295,6 @@
 .,A868 4C 7D A7 JMP $A77D       hibaüzenet outputra
 
                                 *** LOAD/SAVE paraméterek
-
 .,A86B A9 00    LDA #$00
 .,A86D 20 BD FF JSR $FFBD       setnam/filenév alapfelt.
 .,A870 A2 01    LDX #$01        egységszám alapfelt.
@@ -5508,7 +5361,6 @@
 .,A8F5 4C BD FF JMP $FFBD       setnam
 
                                 *** ds$ törlése
-
 .,A8F8 08       PHP
 .,A8F9 48       PHA
 .,A8FA A5 AE    LDA $AE         egységcím
@@ -5520,7 +5372,6 @@
 .,A905 60       RTS
 
                                 *** Sztring helyfoglalása
-
 .,A906 46 0F    LSR $0F         szemétgyűjtés jelző törl.
 .,A908 AA       TAX             hossz
 .,A909 F0 38    BEQ $A943       =0, return
@@ -5568,7 +5419,6 @@
 .,A951 4C 81 86 JMP $8681       'out of memory' outputra
 
                                 *** Szemétgyűjtés (érvénytelen sztringek)
-
 .,A954 A6 16    LDX $16         sztring verem mutató
 .,A956 E0 19    CPX #$19        üres a verem?
 .,A958 F0 10    BEQ $A96A       igen
@@ -5726,13 +5576,11 @@
 .,AA6F 60       RTS
 
                                 *** COS
-
 .,AA70 A9 EC    LDA #$EC        pi/2 címe
 .,AA72 A0 AA    LDY #$AA
 .,AA74 20 66 A0 JSR $A066       fac := fac+(a/y) és SIN
 
                                 *** SIN
-
 .,AA77 20 91 A2 JSR $A291       arg := fac kerekítve
 .,AA7A A9 F1    LDA #$F1
 .,AA7C A0 AA    LDY #$AA        pi*2 címe
@@ -5767,7 +5615,6 @@
 .,AABD 4C B3 A6 JMP $A6B3       polinom kiszámítása
 
                                 *** TAN
-
 .,AAC0 20 4F A2 JSR $A24F       fc3 := fac
 .,AAC3 A9 00    LDA #$00
 .,AAC5 85 12    STA $12         előjel jelző
@@ -5801,7 +5648,6 @@
 .:AB15 83 49 0F DA A2           6.28318531
 
                                 *** ATN
-
 .,AB1A A5 66    LDA $66         fac előjele
 .,AB1C 48       PHA
 .,AB1D 10 03    BPL $AB22       pozitív?
@@ -5843,7 +5689,6 @@
 .:AB82 81 00 00 00 00           1.0
 
                                 *** RENUMBER
-
 .:AB87 89 8A 8D A7 8C D6 D7 D5  tokenek
 .,AB8F 20 DE B6 JSR $B6DE       'direct mode only'
 .,AB92 A9 00    LDA #$00        alapfeltételezések
@@ -5906,7 +5751,6 @@
 .,AC0B 90 C5    BCC $ABD2       sorszámütközés
 
                                 *** Célsorszámok átsorszámozása
-
 .,AC0D 20 F1 8A JSR $8AF1       programszámláló elejére
 .,AC10 20 86 AD JSR $AD86       lánccím alsó byte
 .,AC13 20 86 AD JSR $AD86       lánccím felső byte
@@ -6124,7 +5968,6 @@
 .,ADC9 60       RTS
 
                                 *** FOR
-
 .,ADCA A9 80    LDA #$80        egész változó tilos
 .,ADCC 85 10    STA $10
 .,ADCE 20 7C 8E JSR $8E7C       LET ciklusváltozóra
@@ -6199,7 +6042,6 @@
 .,AE57 4C A1 94 JMP $94A1       'syntax' outputra
 
                                 *** DELETE
-
 .,AE5A 20 DE B6 JSR $B6DE       'direct mode only'
 .,AE5D 20 79 04 JSR $0479       chrgot
 .,AE60 F0 F5    BEQ $AE57       ha sor vége -> 'syntax'
@@ -6258,7 +6100,6 @@
 .,AEC7 4C 7E 86 JMP $867E       'ready'
 
                                 *** Sorszámtartomány be
-
 .,AECA F0 06    BEQ $AED2       terminátor?
 .,AECC 90 04    BCC $AED2       számjegy?
 .,AECE C9 AB    CMP #$AB        '-' oken?
@@ -6282,7 +6123,6 @@
 .,AEF4 4C A1 94 JMP $94A1       'syntax' outputra
 
                                 *** USING
-
 .,AEF7 A2 FF    LDX #$FF        mezőhossz alapfelt.
 .,AEF9 8E E0 02 STX $02E0
 .,AEFC 20 73 04 JSR $0473       chrget
@@ -6648,7 +6488,6 @@
 .,B1EC 60       RTS
 
                                 *** Formázott szám outputra
-
 .,B1ED AD CF 02 LDA $02CF       $ jelző
 .,B1F0 30 02    BMI $B1F4       már volt $?
 .,B1F2 E6 76    INC $76
@@ -6744,7 +6583,6 @@
 .,B2B6 60       RTS
 
                                 *** Formátumsztring feldolgozása
-
 .,B2B7 AC E0 02 LDY $02E0       sztring végpozíciója
 .,B2BA 20 5C B1 JSR $B15C       következő karakter
 .,B2BD 20 6C B3 JSR $B36C       + - . = , # valamelyike?
@@ -6845,7 +6683,6 @@
 .,B385 60       RTS
 
                                 *** INSTR
-
 .,B386 A5 64    LDA $64         1. sztring leírója
 .,B388 8D EB 04 STA $04EB
 .,B38B A5 65    LDA $65
@@ -6925,7 +6762,6 @@
 .,B428 4C 81 9A JMP $9A81       y -> fac és return
 
                                 *** TRAP
-
 .,B42B 20 86 9A JSR $9A86       'illegal direct', ha
 .,B42E 20 79 04 JSR $0479       chrgot
 .,B431 F0 07    BEQ $B43A       terminátor -> TRAP vége
@@ -6937,7 +6773,6 @@
 .,B43F 60       RTS
 
                                 *** RESUME
-
 .,B440 20 86 9A JSR $9A86       'illegal direct', ha
 .,B443 AE F1 04 LDX $04F1       on error jelző
 .,B446 E8       INX
@@ -7000,7 +6835,6 @@
 .,B4BB 4C 83 86 JMP $8683       outputra
 
                                 *** ERR$
-
 .,B4BE 20 87 9D JSR $9D87       getbyt - hibakód
 .,B4C1 CA       DEX
 .,B4C2 8A       TXA
@@ -7047,7 +6881,6 @@
 .,B506 60       RTS
 
                                 *** HEX$
-
 .,B507 20 17 93 JSR $9317       kötelezően numerikus
 .,B50A A5 14    LDA $14         cím mentése
 .,B50C 48       PHA
@@ -7084,7 +6917,6 @@
 .,B543 60       RTS
 
                                 *** PUDEF
-
 .,B544 20 48 9C JSR $9C48       frmevl + chkstr + frestr
 .,B547 A8       TAY             hossz
 .,B548 88       DEY
@@ -7097,7 +6929,6 @@
 .,B556 60       RTS
 
                                 *** DO
-
 .,B557 A0 01    LDY #$01
 .,B559 B9 3B 00 LDA $003B,Y     utasításszámlálót és
 .,B55C 99 F8 04 STA $04F8,Y
@@ -7140,7 +6971,6 @@
 .,B5AB 60       RTS
 
                                 *** EXIT
-
 .,B5AC 20 14 B6 JSR $B614       DO tokent keres
 .,B5AF 20 79 04 JSR $0479       chrgot
 .,B5B2 F0 06    BEQ $B5BA       terminátor
@@ -7185,7 +7015,6 @@
 .,B600 4C B0 8D JMP $8DB0       DATA, átolvassuk
 
                                 *** LOOP
-
 .,B603 F0 2D    BEQ $B632       terminátor?
 .,B605 C9 FD    CMP #$FD        WHILEtoken?
 .,B607 F0 24    BEQ $B62D       igen
@@ -7227,18 +7056,15 @@
 .,B64F 4C 2C 93 JMP $932C       frmevl
 
                                 *** TRON
-
 .,B652 A9 FF    LDA #$FF
 .:B654 2C
 
                                 *** TROFF
-
 .,B655 A9 00    LDA #$00
 .,B657 8D EB 02 STA $02EB       nyomozás jelző
 .,B65A 60       RTS
 
                                 *** MID$ pszeudováltozó
-
 .,B65B 20 8E 94 JSR $948E       kötelezően '(' jön
 .,B65E 20 A5 96 JSR $96A5       változó megkeresése
 .,B661 85 49    STA $49         leíró címe
@@ -7295,7 +7121,6 @@
 .,B6CA 4C 1C 99 JMP $991C       'illegal quantity'
 
                                 *** AUTO
-
 .,B6CD 20 DE B6 JSR $B6DE       'direct mode only', ha
 .,B6D0 20 3E 8E JSR $8E3E       sorszám be
 .,B6D3 A5 14    LDA $14         lEpEsközbe
@@ -7312,7 +7137,6 @@
 .,B6E5 4C 83 86 JMP $8683       outputra
 
                                 *** HELP
-
 .,B6E8 AE EF 04 LDX $04EF       hibakód
 .,B6EB E8       INX
 .,B6EC F0 1B    BEQ $B709       definiálatlan hiba
@@ -7330,7 +7154,6 @@
 .,B709 4C 3E 90 JMP $903E       cr outputra és return
 
                                 *** LIST alrutinja hibás sorhoz
-
 .,B70C A6 60    LDX $60         hibapozíció
 .,B70E 98       TYA
 .,B70F 18       CLC
@@ -7349,7 +7172,6 @@
 .,B728 60       RTS
 
                                 *** KEY
-
 .,B729 D0 7C    BNE $B7A7       nem terminátor?
 .,B72B A2 00    LDX #$00
 .,B72D A0 00    LDY #$00
@@ -7414,7 +7236,6 @@
 .,B7A5 D0 CD    BNE $B774
 
                                 *** KEY definiálás
-
 .,B7A7 20 84 9D JSR $9D84       getbyt
 .,B7AA CA       DEX
 .,B7AB E0 08    CPX #$08
@@ -7493,7 +7314,6 @@
 .,B847 90 F8    BCC $B841       tovább
 
                                 *** SOUND
-
 .,B849 20 84 9D JSR $9D84       getbyt - hangtípus
 .,B84C CA       DEX
 .,B84D E0 03    CPX #$03        >2
@@ -7555,7 +7375,6 @@
 .:B8BA 10 20 40
 
                                 *** VOL
-
 .,B8BD 20 84 9D JSR $9D84       frmevl, getbyt
 .,B8C0 E0 09    CPX #$09        >8
 .,B8C2 B0 F1    BCS $B8B5       igen -> 'illegal q.'
@@ -7567,7 +7386,6 @@
 .,B8D0 60       RTS
 
                                 *** PAINT
-
 .,B8D1 20 B6 C3 JSR $C3B6       szín paraméterr
 .,B8D4 A2 04    LDX #$04        mutató
 .,B8D6 20 D9 C3 JSR $C3D9       kooordináták be
@@ -7603,7 +7421,6 @@
 .,B90F 85 1A    STA $1A
 
                                 *** Ciklus x koordináta szerint
-
 .,B911 A2 00    LDX #$00        jelzők törlése
 .,B913 86 89    STX $89         bejegyzés balról
 .,B915 86 8A    STX $8A         bejegyzés jobbról
@@ -7619,7 +7436,6 @@
 .,B92E EE B0 02 INC $02B0
 
                                 *** Ciklus y koordináta szerint
-
 .,B931 20 C3 C1 JSR $C1C3       (x/y) pont legyen magas
 .,B934 AE AD 02 LDX $02AD       x koordinátát
 .,B937 D0 03    BNE $B93C
@@ -7701,7 +7517,6 @@
 .,B9D3 60       RTS
 
                                 *** CHAR
-
 .,B9D4 20 B9 C3 JSR $C3B9       szín paraméter be
 .,B9D7 20 D8 9D JSR $9DD8       chkcom + getbyt - oszlop
 .,B9DA E0 28    CPX #$28        >40?
@@ -7843,7 +7658,6 @@
 .,BAE1 60       RTS
 
                                 *** BOX
-
 .,BAE2 20 B6 C3 JSR $C3B6       szín paraméter be
 .,BAE5 A2 1F    LDX #$1F
 .,BAE7 20 F4 C3 JSR $C3F4       chkcom + x1,y1 be
@@ -8130,7 +7944,6 @@
 .,BD34 60       RTS
 
                                 *** GSHAPE
-
 .,BD35 20 BF C7 JSR $C7BF       kötelezően grafikus mód
 .,BD38 20 48 9C JSR $9C48       frmevl + chkstr + frestr
 .,BD3B 8D CF 02 STA $02CF       sztring hossza
@@ -8239,7 +8052,6 @@
 .,BE26 4C 7A BD JMP $BD7A       következő karakter
 
                                 *** SSHAPE
-
 .,BE29 20 BF C7 JSR $C7BF       kötelezően grafikus mód
 .,BE2C 20 A5 96 JSR $96A5       változó előkeresése
 .,BE2F 8D DB 02 STA $02DB       leíró címe
@@ -8393,7 +8205,6 @@
 .,BF76 4C 94 BE JMP $BE94       vissza a ciklusfejre
 
                                 *** RGR
-
 .,BF79 A5 83    LDA $83         grafikus mód
 .,BF7B 18       CLC             0,20,60,a0 vagy e0
 .,BF7C 2A       ROL
@@ -8404,12 +8215,10 @@
 .,BF82 4C 81 9A JMP $9A81       y -> fac és return
 
                                 *** RCLR
-
 .,BF85 38       SEC
 .:BF86 24
 
                                 *** RLUM
-
 .,BF87 18       CLC
 .,BF88 08       PHP
 .,BF89 20 87 9D JSR $9D87       getbyt
@@ -8445,7 +8254,6 @@
 .,BFBE 4C 1C 99 JMP $991C       'illegal quantity'
 
                                 *** JOY
-
 .,BFC1 20 87 9D JSR $9D87       getbyt - joystick száma
 .,BFC4 CA       DEX
 .,BFC5 E0 02    CPX #$02        <3?
@@ -8475,7 +8283,6 @@
 .:BFFB FA FD                    joy maszkok
 
                                 *** RDOT
-
 .,BFFD 20 87 9D JSR $9D87       getbyt
 .,C000 E0 02    CPX #$02
 .,C002 90 0D    BCC $C011       <2?
@@ -8495,7 +8302,6 @@
 .,C01B 4C 71 94 JMP $9471       a/y -> fac és return
 
                                 *** CIRCLE
-
 .,C01E 20 B6 C3 JSR $C3B6       szín paraméter
 .,C021 A2 1F    LDX #$1F
 .,C023 20 D9 C3 JSR $C3D9       középpont koordinátái
@@ -8681,7 +8487,6 @@
 .,C1C0 CE AD 02 DEC $02AD
 
                                 *** Pont színének állítása
-
 .,C1C3 20 AD C2 JSR $C2AD       sor/oszlop x/y-ba
 .,C1C6 B0 24    BCS $C1EC       grafikus terület vége?
 .,C1C8 20 1A C2 JSR $C21A       szín és fényerő állítása
@@ -8706,7 +8511,6 @@
 .,C1F1 F0 F4    BEQ $C1E7       0
 
                                 *** Pont színének lekérdezése
-
 .,C1F3 20 64 C2 JSR $C264       mutató képterületen
 .,C1F6 B0 21    BCS $C219       grafikus terület vége?
 .,C1F8 8D E9 02 STA $02E9       pont bit offsetje
@@ -8733,7 +8537,6 @@
 .,C219 60       RTS
 
                                 *** Szín és fényerő állítása
-
 .,C21A BD 02 D8 LDA $D802,X     x cím/alsó
 .,C21D 85 8C    STA $8C
 .,C21F BD 1B D8 LDA $D81B,X     /felső
@@ -8777,7 +8580,6 @@
 .,C263 60       RTS
 
                                 *** Mutató képterületen
-
 .,C264 20 AD C2 JSR $C2AD       sor/oszlop x/y-ba
 .,C267 B0 1F    BCS $C288       grafikus terület vége?
 .,C269 20 91 C2 JSR $C291       bytecím 8c/8d-be
@@ -8801,7 +8603,6 @@
 .:C289 80 40 20 10 08 04 02 01
 
                                 *** Byte-mutató beállítása
-
 .,C291 98       TYA             oszlop
 .,C292 18       CLC
 .,C293 7D 02 D8 ADC $D802,X     + sor kezdőcíme/alsó
@@ -8820,7 +8621,6 @@
 .,C2AC 60       RTS
 
                                 *** Sor, oszlop (x/y)-ba
-
 .,C2AD AD AE 02 LDA $02AE       x koordináta/felső byte
 .,C2B0 4A       LSR             >511?
 .,C2B1 D0 1E    BNE $C2D1       igen, nincs a képter.-en
@@ -8847,7 +8647,6 @@
 .,C2D2 60       RTS
 
                                 *** SCALE alkalmazása
-
 .,C2D3 AD E6 02 LDA $02E6       SCALE_jelző
 .,C2D6 F0 17    BEQ $C2EF       nincs?
 .,C2D8 A5 87    LDA $87         oszlop
@@ -8865,12 +8664,10 @@
 .,C2EF 60       RTS
 
                                 *** a/y := a/y +- T(x)
-
 .,C2F0 90 07    BCC $C2F9       összeadás
 .,C2F2 B0 14    BCS $C308       kivonás
 
                                 *** a/y := T(y) +- T(x)
-
 .,C2F4 B0 0F    BCS $C305       kivonás
 .,C2F6 20 18 C3 JSR $C318       a/y := T(y)
 .,C2F9 18       CLC             összeadás végrehajtása
@@ -8883,7 +8680,6 @@
 .,C304 60       RTS
 
                                 *** a/y := T(y) +- T(x)
-
 .,C305 20 18 C3 JSR $C318       a/y := T(y)
 .,C308 38       SEC             kivonás végrehajtása
 .,C309 FD AD 02 SBC $02AD,X
@@ -8897,7 +8693,6 @@
 .,C317 60       RTS
 
                                 *** a/y := T(y)
-
 .,C318 B9 AD 02 LDA $02AD,Y     alsó byte
 .,C31B 48       PHA
 .,C31C B9 AE 02 LDA $02AE,Y     felső byte
@@ -8906,7 +8701,6 @@
 .,C321 60       RTS
 
                                 *** a/y := ABS(T(y) - T(x))
-
 .,C322 20 05 C3 JSR $C305       a/y := T(y) - T(x)
 .,C325 10 0F    BPL $C336       pozitív
 .,C327 08       PHP             előjel mentése
@@ -8923,7 +8717,6 @@
 .,C336 60       RTS
 
                                 *** a/y := a/y * T(x) / 65536
-
 .,C337 84 8E    STY $8E         mentjük
 .,C339 85 8F    STA $8F
 .,C33B BD AD 02 LDA $02AD,X     T(x)/alsó byte
@@ -8958,7 +8751,6 @@
 .,C378 4C 25 C3 JMP $C325       komplemensképzés, ha -
 
                                 *** T(0) := T(4), T(2) := T(6)
-
 .,C37B A0 00    LDY #$00
 .,C37D 20 82 C3 JSR $C382       T(y) := T(y+4)
 .,C380 A0 02    LDY #$02
@@ -8969,7 +8761,6 @@
 .,C38E 60       RTS
 
                                 *** Címparaméter be
-
 .,C38F 20 79 04 JSR $0479       chrgot
 .,C392 F0 0C    BEQ $C3A0       terminátor
 .,C394 20 91 94 JSR $9491       chkcom
@@ -8985,7 +8776,6 @@
 .,C3A4 60       RTS
 
                                 *** Byte-paraméter be
-
 .,C3A5 A2 00    LDX #$00        alapfeltételezés 0
 .,C3A7 20 79 04 JSR $0479       chrgot
 .,C3AA F0 F8    BEQ $C3A4       terminátor?
@@ -8995,7 +8785,6 @@
 .,C3B3 4C 84 9D JMP $9D84       frmevl + getbyt
 
                                 *** Szín-paraméter be
-
 .,C3B6 20 BF C7 JSR $C7BF       kötelezően grafikus mód
 .,C3B9 A2 01    LDX #$01        alapfeltételezés
 .,C3BB 20 79 04 JSR $0479       chrgot
@@ -9015,7 +8804,6 @@
 .,C3D6 4C 1C 99 JMP $991C       'illegal quuantity'
 
                                 *** Koordináták be
-
 .,C3D9 20 79 04 JSR $0479       chrgot
 .,C3DC F0 07    BEQ $C3E5       terminátor?
 .,C3DE 20 91 94 JSR $9491       chkcom
@@ -9041,7 +8829,6 @@
 .,C408 4C A1 94 JMP $94A1       'syntax' outputra
 
                                 *** Polárkoordináták be
-
 .,C40B 20 73 04 JSR $0473       chrget
 .,C40E 20 E1 9D JSR $9DE1       frmevl + getadr
 .,C411 85 80    STA $80         a és y felcserélése
@@ -9078,7 +8865,6 @@
 .,C459 60       RTS
 
                                 *** Derékszögű koordináták be
-
 .,C45A 20 73 04 JSR $0473       chrget
 .,C45D EE F0 02 INC $02F0       koordináta-offset növ.
 .,C460 EE F0 02 INC $02F0
@@ -9106,7 +8892,6 @@
 .,C48E 60       RTS
 
                                 *** Koordináták be
-
 .,C48F 20 79 04 JSR $0479       chrgot
 .,C492 C9 AA    CMP #$AA        '+' token
 .,C494 F0 05    BEQ $C49B       igen
@@ -9144,7 +8929,6 @@
 .:C4D7 00 63
 
                                 *** DRAW
-
 .,C4D9 20 BF C7 JSR $C7BF       kötelezően grafikus mód
 .,C4DC 20 79 04 JSR $0479       chrgot
 .,C4DF F0 12    BEQ $C4F3       terminátor?
@@ -9172,14 +8956,12 @@
 .,C50C 4C E8 C4 JMP $C4E8       folytatás
 
                                 *** LOCATE
-
 .,C50F 20 BF C7 JSR $C7BF       kötelezően grafikus mód
 .,C512 A2 04    LDX #$04
 .,C514 20 F7 C3 JSR $C3F7       koordináták be
 .,C517 4C 7B C3 JMP $C37B       tárolás T(0)-ban
 
                                 *** COLOR
-
 .,C51A 20 84 9D JSR $9D84       szín paraméter be
 .,C51D E0 05    CPX #$05        >4;
 .,C51F B0 43    BCS $C564       igen, illegal
@@ -9221,7 +9003,6 @@
 .,C564 4C 1C 99 JMP $991C       'illegal quantity'
 
                                 *** SCNCLR
-
 .,C567 A5 83    LDA $83         grafikus mód?
 .,C569 D0 05    BNE $C570       igen
 .,C56B A9 93    LDA #$93        ascii clr
@@ -9265,7 +9046,6 @@
 .,C5B7 60       RTS
 
                                 *** SCALE
-
 .,C5B8 20 84 9D JSR $9D84       byte be
 .,C5BB E0 02    CPX #$02        >1?
 .,C5BD B0 A5    BCS $C564       igen
@@ -9273,7 +9053,6 @@
 .,C5C2 60       RTS
 
                                 *** GRAPHIC
-
 .,C5C3 C9 9C    CMP #$9C        CLR token?
 .,C5C5 D0 0A    BNE $C5D1       nem
 .,C5C7 20 38 C7 JSR $C738       alap-tárfelosztás
@@ -9465,7 +9244,6 @@
 .,C736 D0 CB    BNE $C703       tovább
 
                                 *** Alap tárfelosztás beállítása
-
 .,C738 A5 75    LDA $75         tárfelosztás rendben?
 .,C73A D0 01    BNE $C73D       nem
 .,C73C 60       RTS
@@ -9539,7 +9317,6 @@
 .,C7BE 60       RTS
 
                                 *** Kötelezően grafikus mód
-
 .,C7BF A5 75    LDA $75         tárfelosztás?
 .,C7C1 F0 01    BEQ $C7C4       nem grafikus
 .,C7C3 60       RTS
@@ -9548,7 +9325,6 @@
 .,C7C6 4C 83 86 JMP $8683       outputra
 
                                 *** Grafika kikapcsolása
-
 .,C7C9 AD 06 FF LDA $FF06
 .,C7CC 29 DF    AND #$DF        bittároló felszabadítása
 .,C7CE 8D 06 FF STA $FF06
@@ -9567,7 +9343,6 @@
 .,C7EF 60       RTS
 
                                 *** Grafikus tárfelosztás beállítása
-
 .,C7F0 A5 37    LDA $37         BASIC felső határa
 .,C7F2 85 24    STA $24         forrásmező kezdete
 .,C7F4 A5 38    LDA $38
@@ -9635,7 +9410,6 @@
 .,C869 F0 C2    BEQ $C82D
 
                                 *** x/y := sztringterület hossza
-
 .,C86B 38       SEC
 .,C86C A5 37    LDA $37         BASIC terület végcíme
 .,C86E E5 33    SBC $33         - sztringterület kezdete
@@ -9646,7 +9420,6 @@
 .,C876 60       RTS
 
                                 *** Sztring-mutatók módosítása
-
 .,C877 A5 37    LDA $37         BASIC terület végcíme
 .,C879 85 22    STA $22         22/23-ba
 .,C87B A5 38    LDA $38
@@ -9685,7 +9458,6 @@
 .,C8BB 60       RTS
 
                                 *** DIRECTORY
-
 .,C8BC 20 1F CB JSR $CB1F       parancs elemzése
 .,C8BF 29 E6    AND #$E6        maszk
 .,C8C1 D0 7B    BNE $C93E       nem egyezik, 'syntax'
@@ -9747,7 +9519,6 @@
 .,C93E 4C A1 94 JMP $94A1       'syntax error'
 
                                 *** DSAVE
-
 .,C941 A9 66    LDA #$66        szintaxis maszk
 .,C943 20 21 CB JSR $CB21       elemzés
 .,C946 20 B5 CC JSR $CCB5       ha nincs file-név ->hiba
@@ -9756,7 +9527,6 @@
 .,C94E 4C E1 A7 JMP $A7E1       save + return
 
                                 *** DLOAD
-
 .,C951 A9 E6    LDA #$E6        szintaxis maszk
 .,C953 20 21 CB JSR $CB21       elemzés
 .,C956 20 B5 CC JSR $CCB5       ha nincs file-név ->hiba
@@ -9768,7 +9538,6 @@
 .,C965 4C FA A7 JMP $A7FA       load + return
 
                                 *** HEADER
-
 .,C968 20 1F CB JSR $CB1F       parancs elemzése
 .,C96B 20 AF CC JSR $CCAF       szintaxis vizsgálata
 .,C96E 29 11    AND #$11        diszknév és meghajtó
@@ -9795,7 +9564,6 @@
 .,C999 4C 83 86 JMP $8683       outputra
 
                                 *** SCRATCH
-
 .,C99C 20 1F CB JSR $CB1F       elemzés
 .,C99F 20 AF CC JSR $CCAF       szintaxis ellenőrzése
 .,C9A2 20 2B CD JSR $CD2B       'are you sure?'
@@ -9818,7 +9586,6 @@
 .,C9C9 4C D2 FF JMP $FFD2       bsout + return
 
                                 *** COLLECT
-
 .,C9CC 20 1F CB JSR $CB1F       parancs-elemzés
 .,C9CF 29 E7    AND #$E7        szintaxis-maszk
 .,C9D1 D0 A1    BNE $C974       hiba
@@ -9827,7 +9594,6 @@
 .,C9D8 D0 65    BNE $CA3F       DOS parancs kiküdése
 
                                 *** COPY
-
 .,C9DA 20 1F CB JSR $CB1F       elemzés
 .,C9DD 29 30    AND #$30        két meghajtószám meg
 .,C9DF C9 30    CMP #$30        lett adva?
@@ -9842,7 +9608,6 @@
 .,C9F2 D0 4B    BNE $CA3F       DOS parancs kiküldése
 
                                 *** RENAME
-
 .,C9F4 A9 E4    LDA #$E4        szintaxis-maszk
 .,C9F6 20 21 CB JSR $CB21       elemzés
 .,C9F9 20 C6 CC JSR $CCC6       volt két file-név?
@@ -9850,7 +9615,6 @@
 .,C9FE D0 3F    BNE $CA3F       DOSparancs kiküldése
 
                                 *** BACKUP
-
 .,CA00 A9 C7    LDA #$C7        szintaxis-maszk
 .,CA02 20 21 CB JSR $CB21       elemzés
 .,CA05 29 30    AND #$30        két meghajtó lett
@@ -9863,7 +9627,6 @@
 .,CA13 4C 3F CA JMP $CA3F       DOS parancs kiküldése
 
                                 *** DOS parancs kiküldése
-
 .,CA16 48       PHA             táblabeli mutató
 .,CA17 AD 5D 02 LDA $025D       filenév hossza
 .,CA1A A2 7C    LDX #$7C        címe/alsó
@@ -9885,7 +9648,6 @@
 .,CA3E 60       RTS
 
                                 *** DOS parancs előállítása
-
 .,CA3F 20 57 CD JSR $CD57       ds$ törlése
 .,CA42 A2 00    LDX #$00
 .,CA44 8E 5D 02 STX $025D       parancskód-számláló
@@ -9977,7 +9739,6 @@
 .,CAF4 60       RTS
 
                                 *** DOS parancsok táblázata
-
 .:CAF5 24 07 05 00              directory
 .:CAF9 04 02 3A 06 00           dsave dload open
 .:CAFE 4E 02 3A 06 09 80        header
@@ -9988,7 +9749,6 @@
 .:CB1A 44 03 3D 02 80           backup
 
                                 *** Parancselemzés
-
 .,CB1F A9 00    LDA #$00
 .,CB21 48       PHA             szintaxis-maszk (elvárt)
 .,CB22 A9 00    LDA #$00
@@ -10247,7 +10007,6 @@
 .,CD28 4C 83 86 JMP $8683       hiba outputra
 
                                 *** Parancs megerősítése
-
 .,CD2B 24 81    BIT $81         parancsmód?
 .,CD2D 30 25    BMI $CD54       nem, vége
 .,CD2F 20 4F FF JSR $FF4F       üzenet outputra
@@ -10269,7 +10028,6 @@
 .,CD56 60       RTS
 
                                 *** ds$ törlése
-
 .,CD57 98       TYA
 .,CD58 48       PHA
 .,CD59 A5 79    LDA $79         ds$ hossza
@@ -10342,7 +10100,6 @@
 .:CDFA FF FF FF FF FF FF
 
                                 *** Megszkításkezelés
-
 .,CE00 BA       TSX
 .,CE01 BD 04 01 LDA $0104,X
 .,CE04 29 10    AND #$10        hardware megszakítás volt?
@@ -10437,7 +10194,6 @@
 .:CEC5 EA EA EA EA EA EA EA EA
 
                                 *** Hang kiszolgálása
-
 .,CECD A2 01    LDX #$01
 .,CECF BD FC 04 LDA $04FC,X     lefutott?
 .,CED2 1D FE 04 ORA $04FE,X
@@ -10456,7 +10212,6 @@
 .:CEEE EF 9F
 
                                 *** Óra
-
 .,CEF0 E6 A5    INC $A5         számlálót növeljük
 .,CEF2 D0 06    BNE $CEFA
 .,CEF4 E6 A4    INC $A4
@@ -10486,7 +10241,6 @@
 .,CF25 60       RTS
 
                                 *** Óra kezelése
-
 .,CF26 78       SEI             kiolvasása
 .,CF27 A5 A5    LDA $A5
 .,CF29 A6 A4    LDX $A4
@@ -10499,7 +10253,6 @@
 .,CF35 60       RTS
 
                                 *** Monitor üzenetek outputra
-
 .:CF36 0D 4D 4F 4E 49 54 4F 52
 .:CF3E 8D
 .:CF3F 0D 42 52 45 41 CB
@@ -10519,7 +10272,6 @@
 .,CF73 60       RTS
 
                                 *** Sor vége
-
 .,CF74 A9 0D    LDA #$0D        cr
 .,CF76 A6 98    LDX $98         input eszköz
 .,CF78 E0 03    CPX #$03        konzol?
@@ -10561,7 +10313,6 @@
 .,CFBE 60       RTS
 
                                 *** Kazetta kiszolgálása
-
 .,CFBF AD 10 FD LDA $FD10       kazetta állapot
 .,CFC2 29 04    AND #$04        'play' le van nyomva?
 .,CFC4 D0 1B    BNE $CFE1       nem
@@ -10592,7 +10343,6 @@
 .:CFFF FF
 
                                 *** Karakterek képe
-
 .:D000 3C 66 6E 6E 60 62 3C 00  `
 .:D008 18 3C 66 7E 66 66 66 00  A
 .:D010 7C 66 66 7C 66 66 7C 00  B
@@ -10852,7 +10602,6 @@
 .:D800 08 09
 
                                 *** Képernyő-sorok címe
-
 .:D802 00 28 50 78 A0 C8 F0 18  felső
 .:D80A 40 68 90 B8 E0 08 30 58
 .:D812 80 A8 D0 F8 20 48 70 98
@@ -10863,13 +10612,11 @@
 .:D833 0F
 
                                 *** SCREEN
-
 .,D834 A2 28    LDX #$28        oszlopszám
 .,D836 A0 19    LDY #$19        sorszám
 .,D838 60       RTS
 
                                 *** PLOT
-
 .,D839 B0 0E    BCS $D849       lekérdezés?
 .,D83B 86 CD    STX $CD         aktuális sor
 .,D83D 86 C4    STX $C4
@@ -10882,7 +10629,6 @@
 .,D84D 60       RTS
 
                                 *** Képernyőszerkesztő alapállapotba
-
 .,D84E A9 0C    LDA #$0C
 .,D850 8D 3E 05 STA $053E       képterület címe
 .,D853 A9 03    LDA #$03
@@ -10910,7 +10656,6 @@
 .,D888 20 70 DE JSR $DE70       teljes képernyő
 
                                 *** Képernyő törlése
-
 .,D88B 20 9A D8 JSR $D89A       home
 .,D88E 20 AA D8 JSR $D8AA       kurzor x sor elejére
 .,D891 20 F7 DA JSR $DAF7       sor törlése
@@ -10919,7 +10664,6 @@
 .,D898 90 F4    BCC $D88E       nem
 
                                 *** Home kurzor
-
 .,D89A AE E6 07 LDX $07E6       első sor
 .,D89D 86 CD    STX $CD         mint kurzor-sorszám
 .,D89F 86 C4    STX $C4         és utolsó sorszám
@@ -10940,7 +10684,6 @@
 .,D8C0 60       RTS
 
                                 *** Karakterkód billentyűzetpufferből
-
 .,D8C1 AE 5D 05 LDX $055D       funkciós bill. szöveg h.
 .,D8C4 F0 0F    BEQ $D8D5       vége
 .,D8C6 AC 5E 05 LDY $055E       szövegmutató
@@ -10965,7 +10708,6 @@
 .,D8E9 60       RTS
 
                                 *** Input a képernyőről
-
 .,D8EA 20 49 DC JSR $DC49       print
 .,D8ED 20 B4 D8 JSR $D8B4       színmemória mutató
 .,D8F0 A4 CA    LDY $CA         kurzor-oszlop
@@ -11024,7 +10766,6 @@
 .,D962 4C 77 D9 JMP $D977       sor másolása
 
                                 *** Kurzor alatti karakter
-
 .,D965 98       TYA
 .,D966 48       PHA
 .,D967 8A       TXA
@@ -11081,7 +10822,6 @@
 .,D9C6 60       RTS
 
                                 *** PRINT-hez
-
 .,D9C7 A5 CE    LDA $CE         karakter
 .,D9C9 8D EB 07 STA $07EB
 .,D9CC 68       PLA
@@ -11130,7 +10870,6 @@
 .,DA20 60       RTS
 
                                 *** Felfelé görgetés
-
 .,DA21 A6 CD    LDX $CD         kurzor-sorszám
 .,DA23 EC E5 07 CPX $07E5       < max. sorszám?
 .,DA26 90 10    BCC $DA38       igen
@@ -11145,7 +10884,6 @@
 .,DA3A 4C A8 D8 JMP $D8A8       kurzormutató állítása
 
                                 *** Sor másolása
-
 .,DA3D BD 02 D8 LDA $D802,X     x-edik sor címe/alsó
 .,DA40 85 A9    STA $A9         színmemória-mutató
 .,DA42 85 C0    STA $C0         képterület-mutató
@@ -11164,7 +10902,6 @@
 .,DA5D 60       RTS
 
                                 *** üres sor létrehozása
-
 .,DA5E A6 C4    LDX $C4         utolsó sorszám
 .,DA60 30 06    BMI $DA68       'egész sor' jelző?
 .,DA62 E4 CD    CPX $CD         < kurzorsor?
@@ -11254,7 +10991,6 @@
 .,DB10 60       RTS
 
                                 *** Billentyűzet lekérdezése
-
 .,DB11 A9 00    LDA #$00
 .,DB13 8D 43 05 STA $0543       shift jelző
 .,DB16 A0 40    LDY #$40
@@ -11309,14 +11045,12 @@
 .,DB6D 6C 45 05 JMP ($0545)     keylog rutinra (db7a)
 
                                 *** Lekérdezés
-
 .,DB70 8D 30 FD STA $FD30       maszk
 .,DB73 8D 08 FF STA $FF08
 .,DB76 AD 08 FF LDA $FF08       output
 .,DB79 60       RTS
 
                                 *** keylog
-
 .,DB7A AD 43 05 LDA $0543       shift jelző
 .,DB7D C9 03    CMP #$03        shift + C= ?
 .,DB7F D0 19    BNE $DB9A       nem
@@ -11666,7 +11400,6 @@
 .:DE46 03 DF                    ESC-W
 
                                 *** ESC-R - 38*23-as képernyő beállítása
-
 .,DE48 20 70 DE JSR $DE70       teljes képernyő
 .,DE4B 20 8B D8 JSR $D88B       képernyő törlése
 .,DE4E A9 01    LDA #$01        kezdő sor/oszlop
@@ -11678,12 +11411,10 @@
 .,DE5B 4C 9A D8 JMP $D89A       kurzor home
 
                                 *** ESC-T - ablak bal felső sarka
-
 .,DE5E 18       CLC
 .:DE5F 24
 
                                 *** ESC-T - ablak jobb alsó sarka
-
 .,DE60 38       SEC
 .,DE61 A6 CA    LDX $CA         kurzor-oszlop
 .,DE63 A5 CD    LDA $CD         sor
@@ -11707,7 +11438,6 @@
 .,DE8A 60       RTS
 
                                 *** ESC-I - Sor beszúrása
-
 .,DE8B 20 5E DA JSR $DA5E       felfelé görgetés
 .,DE8E 20 A1 D8 JSR $D8A1       kurzorpozíció beállítása
 .,DE91 E8       INX             sorszámot eggyel növ.
@@ -11721,7 +11451,6 @@
 .,DE9F 60       RTS
 
                                 *** ESC-D - sor törlése
-
 .,DEA0 20 87 DF JSR $DF87       kurzort sor elejére
 .,DEA3 AD E6 07 LDA $07E6       első sor
 .,DEA6 48       PHA             verembe mentjük
@@ -11743,7 +11472,6 @@
 .,DEC8 4C A1 D8 JMP $D8A1       kurzor-mutató kiszámítása
 
                                 *** ESC-Q - törlés sor végéig
-
 .,DECB 20 F6 DF JSR $DFF6       kurzorpozíció mentése
 .,DECE 20 FD DA JSR $DAFD       kurzor után töröl
 .,DED1 E6 CD    INC $CD         kurzor a következő sorba
@@ -11754,7 +11482,6 @@
 .,DEDE 4C B1 DD JMP $DDB1       kurzor vissza
 
                                 *** ESC-P - törlés sorban kurzorig
-
 .,DEE1 20 F6 DF JSR $DFF6       kurzorpozíció mentése
 .,DEE4 20 FF DF JSR $DFFF       szóköz outputra
 .,DEE7 CC E7 07 CPY $07E7       baloldali első oszlop?
@@ -11765,7 +11492,6 @@
 .,DEF4 90 EE    BCC $DEE4       ciklusban
 
                                 *** ESC-V - görgetés felfelé
-
 .,DEF6 20 F6 DF JSR $DFF6       kurzorpozíciót mentjük
 .,DEF9 8A       TXA
 .,DEFA 48       PHA
@@ -11775,7 +11501,6 @@
 .,DF01 4C DE DE JMP $DEDE       kurzorpozíció vissza
 
                                 *** ESC-W - görgetés lefelé
-
 .,DF04 20 F6 DF JSR $DFF6       kurzorpozíció mentése
 .,DF07 20 39 DF JSR $DF39       getbit
 .,DF0A B0 03    BCS $DF0F       magas
@@ -11788,29 +11513,24 @@
 .,DF1A 4C DE DE JMP $DEDE       kurzorpozíció vissza
 
                                 *** ESC-L - görgetés engedélyezése
-
 .,DF1D A9 00    LDA #$00
 .:DF1F 2C
 
                                 *** ESC-M - görgetés letiltása
-
 .,DF20 A9 80    LDA #$80
 .,DF22 8D E9 07 STA $07E9       görgetés-jelző
 .,DF25 60       RTS
 
                                 *** ESC-C - beszúrás-mód kikapcsolása
-
 .,DF26 A9 00    LDA #$00
 .:DF28 2C
 
                                 *** ESC-A - beszúrás-mód
-
 .,DF29 A9 FF    LDA #$FF
 .,DF2B 8D EA 07 STA $07EA       beszúrás-jelző
 .,DF2E 60       RTS
 
                                 *** Karakter olvasása képernyőről
-
 .,DF2F A4 CA    LDY $CA         kurzormutató
 .,DF31 B1 EA    LDA ($EA),Y     színkód
 .,DF33 8D ED 07 STA $07ED
@@ -11818,7 +11538,6 @@
 .,DF38 60       RTS
 
                                 *** Sorszámtábla kezelése
-
 .,DF39 A6 CD    LDX $CD         getbit/kurzor-sorszám
 .,DF3B 20 66 DF JSR $DF66       bitmutató kiszámítása
 .,DF3E 3D EE 07 AND $07EE,X     maszk
@@ -11856,7 +11575,6 @@
 .:DF7A 80 40 20 10 08 04 02 01  maszkok
 
                                 *** ESC-J - kurzort a sor elejére
-
 .,DF82 AC E7 07 LDY $07E7       legkisebb oszlopszám
 .,DF85 84 CA    STY $CA         mint kurzor-oszlop
 .,DF87 20 39 DF JSR $DF39       getbit
@@ -11867,7 +11585,6 @@
 .,DF92 4C A8 D8 JMP $D8A8       kurzormutató számítása
 
                                 *** ESC-K - kurzort a sor végére
-
 .,DF95 E6 CD    INC $CD         sorszámot növel
 .,DF97 20 39 DF JSR $DF39       getbit
 .,DF9A B0 F9    BCS $DF95       magas?
@@ -11888,7 +11605,6 @@
 .,DFBE 60       RTS
 
                                 *** Kurzor jobbra
-
 .,DFBF 48       PHA
 .,DFC0 A4 CA    LDY $CA         kurzor-oszlopszám
 .,DFC2 CC E8 07 CPY $07E8       maximális?
@@ -11903,7 +11619,6 @@
 .,DFD3 60       RTS
 
                                 *** Kurzor balra
-
 .,DFD4 A4 CA    LDY $CA         kurzor-oszlopszám
 .,DFD6 88       DEY             -1
 .,DFD7 30 05    BMI $DFDE       negatív?
@@ -11923,7 +11638,6 @@
 .,DFF5 60       RTS
 
                                 *** Kurzorpozíció mentése
-
 .,DFF6 A4 CA    LDY $CA
 .,DFF8 84 CC    STY $CC
 .,DFFA A6 CD    LDX $CD
@@ -11931,7 +11645,6 @@
 .,DFFE 60       RTS
 
                                 *** Képernyő-kód képernyőre
-
 .,DFFF A9 20    LDA #$20
 .,E001 A4 CA    LDY $CA
 .,E003 91 C8    STA ($C8),Y
@@ -11949,7 +11662,6 @@
 .,E01D 60       RTS
 
                                 *** Billentyűkódok
-
 .:E01E 26 E0                    alapkódok
 .:E020 67 E0                    shiftelt kódok
 .:E022 A8 E0                    commodore kódok
@@ -12000,12 +11712,10 @@
 .:E14B 48 29 5A 6B 5C 6D 2E 5F
 
                                 *** Talk
-
 .,E153 09 40    ORA #$40        talk-bit magasra
 .:E155 2C
 
                                 *** Listen
-
 .,E156 09 20    ORA #$20        listen bit magasra
 .,E158 48       PHA
 .,E159 24 94    BIT $94         byte pufferben?
@@ -12029,7 +11739,6 @@
 .,E17E 20 DC E2 JSR $E2DC       1 ezredmásodpercet vár
 
                                 *** Soros busz - byte output
-
 .,E181 78       SEI
 .,E182 20 C6 E2 JSR $E2C6       data/0 outputra
 .,E185 20 D4 E2 JSR $E2D4       input buszról
@@ -12093,7 +11802,6 @@
 .,E1F5 90 4B    BCC $E242
 
                                 *** Second
-
 .,E1F7 85 95    STA $95         másodlagos cím pufferbe
 .,E1F9 20 77 E1 JSR $E177       és outputra
 .,E1FC A5 01    LDA $01
@@ -12102,7 +11810,6 @@
 .,E202 60       RTS
 
                                 *** Tksa
-
 .,E203 85 95    STA $95         másodlagos cím pufferbe
 .,E205 20 77 E1 JSR $E177       outputra
 .,E208 24 90    BIT $90         állapot-byte
@@ -12122,7 +11829,6 @@
 .:E21C FF
 
                                 *** Ciout
-
 .,E21D 24 94    BIT $94         byte pufferben?
 .,E21F 30 05    BMI $E226       igen
 .,E221 38       SEC
@@ -12136,7 +11842,6 @@
 .,E22E 60       RTS
 
                                 *** Untalk
-
 .,E22F 78       SEI
 .,E230 20 BF E2 JSR $E2BF       clock/1 outpputra
 .,E233 A5 01    LDA $01
@@ -12146,7 +11851,6 @@
 .,E23B D0 02    BNE $E23F
 
                                 *** Unlisten
-
 .,E23D A9 3F    LDA #$3F        unlisten
 .,E23F 20 58 E1 JSR $E158       talk/loisten
 .,E242 20 FC E1 JSR $E1FC       atn outputra
@@ -12159,7 +11863,6 @@
 .,E24F 4C C6 E2 JMP $E2C6       data/0 outputra
 
                                 *** Acptr
-
 .,E252 78       SEI
 .,E253 A9 00    LDA #$00
 .,E255 85 AA    STA $AA         jelzőt töröljük
@@ -12238,7 +11941,6 @@
 .,E2D3 60       RTS
 
                                 *** Input soros buszról
-
 .,E2D4 A5 01    LDA $01
 .,E2D6 C5 01    CMP $01         stabil?
 .,E2D8 D0 FA    BNE $E2D4       még nem, várunk
@@ -12246,7 +11948,6 @@
 .,E2DB 60       RTS
 
                                 *** Várakoozások
-
 .,E2DC 20 F8 E2 JSR $E2F8       számláló beáll. 1 ms-ra
 .,E2DF A9 10    LDA #$10
 .,E2E1 2C 09 FF BIT $FF09       lefutott?
@@ -12284,7 +11985,6 @@
 .,E318 60       RTS
 
                                 *** Kazetta/play vizsgálata
-
 .,E319 38       SEC             save
 .:E31A 24
 .,E31B 18       CLC             load
@@ -12315,7 +12015,6 @@
 .,E364 78       SEI
 
                                 *** Kazetta előkészítése
-
 .,E365 AD 06 FF LDA $FF06
 .,E368 29 EF    AND #$EF
 .,E36A 8D 06 FF STA $FF06
@@ -12326,7 +12025,6 @@
 .,E377 60       RTS
 
                                 *** Kazetta lekapcsolása
-
 .,E378 78       SEI
 .,E379 AD 06 FF LDA $FF06
 .,E37C 09 10    ORA #$10
@@ -12339,7 +12037,6 @@
 .,E38C 60       RTS
 
                                 *** Kazetta-motor bekapcsolása
-
 .,E38D 08       PHP
 .,E38E 38       SEC
 .,E38F 6E FC 07 ROR $07FC       jelző magasra
@@ -12357,14 +12054,12 @@
 .:E3AA 4D 4F 44 4F 52 45
 
                                 *** Kazetta-motor kikapcsolása
-
 .,E3B0 A5 01    LDA $01
 .,E3B2 09 08    ORA #$08
 .,E3B4 85 01    STA $01
 .,E3B6 60       RTS
 
                                 *** Kazettapuffer törlése
-
 .,E3B7 A0 00    LDY #$00
 .,E3B9 A9 20    LDA #$20        szóköz
 .,E3BB 91 B6    STA ($B6),Y     pufferbe
@@ -12374,7 +12069,6 @@
 .,E3C2 60       RTS
 
                                 *** Kazettapuffer-mutató beállítása
-
 .,E3C3 48       PHA
 .,E3C4 A9 33    LDA #$33        puffer kezdőcíme
 .,E3C6 85 B6    STA $B6
@@ -12384,7 +12078,6 @@
 .,E3CD 60       RTS
 
                                 *** Megszakítás stop miatt
-
 .,E3CE 20 CB FB JSR $FBCB       volt stop?
 .,E3D1 90 10    BCC $E3E3       nem, tovább
 .,E3D3 20 B0 E3 JSR $E3B0       motor kikapcsolása
@@ -12397,7 +12090,6 @@
 .,E3E3 60       RTS
 
                                 *** Időszámláló beállítása
-
 .,E3E4 AD 09 FF LDA $FF09
 .,E3E7 2D 0A FF AND $FF0A
 .,E3EA 29 08    AND #$08        timer a
@@ -12405,7 +12097,6 @@
 .,E3EE 60       RTS
 
                                 *** Visszaszámlálás indul
-
 .,E3EF 8D 09 FF STA $FF09       indítás
 .,E3F2 78       SEI
 .,E3F3 A9 90    LDA #$90        13.2 ms
@@ -12426,7 +12117,6 @@
 .,E412 60       RTS
 
                                 *** Puls
-
 .,E413 38       SEC
 .,E414 B0 01    BCS $E417
 .,E416 18       CLC
@@ -12452,7 +12142,6 @@
 .,E446 60       RTS
 
                                 *** Időparaméter beállítása
-
 .,E447 A9 4E    LDA #$4E        846 us
 .,E449 8D C8 07 STA $07C8
 .,E44C A9 03    LDA #$03
@@ -12472,28 +12161,24 @@
 .,E467 60       RTS
 
                                 *** 0 bit írása
-
 .,E468 20 52 E4 JSR $E452       208 us
 .,E46B 20 13 E4 JSR $E413       puls
 .,E46E 20 5D E4 JSR $E45D       420 us
 .,E471 4C 13 E4 JMP $E413       puls
 
                                 *** 1 bit írása
-
 .,E474 20 5D E4 JSR $E45D       420 us
 .,E477 20 13 E4 JSR $E413       puls
 .,E47A 20 52 E4 JSR $E452       208 us
 .,E47D 4C 13 E4 JMP $E413       puls
 
                                 *** Startbit írása
-
 .,E480 20 47 E4 JSR $E447       846 us
 .,E483 20 13 E4 JSR $E413       puls
 .,E486 20 5D E4 JSR $E45D       420 us
 .,E489 4C 13 E4 JMP $E413       puls
 
                                 *** Byte írása
-
 .,E48C 85 A7    STA $A7         byte érték
 .,E48E A9 01    LDA #$01        paritás
 .,E490 8D B1 07 STA $07B1
@@ -12517,7 +12202,6 @@
 .,E4B9 60       RTS
 
                                 *** Sztring írása
-
 .,E4BA BA       TSX             veremmutatót
 .,E4BB 8E BE 07 STX $07BE       mentjük
 .,E4BE A5 01    LDA $01
@@ -12578,7 +12262,6 @@
 .,E534 60       RTS
 
                                 *** Puffertartalom kazettára írása
-
 .,E535 20 19 E3 JSR $E319       play vizsgálata
 .,E538 20 64 E3 JSR $E364       kazetta előkészítése
 .,E53B 20 8D E3 JSR $E38D       motor bekapcsolása
@@ -12605,7 +12288,6 @@
 .,E569 4C 78 E3 JMP $E378       kazetta lekapcsolása
 
                                 *** Fejléc szalagra írása
-
 .,E56C 20 C3 E3 JSR $E3C3       puffermutató init
 .,E56F 20 B7 E3 JSR $E3B7       puffer törlése
 .,E572 A0 00    LDY #$00
@@ -12639,7 +12321,6 @@
 .,E5AD 4C 35 E5 JMP $E535       blokk szalagra írása
 
                                 *** Tárterület szalagra írása
-
 .,E5B0 20 19 E3 JSR $E319       play vizsgálata
 .,E5B3 20 64 E3 JSR $E364       kazetta előkészítése
 .,E5B6 20 8D E3 JSR $E38D       motor bekapcsolása
@@ -12671,7 +12352,6 @@
 .,E5ED 4C 78 E3 JMP $E378       kazetta lekapcsolása
 
                                 *** EOT írása
-
 .,E5F0 20 B7 E3 JSR $E3B7       kazettapuffer törlése
 .,E5F3 A9 05    LDA #$05        'end-of-tape'
 .,E5F5 85 F8    STA $F8         mint file-típus
@@ -12680,7 +12360,6 @@
 .:E5FA 40 00 80
 
                                 *** Puls be
-
 .,E5FD AE B8 07 LDX $07B8       rövid
 .,E600 AC B9 07 LDY $07B9
 .,E603 AD BB 07 LDA $07BB       hosszú
@@ -12752,7 +12431,6 @@
 .:E68E 40 00 80
 
                                 *** Bit olvasása
-
 .,E691 20 FD E5 JSR $E5FD       puls be
 .,E694 B0 3D    BCS $E6D3       hiba történt
 .,E696 70 12    BVS $E6AA       rövid jel
@@ -12792,7 +12470,6 @@
 .,E6D4 60       RTS
 
                                 *** Startbitet keres
-
 .,E6D5 BA       TSX             veremmutató
 .,E6D6 8E BF 07 STX $07BF       mentése
 .,E6D9 18       CLC
@@ -12807,7 +12484,6 @@
 .,E6EB 60       RTS
 
                                 *** Byte olvasása
-
 .,E6EC 2C CC 07 BIT $07CC       startbit-jelző?
 .,E6EF 30 51    BMI $E742       igen --> hiba
 .,E6F1 20 D5 E6 JSR $E6D5       startbitet keres
@@ -12856,7 +12532,6 @@
 .,E74A 60       RTS
 
                                 *** Sztring olvasása
-
 .,E74B BA       TSX             veremmutatót
 .,E74C 8E BE 07 STX $07BE       elmentjük
 .,E74F A5 93    LDA $93         load/verify jelző
@@ -13038,7 +12713,6 @@
 .:E8D1 41 FF                    pufferhossz komplemense
 
                                 *** Blokk olvasása
-
 .,E8D3 A0 03    LDY #$03
 .,E8D5 B9 CF E8 LDA $E8CF,Y     puffer kezdete és hossza
 .,E8D8 99 C0 07 STA $07C0,Y
@@ -13056,7 +12730,6 @@
 .,E8F0 4C C3 E3 JMP $E3C3
 
                                 *** Programfile be
-
 .,E8F3 A5 B2    LDA $B2         program kezdőcíme
 .,E8F5 8D C0 07 STA $07C0
 .,E8F8 A5 B3    LDA $B3
@@ -13079,7 +12752,6 @@
 .:E91B 0D 02                    +dupla jel
 
                                 *** Olvasás előkészitése
-
 .,E91D A2 05    LDX #$05
 .,E91F BD 17 E9 LDA $E917,X     idők táblából
 .,E922 9D B8 07 STA $07B8,X
@@ -13164,7 +12836,6 @@
 .,E9CB 60       RTS
 
                                 *** File-fejléc olvasása
-
 .,E9CC 20 D3 E8 JSR $E8D3       blokk olvasása
 .,E9CF B0 4D    BCS $EA1E       hiba?
 .,E9D1 A5 F8    LDA $F8         file-ttípus
@@ -13209,7 +12880,6 @@
 .,EA20 60       RTS
 
                                 *** File-fejléc azonositása
-
 .,EA21 20 CC E9 JSR $E9CC       blokk olvasása
 .,EA24 B0 2D    BCS $EA53       megszakítás?
 .,EA26 C9 05    CMP #$05        end-of-tape?
@@ -13242,7 +12912,6 @@
 .,EA5A 60       RTS
 
                                 *** RS-232 kiszolgálása
-
 .,EA5B AD D4 07 LDA $07D4       rs-232 állapot-byte
 .,EA5E 29 10    AND #$10
 .,EA60 F0 32    BEQ $EA94
@@ -13310,7 +12979,6 @@
 .,EAF0 60       RTS
 
                                 *** RS-232 input
-
 .,EAF1 AD D3 07 LDA $07D3       puffer
 .,EAF4 F0 34    BEQ $EB2A       üres?
 .,EAF6 08       PHP
@@ -13348,7 +13016,6 @@
 .,EB36 60       RTS
 
                                 *** RS-232 output
-
 .,EB37 2C CE 07 BIT $07CE       output-regiszter szabad?
 .,EB3A 30 FB    BMI $EB37       nem, várunk
 .,EB3C 8D CD 07 STA $07CD       oututbyte ki
@@ -13385,7 +13052,6 @@
 .:EBC2 0D 4F 4B 8D
 
                                 *** I/O üzenet outputra
-
 .,EBC6 24 9A    BIT $9A         üzenetek letiltva?
 .,EBC8 10 0D    BPL $EBD7       igen
 .,EBCA B9 58 EB LDA $EB58,Y     következő karakter
@@ -13399,7 +13065,6 @@
 .,EBD8 60       RTS
 
                                 *** getin
-
 .,EBD9 A5 98    LDA $98         input csatorna
 .,EBDB D0 1A    BNE $EBF7       nem billentyűzet?
 .,EBDD A5 EF    LDA $EF         bill. puffer-index
@@ -13409,7 +13074,6 @@
 .,EBE5 4C C1 D8 JMP $D8C1       billentyűzet olvasása
 
                                 *** basin
-
 .,EBE8 A5 98    LDA $98         input csatorna
 .,EBEA D0 0B    BNE $EBF7       nem billentyűzet
 .,EBEC A5 CA    LDA $CA         oszlopszám
@@ -13465,7 +13129,6 @@
 .,EC4A 60       RTS
 
                                 *** bsout
-
 .,EC4B 48       PHA             output-byte
 .,EC4C A5 99    LDA $99         output csatorna
 .,EC4E C9 03    CMP #$03        képernyő?
@@ -13502,7 +13165,6 @@
 .,EC88 4C C1 FB JMP $FBC1       a/x/y visszamentése
 
                                 *** acptr
-
 .,EC8B 86 BA    STX $BA
 .,EC8D 24 F9    BIT $F9         soros busz?
 .,EC8F 70 05    BVS $EC96       igen
@@ -13543,7 +13205,6 @@
 .,ECDE EA       NOP
 
                                 *** ciout
-
 .,ECDF 24 F9    BIT $F9         soros busz?
 .,ECE1 30 03    BMI $ECE6       igen
 .,ECE3 4C 1D E2 JMP $E21D       byte soros buszra
@@ -13572,7 +13233,6 @@
 .,ED15 4C DB ED JMP $EDDB       és return
 
                                 *** chkin
-
 .,ED18 20 E8 EE JSR $EEE8       file-név keresése
 .,ED1B F0 03    BEQ $ED20       megvan?
 .,ED1D 4C 79 F2 JMP $F279       'file not open'
@@ -13612,7 +13272,6 @@
 .,ED5D 4C 82 F2 JMP $F282       'not input file'
 
                                 *** chkout
-
 .,ED60 20 E8 EE JSR $EEE8       filenév keresése táblában
 .,ED63 F0 03    BEQ $ED68       megvan
 .,ED65 4C 79 F2 JMP $F279       'file not found'
@@ -13653,7 +13312,6 @@
 .,EDA7 D0 D8    BNE $ED81       tovább
 
                                 *** IEC busz?
-
 .,EDA9 48       PHA
 .,EDAA 86 BA    STX $BA
 .,EDAC A2 30    LDX #$30        8-as egység
@@ -13698,7 +13356,6 @@
 .,EDF7 4C EA CF JMP $CFEA
 
                                 *** talk
-
 .,EDFA 20 A9 ED JSR $EDA9       soros busz?
 .,EDFD 90 03    BCC $EE02       igen
 .,EDFF 4C 53 E1 JMP $E153       talk soros buszon
@@ -13713,13 +13370,11 @@
 .,EE10 4C EC EC JMP $ECEC       talk ki
 
                                 *** tkatn
-
 .,EE13 24 F9    BIT $F9         soros busz?
 .,EE15 70 35    BVS $EE4C       igen
 .,EE17 4C 0C E2 JMP $E20C       atn soros buszon
 
                                 *** tksa
-
 .,EE1A 24 F9    BIT $F9         soros busz?
 .,EE1C 70 03    BVS $EE21       igen
 .,EE1E 4C 03 E2 JMP $E203       talk soros buszon
@@ -13733,7 +13388,6 @@
 .,EE29 4C EC EC JMP $ECEC       másodlagos ki
 
                                 *** listen
-
 .,EE2C 20 A9 ED JSR $EDA9
 .,EE2F 90 03    BCC $EE34
 .,EE31 4C 56 E1 JMP $E156       listen soros buszon
@@ -13748,7 +13402,6 @@
 .,EE42 4C EC EC JMP $ECEC       listen ki
 
                                 *** lsnatn
-
 .,EE45 24 F9    BIT $F9         soros busz?
 .,EE47 30 03    BMI $EE4C       igen
 .,EE49 4C FC E1 JMP $E1FC       atn sros buszon
@@ -13756,7 +13409,6 @@
 .,EE4C 60       RTS
 
                                 *** second
-
 .,EE4D 24 F9    BIT $F9         soros busz?
 .,EE4F 30 03    BMI $EE54       igen
 .,EE51 4C F7 E1 JMP $E1F7       second soros buszon
@@ -13767,7 +13419,6 @@
 .,EE5A 4C EC EC JMP $ECEC       másodlagos ki
 
                                 *** close
-
 .,EE5D 66 BA    ROR $BA         carry-t mentjük
 .,EE5F 20 ED EE JSR $EEED       file keresése táblában
 .,EE62 F0 02    BEQ $EE66       megvan
@@ -13841,7 +13492,6 @@
 .,EEE7 60       RTS
 
                                 *** Filenév keresése
-
 .,EEE8 A9 00    LDA #$00
 .,EEEA 85 90    STA $90         állapot-byte törlése
 .,EEEC 8A       TXA             logikai cím
@@ -13861,12 +13511,10 @@
 .,EF07 60       RTS
 
                                 *** clall
-
 .,EF08 A9 00    LDA #$00
 .,EF0A 85 97    STA $97         file-tábla offset törlése
 
                                 *** clrchn
-
 .,EF0C A2 03    LDX #$03
 .,EF0E E4 99    CPX $99         output csatorna
 .,EF10 B0 03    BCS $EF15       nem busz
@@ -13880,7 +13528,6 @@
 .,EF22 60       RTS
 
                                 *** unlisten
-
 .,EF23 24 F9    BIT $F9         iec-busz?
 .,EF25 30 03    BMI $EF2A       igen
 .,EF27 4C 3D E2 JMP $E23D       unlisten soros buszon
@@ -13895,7 +13542,6 @@
 .,EF38 4C EC EC JMP $ECEC       unlisten ki
 
                                 *** untalk
-
 .,EF3B 24 F9    BIT $F9         iec-busz?
 .,EF3D 70 03    BVS $EF42       igen
 .,EF3F 4C 2F E2 JMP $E22F       untalk soros buszon
@@ -13910,7 +13556,6 @@
 .,EF50 4C EC EC JMP $ECEC       untalk ki
 
                                 *** open
-
 .,EF53 A6 AC    LDX $AC         logikai cim
 .,EF55 20 E8 EE JSR $EEE8       keresése file-táblában
 .,EF58 D0 03    BNE $EF5D       nincs meg?
@@ -13942,7 +13587,6 @@
 .,EF8A D0 2C    BNE $EFB8       nem, kazetta
 
                                 *** RS-232 open
-
 .,EF8C 20 46 EB JSR $EB46       változók törlése
 .,EF8F AA       TAX             ff
 .,EF90 E8       INX
@@ -13966,7 +13610,6 @@
 .,EFB7 60       RTS
 
                                 *** Kazetta open
-
 .,EFB8 A5 AD    LDA $AD         másodlagos
 .,EFBA 29 0F    AND #$0F
 .,EFBC D0 2C    BNE $EFEA       >0 -> írás
@@ -14006,7 +13649,6 @@
 .,F004 60       RTS
 
                                 *** Open soros buszon
-
 .,F005 A5 AD    LDA $AD         másodlagos cím
 .,F007 30 DF    BMI $EFE8       >128?
 .,F009 A4 AB    LDY $AB         filenév hossza
@@ -14039,7 +13681,6 @@
 .,F040 4C 23 F2 JMP $F223       unlisten
 
                                 *** Load/verify
-
 .,F043 86 B4    STX $B4         tárcím
 .,F045 84 B5    STY $B5
 .,F047 6C 2E 03 JMP ($032E)     load-vektor (f04a)
@@ -14211,7 +13852,6 @@
 .,F191 4C C6 EB JMP $EBC6       üzenet outputra
 
                                 *** Save
-
 .,F194 86 9D    STX $9D         végcím
 .,F196 84 9E    STY $9E
 .,F198 AA       TAX
@@ -14316,7 +13956,6 @@
 .,F264 60       RTS
 
                                 *** STOP
-
 .,F265 A5 91    LDA $91         stkey
 .,F267 C9 7F    CMP #$7F        volt stop?
 .,F269 D0 07    BNE $F272       nem
@@ -14327,7 +13966,6 @@
 .,F272 60       RTS
 
                                 *** I/O hibaüzenetek
-
 .,F273 A9 01    LDA #$01        'too many files'
 .:F275 2C
 .,F276 A9 02    LDA #$02        'file open'
@@ -14360,7 +13998,6 @@
 .,F2A3 60       RTS
 
                                 *** NMI
-
 .,F2A4 A2 FF    LDX #$FF
 .,F2A6 78       SEI
 .,F2A7 9A       TXS             veremmutató
@@ -14383,13 +14020,11 @@
 .,F2CB 4C 00 80 JMP $8000       BASIC hidegindítás
 
                                 *** RESTORE
-
 .,F2CE A2 EB    LDX #$EB        vektorok
 .,F2D0 A0 F2    LDY #$F2
 .,F2D2 18       CLC
 
                                 *** vector
-
 .,F2D3 86 B8    STX $B8         ramba másolás (carry!)
 .,F2D5 84 B9    STY $B9
 .,F2D7 A0 1F    LDY #$1F
@@ -14421,7 +14056,6 @@
 .:F309 A4 F1                    save
 
                                 *** Ioinit
-
 .,F30B A9 0F    LDA #$0F        output
 .,F30D 85 00    STA $00         input
 .,F30F A9 08    LDA #$08
@@ -14449,7 +14083,6 @@
 .:F350 77 6E
 
                                 *** Ramtas
-
 .,F352 A9 00    LDA #$00
 .,F354 A8       TAY
 .,F355 99 02 00 STA $0002,Y
@@ -14512,7 +14145,6 @@
 .:F3D0 EA EA
 
                                 *** Funkciós billentyűk
-
 .:F3D2 07 06 0A 07 06 04 05 05  hosszak
 .:F3DA 47 52 41 50 48 49 43
 .:F3E1 44 4C 4F 41 44 22
@@ -14525,37 +14157,31 @@
 .:F407 48 45 4C 50 0D
 
                                 *** setnam
-
 .,F40C 85 AB    STA $AB         filenév hossza
 .,F40E 86 AF    STX $AF         címe
 .,F410 84 B0    STY $B0
 .,F412 60       RTS
 
                                 *** setlfs
-
 .,F413 85 AC    STA $AC         logikai cím
 .,F415 86 AE    STX $AE         fizikai cím
 .,F417 84 AD    STY $AD         másodlagos cím
 .,F419 60       RTS
 
                                 *** setmsg
-
 .,F41A 85 9A    STA $9A
 
                                 *** readst
-
 .,F41C A5 90    LDA $90
 .,F41E 05 90    ORA $90
 .,F420 85 90    STA $90
 .,F422 60       RTS
 
                                 *** settmo
-
 .,F423 8D 35 05 STA $0535
 .,F426 60       RTS
 
                                 *** memtop
-
 .,F427 90 06    BCC $F42F
 .,F429 AE 33 05 LDX $0533
 .,F42C AC 34 05 LDY $0534
@@ -14564,7 +14190,6 @@
 .,F435 60       RTS
 
                                 *** membot
-
 .,F436 90 06    BCC $F43E
 .,F438 AE 31 05 LDX $0531
 .,F43B AC 32 05 LDY $0532
@@ -14573,13 +14198,11 @@
 .,F444 60       RTS
 
                                 *** Monitor hívása
-
 .,F445 A2 00    LDX #$00
 .,F447 8E 54 05 STX $0554
 .,F44A F0 0C    BEQ $F458
 
                                 *** Monitor break
-
 .,F44C D8       CLD
 .,F44D A2 05    LDX #$05
 .,F44F 68       PLA             break cím
@@ -14603,7 +14226,6 @@
 .,F477 58       CLI
 
                                 *** R
-
 .,F478 A2 0F    LDX #$0F
 .,F47A 20 66 CF JSR $CF66       fejléc outputra
 .,F47D AD 52 05 LDA $0552       break cím
@@ -14651,7 +14273,6 @@
 .,F4D4 4C 6E F6 JMP $F66E       l,s,v végrehajtása
 
                                 *** M
-
 .,F4D7 B0 08    BCS $F4E1
 .,F4D9 20 5B FB JSR $FB5B       cím mutatóba
 .,F4DC 20 AD FA JSR $FAAD       2. cím
@@ -14677,7 +14298,6 @@
 .,F507 4C 95 F4 JMP $F495       cr és inputra vár
 
                                 *** ;
-
 .,F50A B0 FB    BCS $F507       nem volt cím
 .,F50C A5 F1    LDA $F1
 .,F50E A4 F2    LDY $F2
@@ -14708,7 +14328,6 @@
 .,F548 4C 95 F4 JMP $F495       cr + inputra vár
 
                                 *** G
-
 .,F54B B0 0A    BCS $F557       nincs cím?
 .,F54D A5 F1    LDA $F1
 .,F54F 8D 53 05 STA $0553       programcím
@@ -14744,7 +14363,6 @@
 .:F598 09 F5                    ;
 
                                 *** Egy sor outputra
-
 .,F59A 20 3A FB JSR $FB3A       cr ki
 .,F59D A9 3E    LDA #$3E
 .,F59F 20 D2 FF JSR $FFD2       bsout
@@ -14770,12 +14388,10 @@
 .,F5CD 60       RTS
 
                                 *** C
-
 .,F5CE A9 00    LDA #$00
 .:F5D0 2C
 
                                 *** T
-
 .,F5D1 A9 80    LDA #$80
 .,F5D3 85 BB    STA $BB
 .,F5D5 20 A0 FB JSR $FBA0       kezdőcím és hossz
@@ -14806,7 +14422,6 @@
 .,F60D EA       NOP
 
                                 *** H
-
 .,F60E 20 A0 FB JSR $FBA0       cím és hossz be
 .,F611 B0 F7    BCS $F60A
 .,F613 A0 00    LDY #$00
@@ -14850,7 +14465,6 @@
 .,F66C 90 99    BCC $F607
 
                                 *** L, S, V
-
 .,F66E A0 01    LDY #$01
 .,F670 84 AE    STY $AE         alapfelt. egységcím
 .,F672 84 AD    STY $AD         másodlagos
@@ -14927,7 +14541,6 @@
 .,F708 30 D9    BMI $F6E3
 
                                 *** F
-
 .,F70A 20 A0 FB JSR $FBA0       cím és hossz be
 .,F70D B0 98    BCS $F6A7       nem volt, hiba
 .,F70F 20 AD FA JSR $FAAD       kód
@@ -14941,7 +14554,6 @@
 .,F722 90 BF    BCC $F6E3
 
                                 *** D
-
 .,F724 B0 08    BCS $F72E       nem volt cím
 .,F726 20 5B FB JSR $FB5B       cím mutatóba
 .,F729 20 AD FA JSR $FAAD       végcím be
@@ -15012,7 +14624,6 @@
 .,F7BB 60       RTS
 
                                 *** Ugró utasítás címszámítása
-
 .,F7BC 20 C8 F7 JSR $F7C8       operandus + cím
 .,F7BF 18       CLC
 .,F7C0 69 01    ADC #$01        +1
@@ -15030,7 +14641,6 @@
 .,F7D3 60       RTS
 
                                 *** Utasításkód elemzése
-
 .,F7D4 A8       TAY             kód
 .,F7D5 4A       LSR             0. bit magas?
 .,F7D6 90 0B    BCC $F7E3       nem
@@ -15077,7 +14687,6 @@
 .,F81A 60       RTS
 
                                 *** Utasításmnemonik outputra
-
 .,F81B A8       TAY             offset
 .,F81C B9 9B F8 LDA $F89B,Y
 .,F81F 85 9F    STA $9F         mnemonik kódolva
@@ -15097,7 +14706,6 @@
 .,F83A 4C 08 FB JMP $FB08       szóköz outputra
 
                                 *** Monitor táblázatok
-
 .:F83D 40 02 45 03 D0 08 40 09
 .:F845 30 22 45 33 D0 08 40 09
 .:F84D 40 02 45 33 D0 08 40 09
@@ -15130,7 +14738,6 @@
 .:F91B 0D 20 20 20
 
                                 *** A parancs
-
 .,F91F 90 03    BCC $F924       volt cím?
 .,F921 4C 92 F4 JMP $F492       inputra
 
@@ -15278,7 +14885,6 @@
 .,FA58 4C 95 F4 JMP $F495       inputra vár
 
                                 *** Összehasonlítás
-
 .,FA5B 20 5E FA JSR $FA5E       byte-os összehasonlitás
 .,FA5E 8E F3 07 STX $07F3
 .,FA61 AE 50 05 LDX $0550       vizsgálat-offset
@@ -15298,7 +14904,6 @@
 .,FA7C 60       RTS
 
                                 *** Hexa szám?
-
 .,FA7D C9 41    CMP #$41        'a'
 .,FA7F 90 03    BCC $FA84
 .,FA81 C9 47    CMP #$47        'g'
@@ -15310,7 +14915,6 @@
 .,FA8A 60       RTS
 
                                 *** Hexa -> byte konverzió
-
 .,FA8B 20 A0 FA JSR $FAA0       első számjegy
 .,FA8E 0A       ASL             felső félbyte-ra
 .,FA8F 0A       ASL
@@ -15334,7 +14938,6 @@
 .,FAAB C6 F3    DEC $F3
 
                                 *** Cím be
-
 .,FAAD A9 00    LDA #$00        címtárolo törlése
 .,FAAF 85 F1    STA $F1
 .,FAB1 85 F2    STA $F2
@@ -15418,7 +15021,6 @@
 .,FB3C 4C D2 FF JMP $FFD2       bsout
 
                                 *** Karakter pufferből
-
 .,FB3F 8E F3 07 STX $07F3       x-et mentjük
 .,FB42 A6 F3    LDX $F3         mutató
 .,FB44 E4 F4    CPX $F4         =vége?
@@ -15436,7 +15038,6 @@
 .,FB59 F0 F6    BEQ $FB51
 
                                 *** Cim mutatóba
-
 .,FB5B A5 F1    LDA $F1
 .,FB5D 85 A1    STA $A1
 .,FB5F A5 F2    LDA $F2
@@ -15444,7 +15045,6 @@
 .,FB63 60       RTS
 
                                 *** Cím - mutató
-
 .,FB64 38       SEC
 .,FB65 A5 F1    LDA $F1
 .,FB67 E5 A1    SBC $A1
@@ -15483,7 +15083,6 @@
 .,FB9F 60       RTS
 
                                 *** Cím és blokkhossz be
-
 .,FBA0 B0 14    BCS $FBB6
 .,FBA2 20 5B FB JSR $FB5B       cím mutatóba
 .,FBA5 20 AD FA JSR $FAAD       cím be
@@ -15507,7 +15106,6 @@
 .,FBCA 60       RTS
 
                                 *** Volt stop?
-
 .,FBCB 86 FA    STX $FA
 .,FBCD 20 11 CF JSR $CF11       billentyűzet ellenőrzés
 .,FBD0 A6 FA    LDX $FA
@@ -15517,7 +15115,6 @@
 .,FBD7 60       RTS
 
                                 *** üzenet outputra
-
 .,FBD8 48       PHA             regiszterek mentése
 .,FBD9 98       TYA
 .,FBDA 48       PHA
@@ -15563,13 +15160,11 @@
 .,FC18 60       RTS
 
                                 *** iobase
-
 .,FC19 A2 00    LDX #$00
 .,FC1B A0 FD    LDY #$FD
 .,FC1D 60       RTS
 
                                 *** Modul reset
-
 .,FC1E A2 03    LDX #$03        modul mutató
 .,FC20 86 96    STX $96
 .,FC22 A9 00    LDA #$00
@@ -15621,7 +15216,6 @@
 .:FC7B 00 05 0A 0F
 
                                 *** Load modul
-
 .,FC7F 9D D0 FD STA $FDD0,X     modul be
 .,FC82 AA       TAX
 .,FC83 B1 BE    LDA ($BE),Y     byte
@@ -15629,7 +15223,6 @@
 .,FC88 60       RTS
 
                                 *** Modul hívás
-
 .,FC89 48       PHA             aktuális modul
 .,FC8A 86 FB    STX $FB
 .,FC8C 9D D0 FD STA $FDD0,X     bekapcsolás
@@ -15653,7 +15246,6 @@
 .,FCB0 6C F0 05 JMP ($05F0)     rutin hívása
 
                                 *** PULS
-
 .,FCB3 48       PHA
 .,FCB4 8A       TXA
 .,FCB5 48       PHA
@@ -15690,7 +15282,6 @@
 .,FCFD 4C B8 FC JMP $FCB8       megszakítás-kezelés
 
                                 *** fd00 - ff48 i/o terület
-
 .,FF49 4C C2 B7 JMP $B7C2       funkciós billentyű def.
 
 .,FF4C 4C 49 DC JMP $DC49       print
