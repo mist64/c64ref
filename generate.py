@@ -6,6 +6,7 @@ import subprocess
 import fnmatch
 import argparse
 import re
+import hashlib
 from dataclasses import dataclass, field
 
 GLOBAL_TITLE = "Ultimate Commodore 64 Reference"
@@ -227,6 +228,18 @@ def get_header_str(current_category, categories, source_path, base_path, git_has
 
 ### PATH HELPER
 
+def versioned_assets(html, page_dir):
+	"""Add ?v=<hash of the file> to the page's local .css/.js links, so a
+	browser fetches a stylesheet or script again only when it changed."""
+	def repl(m):
+		path = os.path.normpath(os.path.join(page_dir, m.group(2)))
+		if not os.path.isfile(path):
+			return m.group(0)
+		with open(path, 'rb') as f:
+			v = hashlib.sha1(f.read()).hexdigest()[:8]
+		return f'{m.group(1)}="{m.group(2)}?v={v}"'
+	return re.sub(r'\b(href|src)="([^":?#]+\.(?:css|js))"', repl, html)
+
 def ensured_path(path, *paths, is_dir):
 	result = os.path.join(path, *paths)
 
@@ -345,6 +358,9 @@ for category in config.categories:
 	old = r"<body>"
 	replacement = f"<body>\n{header_str}"
 	output_str = output_str.replace(old, replacement, 1)
+
+	# > version the stylesheet and script links (cache-busting)
+	output_str = versioned_assets(output_str, destination_path)
 
 	# write index.html back to build dir including the changes
 	with open(filename, 'w', encoding='utf-8') as file:
