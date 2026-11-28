@@ -36,14 +36,17 @@ descriptions = [
 ]
 
 def cross_reference(string, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below=0x0400, mem_extra=()):
-	hex_numbers = list(set(re.findall(r'(?<!#)\$[0-9A-Fa-f][0-9A-Fa-f]+', string)))
-	for hex_number in hex_numbers:
+	# one pass over the text, so that "$FF" cannot also hit the start of "$FF48"
+	def link(m):
+		hex_number = m.group(0)
 		dec_number = int(hex_number[1:], 16)
 		if mem_path is not None and (dec_number < mem_below or any(start <= dec_number <= end for start, end in mem_extra)):
-			string = string.replace(hex_number, "<a href=\"" + mem_path + "#" + '{:04X}'.format(dec_number) + "\">" + hex_number + "</a>")
-		elif any(start <= dec_number <= end for start, end in rom_ranges):
+			return "<a href=\"" + mem_path + "#" + '{:04X}'.format(dec_number) + "\">" + hex_number + "</a>"
+		if any(start <= dec_number <= end for start, end in rom_ranges):
 			anchor = '{:04X}'.format(dec_number) if uppercase_anchors else hex_number[1:]
-			string = string.replace(hex_number, "<a href=\"#" + anchor + "\">" + hex_number + "</a>")
+			return "<a href=\"#" + anchor + "\">" + hex_number + "</a>"
+		return hex_number
+	string = re.sub(r'(?<!#)\$[0-9A-Fa-f][0-9A-Fa-f]+', link, string)
 
 	for symbol in symbols:
 		string = re.sub('\\b' + symbol + '\\b', '<a href="' + mem_path + '#' + symbol + '">' + symbol + '</a>', string)
@@ -220,6 +223,61 @@ def generate(filenames, names, links, descriptions, asm_donor_index, rom_ranges,
 		print('<th class="top_row">' + names[i] + '</th>')
 	print('</tr>')
 
+	def column_lines(i, asmaddress, leading):
+		"""the comment lines of column i up to the address asmaddress; with
+		leading, only the lines in front of the column's next address line"""
+		comments = []
+		while True:
+			if linenumber[i] >= len(data[i]):
+				break
+
+			line = data[i][linenumber[i]]
+
+			# header and format notes, also after a blank line
+			if line[:1] in ('-', '#'):
+				linenumber[i] = linenumber[i] + 1
+				continue
+
+			if leading and line.startswith('.'):
+				break
+			address[i] = owner[i][linenumber[i]]
+			if address[i] > asmaddress:
+				break
+			comment = line[32:]
+			comment = html.escape(comment)
+
+			comment = cross_reference(comment, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra)
+
+			if comment.startswith('***'):
+				comment = '<h3>' + comment[3:] + '</h3>'
+			elif comment.startswith('SUBTTL'):
+				comment = '<h3>' + comment[6:] + '</h3>'
+			elif comment.startswith('.LIB '):
+				comment = '<h3>' + comment + '</h3>'
+			else:
+				scomment = comment.lstrip()
+
+				if scomment.startswith(';'):
+					comment = '<b>' + comment + '</b>'
+
+				if len(comment) != 0:
+					comment = '<span class="com">' + comment + '</span><br>'
+
+			if len(comment) != 0:
+				comments.append(comment)
+
+			linenumber[i] = linenumber[i] + 1
+		return comments
+
+	def print_cell(comments):
+		print('<td>')
+		if len(comments):
+			for comment in comments:
+				print(comment)
+		else:
+			print('&nbsp;')
+		print('</td>')
+
 	count = 0
 	while(True):
 		count += 1
@@ -251,61 +309,30 @@ def generate(filenames, names, links, descriptions, asm_donor_index, rom_ranges,
 
 		asm = cross_reference(asm, [], rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra)
 
+		# the lines in front of the address line (preamble, headings, block
+		# comments) get a row of their own, so that the instruction is level
+		# with its own comment in every column
+		cells = [column_lines(i, asmaddress, has_address) for i in range(0, files)] if has_address else None
+		if cells and any(cells):
+			print('<tr>')
+			print('<th class="left_column">')
+			print('<a id="' + hexaddress + '"></a>')
+			print('</th>')
+			for comments in cells:
+				print_cell(comments)
+			print('</tr>')
+			anchor = False
+		else:
+			anchor = has_address
+
 		print('<tr>')
 		print('<th class="left_column">')
-		if has_address:
+		if anchor:
 			print('<a id="' + hexaddress + '"></a>')
 		print('<span class="com">' + asm + '</span></th>')
 
 		for i in range(0, files):
-			print('<td>')
-			comments = []
-			while True:
-				if linenumber[i] >= len(data[i]):
-					break
-
-				line = data[i][linenumber[i]]
-
-				# header and format notes, also after a blank line
-				if line[:1] in ('-', '#'):
-					linenumber[i] = linenumber[i] + 1
-					continue
-
-				address[i] = owner[i][linenumber[i]]
-				if address[i] > asmaddress:
-					break
-				comment = line[32:]
-				comment = html.escape(comment)
-
-				comment = cross_reference(comment, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra)
-
-				if comment.startswith('***'):
-					comment = '<h3>' + comment[3:] + '</h3>'
-				elif comment.startswith('SUBTTL'):
-					comment = '<h3>' + comment[6:] + '</h3>'
-				elif comment.startswith('.LIB '):
-					comment = '<h3>' + comment + '</h3>'
-				else:
-					scomment = comment.lstrip()
-
-					if scomment.startswith(';'):
-						comment = '<b>' + comment + '</b>'
-
-					if len(comment) != 0:
-						comment = '<span class="com">' + comment + '</span><br>'
-
-				if len(comment) != 0:
-					comments.append(comment)
-
-				linenumber[i] = linenumber[i] + 1
-
-			if len(comments):
-				for comment in comments:
-					print(comment)
-			else:
-				print('&nbsp;')
-
-			print('</td>')
+			print_cell(column_lines(i, asmaddress, False))
 		print('</tr>')
 
 	print('</table>')
