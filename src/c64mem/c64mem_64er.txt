@@ -42,7 +42,7 @@ $0001                Datenregister für Ein-/Ausgabe-Port des 6510-Mikroprozesso
                      Leitungen kann vom Programmierer auf »Eingang« oder auf »Ausgang« geschaltet 
                      werden. Dazu dient das Datenrichtungsregister in der Speicherzelle 0.
 
-                     #### Datenrichtungsreglster in Zelle 0
+                     #### Datenrichtungsregister in Zelle 0
 
                      Wenn zum Beispiel in das Bit 4 der Zelle 0 eine 0 hineingePOKEt wird, ist die 
                      Leitung Nummer 4 des Ports auf »Eingang« geschaltet. Es gilt für alle 6 Bit 
@@ -172,7 +172,7 @@ $0001                Datenregister für Ein-/Ausgabe-Port des 6510-Mikroprozesso
                      erwähnen, da es seine Funktion auch beim VC 20 ausübt, allerdings mit anderen 
                      Ein-/Ausgangs-Ports. Das ist alles, was zur Speicherzelle 1 zu sagen ist.
 
-                     Ab Speicherzelle 3 bis zur Speicherzelle 672 gelten alleAngaben sowohl für den 
+                     Ab Speicherzelle 3 bis zur Speicherzelle 672 gelten alle Angaben sowohl für den 
                      C 64 als auch für den VC 20, zumindest was die Bedeutung der Zellen betrifft. 
                      Ihr Inhalt kann entsprechend der verschiedenen Adressen der Betriebssysteme 
                      voneinander abweichen. Wie üblich werde ich natürlich jeweils darauf aufmerksam 
@@ -186,7 +186,7 @@ $0003-$0004          Vektor auf die Routine zur Umwandlung einer Gleitkommazahl 
 
                      In diesen beiden Speicherzellen steht also ein Vektor. Was das ist, wird im 
                      Texteinschub Nr. 4 näher erläutert. Beim VC 20 deutet dieser Vektor auf die 
-                     Adresse 63674 ($D1AA), beim C 64 auf 45482 ($B1AA). Sie können das mit
+                     Adresse 53674 ($D1AA), beim C 64 auf 45482 ($B1AA). Sie können das mit
 
                          PRINT PEEK (3)+256*PEEK (4)
 
@@ -195,7 +195,7 @@ $0003-$0004          Vektor auf die Routine zur Umwandlung einer Gleitkommazahl 
                      eine ganze Zahl umwandelt.
 
                      Diejenigen Leser, die mit Gleitkommazahlen nicht so vertraut sind, möchte ich 
-                     auf den Texteinschub Nr. 6 verweisen. Er ist nur eine kleine Einführung. Eine 
+                     auf den Texteinschub Nr. 5 verweisen. Er ist nur eine kleine Einführung. Eine 
                      detaillierte Beschreibung finden Sie im Assemblerkurs (Teil 8) von Heimo 
                      Ponnath (Ausgabe 4/85) beziehungsweise im 64er-Sonderheft 8/85, ab Seite 42.
 
@@ -373,7 +373,7 @@ $000E                Flagge zur Bestimmung des Zahlentyps (Ganze Zahl oder Gleit
                          10 A=13.41
                          20 PRINT A,PEEK (14) 
 
-                     Wir erhalten dieZahl 13.41 und als Flagge eine 0.
+                     Wir erhalten die Zahl 13.41 und als Flagge eine 0.
 
                          30 B=INT (A)
                          40 PRINT B,PEEK (14)
@@ -478,7 +478,7 @@ $0012        TANSGN  Flagge für Vorzeichen bei SIN, COS und TAN
 
                      Diese etwas umständliche Art, den Wert von I auszudrucken, vermeidet 
                      Rundungsfehler und begrenzt den Ausdruck auf zwei Dezimalstellen. Wenn Sie die 
-                     Winkelwerte von I in Graden ausgedruckt haben wollen, können Sie eine ändere 
+                     Winkelwerte von I in Graden ausgedruckt haben wollen, können Sie eine andere 
                      Zeile 20 verwenden, welche die Umrechnungsformel vom Bogenmaß in Grade 
                      verwendet: Winkel in Grad = Winkel im Bogenmaß * 180/π
                      
@@ -543,7 +543,7 @@ $0013                Flagge zur Kennzeichnung des laufenden Ein-/Ausgabegerätes
 
                      Beim Einschalten des Rechners setzt die Initialisierungsroutine des 
                      Betriebssystems, die beim VC 20 ab Adresse 58276 ($E3A4), beim C 64 ab 58303 
-                     ($E3BF) beginnt, die Flagge in Zelle 19auf 0. Die Null bedeutet Eingabe über 
+                     ($E3BF) beginnt, die Flagge in Zelle 19 auf 0. Die Null bedeutet Eingabe über 
                      Tastatur und Ausgabe über Bildschirm.
 
                      Wenn Sie einen Disassembler haben, drucken Sie doch einmal das Assemblerlisting 
@@ -566,7 +566,7 @@ $0013                Flagge zur Kennzeichnung des laufenden Ein-/Ausgabegerätes
                      Wenn zum Beispiel der Rechner der Meinung ist, daß ein INPUT von der Datasette 
                      kommt, druckt er kein Fragezeichen aus; auch kein EXTRA IGNORED als 
                      Fehlermeldung bei zu zahlreicher Eingabe und das alleinige Drücken der RETURN-
-                     Taste ignoriert er auch, im Gegensatz zum »normalen« INPUT Probieren Sie es 
+                     Taste ignoriert er auch, im Gegensatz zum »normalen« INPUT. Probieren Sie es 
                      aus:
 
                          10 INPUT "TEST"; A$
@@ -654,7 +654,7 @@ $0016                Zeiger auf den nächsten freien Speicherplatz im »Temporar
                          PRINT "MAHLZEIT".
 
                      Beim Einschalten setzt das Betriebssystem mit der Einschaltroutine ab Adresse 
-                     58303 ($E3BF) im C 64, beim VC 20 ab 58276 ($E3A4) den Zeigerauf 25. Die 
+                     58303 ($E3BF) im C 64, beim VC 20 ab 58276 ($E3A4) den Zeiger auf 25. Die 
                      Stringverwaltungsroutine ab 46215 ($B487) im C 64 beziehungsweise ab 54407 
                      ($D487) im VC 20 fragt bei String-Eingaben die Flagge ab. Nach jeder Eintragung 
                      in den Speicher ab Zelle 25 wird der Zeiger um 3 weitergesetzt.
@@ -721,7 +721,7 @@ $0016                Zeiger auf den nächsten freien Speicherplatz im »Temporar
 $0017-$0018          Zeiger auf die Adresse der letzten Zeichenkette im »Temporary String Stack«
 
                      Der Inhalt dieser 2 Byte zeigt auf den zuletzt benutzten Speicherplatz 
-                     Innerhalb der Adresse 22 bis 33. Das heißt, daß der Wert in 23 ($0017) immer um 3 
+                     innerhalb der Adresse 22 bis 33. Das heißt, daß der Wert in 23 ($0017) immer um 3 
                      kleiner ist als der in 22 ($0016), während der Wert in 24 ($0018) eine Null ist.
 
 
@@ -800,7 +800,7 @@ $002B-$002C          Zeiger auf den Anfang der Basic-Programme im Speicher
                         Anfangszustand gesetzt werden.
 
                      Im folgenden kleinen Programm wird angenommen, daß der Speicher bis zur Adresse 
-                     6000 ($1388) durch ein Maschinenprogramm belegt ist. Das Basic-Programm kann 
+                     5000 ($1388) durch ein Maschinenprogramm belegt ist. Das Basic-Programm kann 
                      daher ab 5002 ($138A) anfangen, denn in 5001 muß ja eine Null stehen. Die 
                      Adresse 5002 teilt sich auf in ein High-Byte von INT (5002/256) = 19 und ein 
                      Low-Byte von 5002-(19*256) = 138.
@@ -862,7 +862,7 @@ $002D-$002E          Zeiger auf die Anfangsadresse des Speicherbereichs für Var
 
                      Es muß betont werden, daß es sich nur um den Bereich der »normalen« Variablen 
                      handelt, also nicht um Felder (Arrays). Anders als der Zeiger in 43 und 44, der 
-                     auf fest definierte Speicherzellen zeigt, liegt derZeiger für den Variablen-
+                     auf fest definierte Speicherzellen zeigt, liegt der Zeiger für den Variablen-
                      Beginn nicht fest. Je nach Länge des Programms wandert er nach oben.
 
                      Sobald ein Programm eingetippt oder aus einem externen Speicher (Diskette, 
@@ -915,14 +915,14 @@ $002F-$0030          Zeiger auf die Anfangsadresse des Speicherbereichs für Fel
                      Wie aus den Erklärungen hervorgeht, wird bei Feldern mit Zeichenketten 
                      (Strings) in dem von Zeiger 47 und 48 bezeichneten Speicherbereich nur die 
                      Definition beziehungsweise die Dimensionierung gespeichert. Die eigentlichen 
-                     Zeichenketten stehen wie bei den normalen Variablen im vierten Block, vorn 
+                     Zeichenketten stehen wie bei den normalen Variablen im vierten Block, vom 
                      Speicherende rückwärts angeordnet.
 
 $0031-$0032          Zeiger auf die Endadresse (+1) des Speicherbereichs für Felder (Arrays)
 
                      Der Inhalt dieser Speicherzellen zeigt auf die Adresse, wo der Speicherbereich 
-                     für Felder auf· hört. Wie aus Bild 5 hervorgeht, werden die Zeichenketten vorn 
-                     Ende des verfügbaren RAM· Speichers rückwärts gespeichert. Man kann also auch 
+                     für Felder aufhört. Wie aus Bild 5 hervorgeht, werden die Zeichenketten vom 
+                     Ende des verfügbaren RAM-Speichers rückwärts gespeichert. Man kann also auch 
                      sagen, daß der Zeiger in 49 und 50 die letzte mögliche Adresse für 
                      Zeichenketten angibt. Wenn in einem Programm neue Variablen definiert werden, 
                      rutscht diese Adresse weiter nach oben und nähert sich dem Ende der 
@@ -995,12 +995,12 @@ $0037-$0038          Zeiger auf das Ende des für Basic-Programme verfügbaren S
 
                      |                   | Adresse | Zeiger in 55 56 |
                      |-------------------|---------|-----------------|
-                     | C 64              | 40960   | 0160            |
-                     | VC 20 (Grundv.)   | 7680    | 030             |
-                     | VC 20 (+3 KByte)  | 7680    | 030             |
-                     | VC 20 (+8 KByte)  | 16384   | 064             |
-                     | VC 20 (+16 KByte) | 24576   | 096             |
-                     | VC 20 (+24 KByte) | 32768   | 0128            |
+                     | C 64              | 40960   | 0 160           |
+                     | VC 20 (Grundv.)   | 7680    | 0 30            |
+                     | VC 20 (+3 KByte)  | 7680    | 0 30            |
+                     | VC 20 (+8 KByte)  | 16384   | 0 64            |
+                     | VC 20 (+16 KByte) | 24576   | 0 96            |
+                     | VC 20 (+24 KByte) | 32768   | 0 128           |
 
                      Beim Einschalten des Computers überprüft das Betriebssystem den gesamten RAM-
                      Speicher, bis es zur ersten ROM-Speicherzelle kommt, setzt den Zeiger in 55 und 
@@ -1107,13 +1107,13 @@ $003B-$003C          Zeilennummer der letzten Programmunterbrechung
 
                          50 GOTO 10
 
-                     Den dadurch erzeugten kontinuierlichen Laufdes Programms bremsen Sie dann mit 
+                     Den dadurch erzeugten kontinuierlichen Lauf des Programms bremsen Sie dann mit 
                      der STOP-Taste und lassen ihn danach mit CONT weiterlaufen.
 
                      Auf der rechten Seite erscheint jetzt die Zeilennummer, bei der das Programm 
                      vorher unterbrochen worden ist.
 
-$003D-$003E          Zeiger auf die Adresse, ab weicher der Text der laufenden Basic-Zeile 
+$003D-$003E          Zeiger auf die Adresse, ab welcher der Text der laufenden Basic-Zeile 
                      gespeichert ist.
 
                      Die Abarbeitung der einzelnen Basic-Zeilen während eines Programmlaufs wird von 
@@ -1160,7 +1160,7 @@ $003D-$003E          Zeiger auf die Adresse, ab weicher der Text der laufenden B
                      Speicheradressen der Basic-Zeilen interessiert. Die einzige Anwendung dafür 
                      kenne ich von S. Leemon, welche bei den Adressen 65 und 66 eingesetzt wird.
 
-$003F-$0040          Zellennummer eines gerade laufenden DATA-Befehls
+$003F-$0040          Zeilennummer eines gerade laufenden DATA-Befehls
 
                      Diese Speicherzellen enthalten die Nummer der Basic-Zeile, in der gerade ein 
                      DATA-Befehl mit READ gelesen wird. Sobald in einer DATA-Zeile ein Fehler 
@@ -1343,7 +1343,7 @@ $004E-$004F          Zeiger auf Adresse, ab welcher der Wert der Variablen einer
                      hinter dem Namen der Funktion (1. Gruppe im nebenstehenden Beispiel).
 
                      Nach der Ausführung der Funktion steht in 78 und 79 allerdings die Adresse, ab 
-                     weiche der Zahlenwert der Funktion selbst gespeichert ist. Er ist identisch mit 
+                     welche der Zahlenwert der Funktion selbst gespeichert ist. Er ist identisch mit 
                      den Zeichen der 2. Gruppe.
 
                      Diesen Zusammenhang können Sie überprüfen, indem Sie im Programm des 
@@ -1666,7 +1666,7 @@ $0091                Zwischenspeicher für Abfrage der STOP-Taste
                      Das Zahlenband kann durch die Tasten der genannten Spalte - und nur durch diese 
                      - beeinflußt werden.
 
-$0092                Zeltkonstante beim Lesen vom Band
+$0092                Zeitkonstante beim Lesen vom Band
 
                      Die Speicherzelle enthält eine vom Betriebssystem einstellbare Zahl, welche die 
                      kleinen Unterschiede in der Aufnahmegeschwindigkeit ausgleicht, die bei 
@@ -1762,7 +1762,7 @@ $0098                Anzahl der offenen Files
                      Dateinummern. Ich zeige Ihnen das noch genauer, wenn wir zu 601 kommen.
 
                      Sie werden vielleicht fragen, warum ich das so ausführlich beschreibe. Nun, in 
-                     einem Programm kann es sicher sehr nützlich sein, dieZelle 152 mit PEEK nach 
+                     einem Programm kann es sicher sehr nützlich sein, die Zelle 152 mit PEEK nach 
                      der Datei-Lage abzufragen und entsprechend Maßnahmen zu treffen, ehe die 
                      Fehlermeldung das Programm abbricht.
 
@@ -1836,7 +1836,7 @@ $0099                Nummer des Eingabe-Gerätes
                      1. Programm eintippen
                      2. Direkt eingeben:
 
-                         OPEN 1,1,1, "Name*: CMD1:LIST
+                         OPEN 1,1,1, "Name": CMD1:LIST
 
                      3. Erst wenn READY kommt, direkt eingeben PRINT #1:CLOSE1
 
@@ -1859,7 +1859,7 @@ $0099                Nummer des Eingabe-Gerätes
                          ignorieren.
                      11. Nach CLOSE 1 sind beide Programme zusammengefügt.
 
-                     Wie gesagt, Schritt 6 verwendet Zeile 19 (bitte dort nachlesen), Schritte 8 und 
+                     Wie gesagt, Schritt 6 verwendet Zelle 19 (bitte dort nachlesen), Schritte 8 und 
                      9 sind die »Dynamische Tastenabfrage«, und Schritt 9 verwendet zusätzlich die 
                      hier zur Diskussion stehende Speicherzelle 153, um die Datasette als 
                      Eingabegerät zu definieren.
@@ -2001,8 +2001,8 @@ $00A0-$00A2          Interne Uhr für TI und TI$
                      Die hinterste Stelle ist die Zelle 162. Ihr Inhalt wird beim Einschalten des 
                      Computers auf 0 gesetzt, dann aber 60mal in der Sekunde um 1 erhöht. Das 
                      erfolgt durch die automatische Interrupt-Routine, welche auch die STOP-Taste 
-                     abfragt und noch andere Hausaufgaben 60mal in der Sekunde ausführt. Da i60 = 
-                     0,01667 ist, zählt also dle Zelle 162 in 0,01667 Sekunden um 1 weiter. Sie kann 
+                     abfragt und noch andere Hausaufgaben 60mal in der Sekunde ausführt. Da 1/60 = 
+                     0,01667 ist, zählt also die Zelle 162 in 0,01667 Sekunden um 1 weiter. Sie kann 
                      wie alle Speicherzellen maximal nur die Zahl 255 enthalten, danach kommt wieder 
                      eine 0. Das heißt aber, daß sie nach 256 * 0,01667 = 4,267 Sekunden einmal 
                      durchgelaufen ist.
@@ -2014,7 +2014,7 @@ $00A0-$00A2          Interne Uhr für TI und TI$
                      davorliegenden Zelle 160 um 1 erhöht.
 
                      Die Zelle 160 zählt also in 18,2044 Minuten um 1 weiter und ist nach 256 * 18, 
-                     2044 = 4660,34 Minuten, das sind 77.67 Stunden, einmal durchgelaufen.
+                     2044 = 4660,34 Minuten, das sind 77,67 Stunden, einmal durchgelaufen.
 
                      Diese Stundenzahl wird allerdings niemals erreicht, da das Betriebssystem nach 
                      Erreichen des Wertes für 24 Stunden alle drei Zellen wieder auf 0 zurücksetzt. 
@@ -2069,7 +2069,7 @@ $00A5                Bit-Zähler für Kassetten-Synchronisierung
 
                      Die Speicherzelle 165 wird als Zähler dieses Synchron-Bits verwendet.
 
-$00A6                Zahler der bearbeiteten Bytes im Kassetten-Puffer
+$00A6                Zähler der bearbeiteten Bytes im Kassetten-Puffer
 
                      Diese Speicherzelle wird als Zähler benutzt, welcher angibt, wieviele Bytes 
                      gerade in den Kassetten-Puffer eingeschrieben oder aus ihm ausgelesen worden 
@@ -2088,7 +2088,7 @@ $00A6                Zahler der bearbeiteten Bytes im Kassetten-Puffer
                      ein.
 
 $00A7                Zwischenspeicher für Kassetten-Operationen und für Eingabe über die
-                     RS232-Schnittsteile
+                     RS232-Schnittstelle
 
                      Diese Speicherzelle wird verwendet, um jedes Bit, welches von einem RS232-Kanal 
                      über den User-Port eingelesen wird, zwischenzuspeichern.
@@ -2098,7 +2098,7 @@ $00A7                Zwischenspeicher für Kassetten-Operationen und für Eingab
 
 $00A8                Bitzähler für RS232-Eingabe und bei Band-Ein-/Ausgabe
 
-                     Die Speicherzelle 168 wird als Zähler verwendet, der dies mal nicht die Bytes, 
+                     Die Speicherzelle 168 wird als Zähler verwendet, der diesmal nicht die Bytes, 
                      sondern die Anzahl der Bits zählt, die sowohl über den User-Port als auch über 
                      den Kassetten-Port geleitet werden. Das dient dem Betriebssystem dazu, zu 
                      wissen, wann ein volles Wort abgearbeitet worden ist.
@@ -2114,7 +2114,7 @@ $00AA                RS232-Eingabe- und Zwischenspeicher für Kassetten-Routinen
                      enthält. Die Speicherzelle 170 wird dabei als Flagge benutzt, die angibt, ob 
                      ein gelesenes Zeichen Synchronisierungs-Bits oder ein Datenwort darstellt.
 
-                     Die RS232-Routinen verwenden Zelle 17 0 dagegen als Speicher, in welchem die 
+                     Die RS232-Routinen verwenden Zelle 170 dagegen als Speicher, in welchem die 
                      eingelesenen Bits zu einem Byte zusammengefaßt werden, bevor sie im 
                      Eingabepuffer am oberen Ende des Programmspeichers abgelegt werden (siehe auch 
                      Speicherzellen 55/56).
@@ -2193,7 +2193,7 @@ $00B6                Ausgabe-Zwischenspeicher für RS232 und Kassette
 
                      Bei Ausgabe von Daten über die RS232-Schnittstelle wird jedes Byte in seine 
                      Einzelteile zerlegt, bevor es über den Ausgabepuffer seriell übertragen wird. 
-                     DerAusgabepufferwird im obersten Teil des Programmspeichers angelegt (siehe 
+                     Der Ausgabepuffer wird im obersten Teil des Programmspeichers angelegt (siehe 
                      auch Speicherzellen 55 und 56); die genaue Anfangsadresse steht in 
                      Speicherzelle 248. Auch die Ausgabe von Daten auf die Kassette verwendet Zelle 
                      182 als Ausgabe-Zwischenspeicher.
@@ -2223,7 +2223,7 @@ $00B7                Länge des derzeitigen File-Namens
                      Diese Zahl kann nach einer Ein-/Ausgabeoperation, auch nach einer ungültigen 
                      oder abgebrochenen, durch PEEK (183) ausgelesen werden.
 
-                     Ein File-Name wird übrigens auch bei einem OPEN-Befehi der RS232-Schnittstelle 
+                     Ein File-Name wird übrigens auch bei einem OPEN-Befehl der RS232-Schnittstelle 
                      angegeben. Dieser Name, der bis zu vier Zeichen lang sein kann, wird in die 
                      Speicherzellen 659 bis 662 übertragen und gibt dort die Übertragungsrate, 
                      Wortlänge und Parity-Prüfung an.
@@ -2264,7 +2264,7 @@ $00B9                Derzeitige Sekundär-Adresse
                      anschauen. Ich wähle zur Eröffnung einer Datei wieder den Bildschirm als 
                      »nicht-störendes« Empfangsgerät.
 
-                         A=15:0PEN 1,3,A:PRINT PEEK(185)-96:CLOSE 1 
+                         A=15:OPEN 1,3,A:PRINT PEEK(185)-96:CLOSE 1 
 
                      Durch Verändern des Wertes von A können Sie alle Möglichkeiten durchspielen.
 
@@ -2328,7 +2328,7 @@ $00BE                Blockzähler für Kassetten-Ein-/Ausgabe
                      dann mit dem ersten Block Byte für Byte verglichen, um Datenfehler auf dem 
                      nicht immer ganz zuverlässigen Bandmaterial zu erkennen.
 
-                     In derSpeicherzelle 190 wird dem Betriebssystem angezeigt, wie viele Blockteile 
+                     In der Speicherzelle 190 wird dem Betriebssystem angezeigt, wie viele Blockteile 
                      bei diesem Prozeß noch gelesen oder gespeichert werden müssen. Vom Basic-
                      Programm aus ist diese Speicherzelle nicht zugänglich.
 
@@ -2406,7 +2406,7 @@ $00C1-$00C2          Anfangsadresse für Ein-/Ausgabe-Operationen
 
                      In diesen Speicherzellen steht in Low-/High-Byte-Darstellung die Adresse, ab 
                      der ein Programm gerade geladen oder gespeichert wird. Diese Adresse wird 
-                     übrigens von hier auch in die Speicherzellen 172 und 173gebracht, die wir schon 
+                     übrigens von hier auch in die Speicherzellen 172 und 173 gebracht, die wir schon 
                      früher besprochen haben.
 
                      Bei LOAD und SAVE auf Band steht hier die Anfangsadresse des Bandpuffers (828). 
@@ -2461,9 +2461,9 @@ $00C6                Anzahl der Zeichen im Tastaturpuffer
                          40 GOTO 10
 
                      Der GET-Befehl holt ein Zeichen aus dem Tastaturpuffer - sofern eines dort zu 
-                     finden ist. Die Zeile 20 druckt die Anzahl derZeichen im Pufferaus, daneben das 
+                     finden ist. Die Zeile 20 druckt die Anzahl der Zeichen im Puffer aus, daneben das 
                      erste dieser Zeichen. Dann folgt eine Warteschleife, die uns erlaubt, ganz 
-                     schnell ein paarTasten zu drücken. Danach springt das Programm an den Anfang 
+                     schnell ein paar Tasten zu drücken. Danach springt das Programm an den Anfang 
                      zurück und arbeitet diese eingegebenen Zeichen ab. Es ist dabei deutlich zu 
                      sehen, wie durch den GET-Befehl bereits ein Zeichen aus dem Puffer genommen und 
                      dadurch der Inhalt der Zelle 198 sofort um 1 reduziert wird.
@@ -2478,7 +2478,7 @@ $00C6                Anzahl der Zeichen im Tastaturpuffer
                          30 POKE 198,0: WAIT 198,1
 
                      Zuerst wird dem Computer vorgegaukelt, daß der Tastaturpuffer leer sei. Durch 
-                     den WAIT-Befehl wartet das Programm danach so iange, bis ein Zeichen im 
+                     den WAIT-Befehl wartet das Programm danach so lange, bis ein Zeichen im 
                      Tastaturpuffer erscheint und springt erst dann auf die nächste Zeile 40.
 
                      Wenn Sie nach dem WAIT-Befehl statt der 1 eine 2 eingeben, wartet diese Zeile 
@@ -2488,12 +2488,12 @@ $00C6                Anzahl der Zeichen im Tastaturpuffer
 $00C7                Flagge für reverse Darstellung der Zeichen
 
                      Normalerweise steht in dieser Speicherzelle eine 0, was mit PRINT PEEK(199) 
-                     leicht nach geprüft werden kann.
+                     leicht nachgeprüft werden kann.
 
                      Sobald in der Zelle 199 eine andere Zahl als 0 steht, werden alle Zeichen in 
                      der reversen Darstellung gedruckt. Das Betriebssystem des Computers erhöht 
                      nämlich in diesem Fall den jeweiligen Bildschirmcode der Zeichen um 128. Ein 
-                     Blick in eine Tabelle der Biidschirmcodes bestätigt, daß die Codes aller 
+                     Blick in eine Tabelle der Bildschirmcodes bestätigt, daß die Codes aller 
                      reversen Zeichen um genau 128 höher sind als die der normalen Zeichen.
 
                      Den reversen Modus können wir bekanntlich direkt mit der Kombination der CTRL- 
@@ -2510,7 +2510,7 @@ $00C7                Flagge für reverse Darstellung der Zeichen
 
                          PRINT CHR$(18) "AAA" PEEK(199)
 
-                     Wir erhalten drei reverse As und als Inhalt der Zelle 199auch die Zahl 18. 
+                     Wir erhalten drei reverse As und als Inhalt der Zelle 199 auch die Zahl 18. 
                      Dasselbe Ergebnis erhalten wir durch POKEn einer Zahl größer als 0 in die Zelle 
                      199:
 
@@ -2520,7 +2520,7 @@ $00C7                Flagge für reverse Darstellung der Zeichen
                      Abfrage beziehungsweise Beeinflussung auch innerhalb eines Programms erfolgen 
                      kann.
 
-$00C8                Zeiger auf das Ende der eingegebenen logischen Zelle
+$00C8                Zeiger auf das Ende der eingegebenen logischen Zeile
 
                      Eine echte Zeile faßt beim C 64 maximal 40 Zeichen, beim VC 20 nur 22.
 
@@ -2558,7 +2558,7 @@ $00C9-$00CA          Zeiger auf Zeilen- und Spaltenposition des letzten Zeichens
 
                      Beim VC 20 sieht der Bildschirmausdruck etwas anders aus (Bild 21), auch die 
                      Befehlseingabe habe ich der Zeilenlänge wegen verändert. Interessant ist beim 
-                     VC 20 allerdings, daß.dort trotz der Länge der logischen Zeile auch nur 
+                     VC 20 allerdings, daß dort trotz der Länge der logischen Zeile auch nur 
                      Zeilenpaare verwendet werden, deren Länge natürlich auf 22 Spalten reduziert 
                      ist.
 
@@ -2625,7 +2625,7 @@ $00CC                Schalter für Cursor blinken
                          40 PRINT A$
 
                      Umgekehrt kann man durch POKE 204,1 das Blinken des Cursors abschalten. Es 
-                     bleibt dabei allerdings dem Zufall überlassen, ob er in der Einoder Aus-Phase 
+                     bleibt dabei allerdings dem Zufall überlassen, ob er in der Ein- oder Aus-Phase 
                      abgeschaltet wird. Wenn Sie Pech haben, dann bleibt der Cursor bewegungslos 
                      stehen.
 
@@ -2758,7 +2758,7 @@ $00D3                Position des Cursors innerhalb einer logischen Zeile
                      sowohl die beiden Register als auch die besagte Routine sind von Basic aus 
                      ansprechbar. Das X-Register steht in Speicherzelle 781, das Y-Register in 
                      Speicherzelle 782, die Routine beginnt sowohl beim C 64 als auch beim VC 20 ab 
-                     der Adresse 68634, wo wir sie mit dem SYS-Befehl starten können.
+                     der Adresse 58634, wo wir sie mit dem SYS-Befehl starten können.
 
                      Für unser Beispiel sieht das dann so aus:
 
@@ -2806,9 +2806,9 @@ $00D5                Länge der Bildschirmzeile
                      Speicherzelle, um komplette logische Zeilen nach oben zu verschieben. Einige 
                      andere Routinen benutzen den Wert der Zelle bei der Rückwärtsüberprüfung einer 
                      Zeile, bei der die Endposition der Zeile bekannt sein muß. Schließlich bezieht 
-                     noch die bereits behandelte Speicherzelle 200 Ihren Wert von der Zelle 213.
+                     noch die bereits behandelte Speicherzelle 200 ihren Wert von der Zelle 213.
 
-$00D6                Nummer der echten Zelle, auf der sich der Cursor gerade befindet
+$00D6                Nummer der echten Zeile, auf der sich der Cursor gerade befindet
 
                      Diese Speicherzelle ist zusammen mit der Speicherzelle 211 beschrieben.
 
@@ -2893,7 +2893,7 @@ $00F5-$00F6          Vektor auf die Decodiertabelle für ASCII-Codewerte der Tas
 
                      Die Umrechnung der Tastencodes in ASCII-Code ist sehr einfach. Der Tastencode 
                      wird lediglich zu der Anfangsadresse der entsprechenden Tabelle hinzugezählt. 
-                     Die Summe ergibt die Adresse in derTabelle, in der der ASCII-Code für das 
+                     Die Summe ergibt die Adresse in der Tabelle, in der der ASCII-Code für das 
                      gedrückte Zeichen steht.
 
                      Als Beispiel nehmen wir das normale »G«, sein Tastencode ist 26 (VC 20:19). Zur 
@@ -2982,7 +2982,7 @@ $013F-$01FF          Stapelspeicher (Stack) des Mikroprozessors
 
                      Jeder FOR-TO-NEXT-Befehl belegt 18 Byte im Stapelspeicher.
 
-                     Im ersten Byte steht als Kennung dieZahl 129. Byte 2 und 3 enthalten in Low/
+                     Im ersten Byte steht als Kennung die Zahl 129. Byte 2 und 3 enthalten in Low/
                      High-Byte-Darstellung einen Zeiger auf die Adresse, in der die durch das FOR 
                      definierte Schleifen-Variable (zum Beispiel K in FOR K=0 TO 3) gespeichert ist. 
                      Die nächsten 5 Byte sind für den Gleitkommawert von STEP reserviert, das Byte 
@@ -3018,7 +3018,7 @@ $0200-$0258          Eingabespeicher von Basic
                      dem des VC 20 nicht geändert worden.
 
                      Nach RETURN sucht der Computer diesen Eingabespeicher nach Gänsefüßen, Komma 
-                     und nach der Zahl für Zellenende ab. Dann wandelt der Computer die 
+                     und nach der Zahl für Zeilenende ab. Dann wandelt der Computer die 
                      gespeicherten Zeichen in für ihn lesbare Zahlen (Token und ASCII-Werte) um und 
                      fügt am Anhang die Zeilennummer und die Anschluß-Adresse (Link) der nächsten 
                      Zeile, am Ende die Abschluß-Null hinzu. Wenn eine Zeilennummer vorhanden ist, 
@@ -3078,7 +3078,7 @@ $0259-$0276          Tabellen für File-Nummern, Geräte-Nummern und Sekundär-A
                      um Verwechslungen zu vermeiden.
 
                      Mit dem folgenden kleinen Programm, welches bei einer eröffneten Datei die 
-                     Geräte-Nummer in Tabelle 611 bls 620 ändert, kann zwischen einem Drucker mit 
+                     Geräte-Nummer in Tabelle 611 bis 620 ändert, kann zwischen einem Drucker mit 
                      Geräte-Nummer 4 und einem Plotter mit Geräte-Nummer 6 umgeschaltet werden.
 
                          10 OPEN 4,4,0
@@ -3093,7 +3093,7 @@ $0259-$0276          Tabellen für File-Nummern, Geräte-Nummern und Sekundär-A
                          20 POKE 621,0 OR 96: PRINT#3,"GRAFIKMODUS"
                          30 POKE 621,7 OR 96: PRINT#3,"TEXTMODUS"
 
-                     Mit dieser Methode können Sie sich das öffnen und Schließen vieler Dateien 
+                     Mit dieser Methode können Sie sich das Öffnen und Schließen vieler Dateien 
                      ersparen.
 
 $0277-$0280          Tastaturpuffer
@@ -3173,10 +3173,10 @@ $0286                Aktuelle Farbe der Zeichen (Vordergrundfarbe)
                      * Drücken der CTRL-Taste gleichzeitig mit einer der Farbtasten 1 bis 8. Beim C 
                        64 kommen noch weitere acht Farben dazu durch Drücken der Commodore-Taste 
                        anstelle der CTRL-Taste.
-                     * PRINT-Befehl gefolgt vom ASCII-Codewert der Farbe Innerhalb von Gänsefüßen.
+                     * PRINT-Befehl gefolgt vom ASCII-Codewert der Farbe innerhalb von Gänsefüßen.
                      * POKEn der Farbcodes 0 bis 7 (beim C 64 0 bis 15) direkt in die Speicherzelle.
 
-                     Innerhalb eines Programms Ist das POKEn in Zelle 646 wohl die eleganteste 
+                     Innerhalb eines Programms ist das POKEn in Zelle 646 wohl die eleganteste 
                      Methode (Tabelle 10).
 
                      Als Beispiel möge dieses kleine Programm dienen:
@@ -3235,7 +3235,7 @@ $0288                Beginn des Bildschirmspeichers
 $0289                Maximale Länge des Tastaturpuffers
 
                      Der Tastaturpuffer belegt, wie schon besprochen, die Speicherzellen 631 bis 
-                     640. Er kann darin maximal 10 Zeichen Zwischenspeichern.
+                     640. Er kann darin maximal 10 Zeichen zwischenspeichern.
 
                      Der Inhalt der Speicherzelle 649 legt fest, wieviele Zellen des Tastaturpuffers 
                      verwendet werden sollen, eine Zahl also, die normalerweise zwischen 0 und 10 
@@ -3344,7 +3344,7 @@ $028D                Tastencode der SHIFT-, CTRL- und Commodore-Taste
                      Der Grund dafür liegt in der Bedeutung der drei Tasten. Sie können ja 
                      bekanntlich verschiedene Zeichensätze einschalten:
 
-                     * SHIFT schaltet das Zeichen vorne rechts auf einerTaste ein
+                     * SHIFT schaltet das Zeichen vorne rechts auf einer Taste ein
                      * C= schaltet das Zeichen vorne links auf einer Taste ein
                      * CTRL schaltet die Farben vorn auf den Zahlentasten ein 
                      * SHIFT + C= schaltet von dem normalen Zeichensatz auf die Groß-/
@@ -3386,7 +3386,7 @@ $028E                Tastencode der zuletzt gedrückten SHIFT-, CTRL-oder C=-Tas
 $028F-$0290          Vektor auf die Routine der Tastencode-Tabellen
 
                      Das Betriebssystem hat eine Routine ab Adresse 60232 (60380 beim VC 20), auf 
-                     die der Vektor in 655 und 656 zeigt. Sie liest den Codewert derSHIFT-, CTRL- 
+                     die der Vektor in 655 und 656 zeigt. Sie liest den Codewert der SHIFT-, CTRL- 
                      und C=-Taste in der Speicherzelle 653 aus und verändert entsprechend den Vektor 
                      der Zellen 245 und 246, so daß er auf die richtige Codetabelle zeigt.
                      Es gibt Anwenderprogramme, die diesen Vektor so verbiegen, daß die Decodierung 
@@ -3440,7 +3440,7 @@ $0293                RS232-Steuerregister
 
                      Jeder OPEN-Befehl, mit dem bekanntlich eine Datei (File) eröffnet wird, kann 
                      neben File-Nummer und Geräte-Nummer auch einen File-Namen haben. Der File-Namen 
-                     einer RS232-Schnittstelle hat maximal nur vierZeichen. Das erste Zeichen wird 
+                     einer RS232-Schnittstelle hat maximal nur vier Zeichen. Das erste Zeichen wird 
                      in diese Speicherzelle 659 gebracht und steuert dort 
                      Übertragungsgeschwindigkeit, die Wortlänge und die Anzahl der Stopp-Bits. Die 
                      nähere Bedeutung dieser Fachwörter können Sie dem Texteinschub Nr. 29 »Die 
@@ -3458,7 +3458,7 @@ $0294                RS232-Befehlsregister
                      (3-/X-Leitung), den Duplex-Modus (Halb-/Voll-Duplex) und die Parity-Prüfung 
                      (keine, gerade, ungerade). Die nähere Bedeutung dieser Fachwörter können Sie 
                      dem Texteinschub Nr. 11 »Die Elemente der RS232-Schnittstelle« entnehmen. 
-                     Tabelle 12 zeigt die Bedeutungjedes einzelnen Bits dieser Speicherzelle.
+                     Tabelle 12 zeigt die Bedeutung jedes einzelnen Bits dieser Speicherzelle.
 
                      Wenn Sie sich für die praktische Anwendung dieser Bit-Werte innerhalb eines 
                      OPEN-Befehls interessieren, dann verweise ich an dieser Stelle auf den 
@@ -3466,7 +3466,7 @@ $0294                RS232-Befehlsregister
 
 $0295-$0296          RS232 frei wählbare Übertragungsgeschwindigkeit
 
-                     Es war ursprünglich vorgesehen, durch entsprechendeWahl des dritten und vierten 
+                     Es war ursprünglich vorgesehen, durch entsprechende Wahl des dritten und vierten 
                      Zeichens im File-Namen beliebige Übertragungsgeschwindigkeiten einzustellen. 
                      Die jeweiligen Werte sollten die Speicherzellen 661 und 662 enthalten. Diese 
                      Möglichkeit wurde aber nicht eingebaut. Der Grund dafür dürfte wohl der sein, 
@@ -3564,7 +3564,7 @@ $02A1                bei C 64: Flagge für RS232-Interrupt bei VC 20: frei verf�
 
                          100 IF (PEEK(673) AND 1) THEN 100
 
-                     die das Programm so lange aufhält, bis die Übertragung abgeschlossen und Bit O 
+                     die das Programm so lange aufhält, bis die Übertragung abgeschlossen und Bit 0 
                      der Flagge gelöscht ist.
 
                      Die folgenden 4 Speicherzellen, nämlich 674 bis 678, werden nur vom C 64 
@@ -3745,7 +3745,7 @@ $0308-$0309          Vektor auf die Basic-Routine, die den nächsten Befehl lies
 
                      Dieser Vektor zeigt auf die Adresse 42980 ($A7E4), beim VC 20 auf 51172 
                      ($C7E4). Diese Routine prüft das nächste Token, ob es gültig ist. Wenn der 
-                     ASCII-Wert des Token kleiner als 128 ist, wird er als Zeichen einerVariablen 
+                     ASCII-Wert des Token kleiner als 128 ist, wird er als Zeichen einer Variablen 
                      angesehen, und das System springt auf die LET-Routine. Das erklärt, warum zur 
                      Definition einer Variablen der LET-Befehl auch weggelassen werden kann.
 
@@ -3933,15 +3933,15 @@ $0318-$0319          Vektor auf die NMI-Routine des Betriebssystems.
                      Abschalt-Flagge (Interrupt Disable Flag) jede Unterbrechung durch den IRQ-
                      Interrupt unterbunden. Dann wird geprüft, wer den NMI-Interrupt ausgelöst hat, 
                      und zwar in der Reihenfolge: RS232-Schnittstelle, RESTORE-Taste; eingestecktes 
-                     Modul und schließlich die STOP-Taste. Die letztere dient zum Sichem der 
+                     Modul und schließlich die STOP-Taste. Die letztere dient zum Sichern der 
                      RESTORE-Taste. Nur wenn beide gemeinsam gedrückt werden, kommt die NMI-
                      Unterbrechung durch die RESTORE-Taste zur Auswirkung.
 
                      Da die RESTORE-Taste fast als erste abgefragt wird, kann sie und ihre 
                      Kombination mit der STOP-Taste durch Verbiegen des Vektors in Speicherzelle 792 
-                     bis 793 abgeschaltet werden. Beim C 64 geht das mit POKE 792,193 - Wieder 
+                     bis 793 abgeschaltet werden. Beim C 64 geht das mit POKE 792,193. Wieder 
                      eingeschaltet wird mit POKE 792,71. Beim VC 20 geht das mit POKE 792,91 
-                     beziehungsweise POKE 792,173 - Natürlich können Spezialisten durch Verbiegen 
+                     beziehungsweise POKE 792,173. Natürlich können Spezialisten durch Verbiegen 
                      des Vektors auf andere Adressen ihre eigenen NMI-Routinen bauen.
 
 $031A-$031B          Vektor auf die OPEN-Routine des Betriebssystems
@@ -3957,7 +3957,7 @@ $031A-$031B          Vektor auf die OPEN-Routine des Betriebssystems
                      sequentiellen Datei beziehungsweise schreibt einen Tape Header auf das Band.
 
                      Bei Anwahl der RS232-Schnittstelle (Geräte-Nummer 2) aktiviert die Routine 
-                     einige Leitungen und reserviert je einen Ein- und Ausgabe-Pufferspeicheram 
+                     einige Leitungen und reserviert je einen Ein- und Ausgabe-Pufferspeicher am 
                      oberen Ende des Basic-Programmspeichers.
 
 $031C-$031D          Vektor auf die CLOSE-Routine des Betriebssystems
@@ -3970,7 +3970,7 @@ $031C-$031D          Vektor auf die CLOSE-Routine des Betriebssystems
 
 $031E-$031F          Vektor auf die CHKIN-Routine des Betriebssystems
 
-                     Diese Routine beginnt ab Adresse 61966 ($F20E) - beim VC 20 ab 62161 ($F2C7). 
+                     Diese Routine beginnt ab Adresse 61966 ($F20E) - beim VC 20 ab 62151 ($F2C7). 
                      Sie eröffnet einen Datenkanal zur Übernahme von Daten von dem Gerät, das durch 
                      den OPEN-Befehl angegeben worden ist.
 
@@ -3983,7 +3983,7 @@ $0320-$0321          Vektor auf die CKOUT-Routine des Betriebssystems
 $0322-$0323          Vektor auf die CLRCHN-Routine des Betriebssystems
 
                      Der Name dieser Routine ist die Abkürzung für »clear channel«. Diese Routine, 
-                     die ab Adresse 62259 ($F333) - beim VC 20 ab 62461 ($F3F3) - beginnt, setzt 
+                     die ab Adresse 62259 ($F333) - beim VC 20 ab 62451 ($F3F3) - beginnt, setzt 
                      alle Kanäle in den Einschaltzustand zurück. Das heißt, das Eingabegerät ist die 
                      Tastatur, das Ausgabegerät ist der Bildschirm.
 
@@ -4017,7 +4017,7 @@ $0328-$0329          Vektor auf die STOP-Routine des Betriebssystems
 
 $032A-$032B          Vektor auf die GETIN-Routine des Betriebssystems
 
-                     Diese Routine ist fast identisch mit der CHRiN-Routine (siehe Speicherzellen 
+                     Diese Routine ist fast identisch mit der CHRIN-Routine (siehe Speicherzellen 
                      804 bis 805). Sie holt genauso Zeichen von angewählten Geräten in die 
                      Eingabepuffer. Der einzige und damit wichtigste Unterschied liegt in der 
                      Behandlung der Tastatur-Eingabe. Im Gegensatz zu CHRIN holt sie ein Byte aus 
@@ -4047,7 +4047,7 @@ $0330-$0331          Vektor auf die LOAD-Routine des Betriebssystems
 $0332-$0333          Vektor auf die SAVE-Routine des Betriebssystems
 
                      Diese Routine ist das Gegenstück zur LOAD-Routine. Sie beginnt ab Adresse 62941 
-                     ($F5DD) - beim VC 20 ab 63103 ($F685).
+                     ($F5DD) - beim VC 20 ab 63109 ($F685).
 
 $0334-$033B          Freier Speicherbereich
 
