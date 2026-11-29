@@ -9,7 +9,7 @@ filenames = [
 #	'c64io_prg.txt',
 ]
 names = [
-	'Mapping the Commodore 64',
+	'Sheldon Leemon',
 	'Programmer\'s Reference Guide',
 ]
 links = [
@@ -17,8 +17,8 @@ links = [
 	'https://github.com/Project-64/reloaded/blob/master/c64/c64prg/C64PRG11.TXT',
 ]
 descriptions = [
-	'Reference from <i>Mapping the Commodore 64</i> by Sheldon Leemon, ISBN 0-942386-23-X.',
-	'Reference from <i>Commodore 64 Programmer\'s Reference Guide</i>.',
+	'<i>Mapping the Commodore 64</i> by Sheldon Leemon, ISBN 0-942386-23-X.',
+	'<i>Commodore 64 Programmer\'s Reference Guide</i>.',
 ]
 
 

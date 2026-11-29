@@ -16,9 +16,9 @@ filenames = [
 names = [
 	"Commodore Source",
 	"Dr. Rupprecht [German]",
-	"Spitzner [German]",
+	"C. Q. Spitzner [German]",
 	"Gerrard & Bergin",
-	"Erdős [Hungarian]",
+	"Iván Erdős [Hungarian]",
 ]
 links = [
 	"https://github.com/mist64/cbmsrc",
@@ -29,10 +29,10 @@ links = [
 ]
 descriptions = [
 	"The original BASIC 3.5 and KERNAL source by Commodore (original comments)",
-	"<i>COMMODORE plus/4 ROM-LISTING</i> by Dr. Rupprecht (Commodore Sachbuchreihe Band 6, 1984), German",
-	"<i>C16, C116 und Plus/4 ROM-Listing</i> by C. Q. Spitzner (Markt &amp; Technik, 1987), German; based on Rupprecht's listing",
+	"<i>COMMODORE plus/4 ROM-LISTING</i> by Dr. Rupprecht (Commodore Sachbuchreihe Band 6, 1984)",
+	"<i>C16, C116 und Plus/4 ROM-Listing</i> by C. Q. Spitzner (Markt &amp; Technik, 1987); based on Rupprecht's listing",
 	"<i>The Complete Commodore 16 ROM Disassembly</i> by Peter Gerrard and Kevin Bergin (Duckworth, 1985)",
-	"<i>Commodore ROM lista Plus 4, C-16, C-116</i> by Erdős Iván (LSI, Budapest, 1986), Hungarian; an adaptation of Rupprecht's listing",
+	"<i>Commodore ROM lista Plus 4, C-16, C-116</i> by Erdős Iván (LSI, Budapest, 1986); an adaptation of Rupprecht's listing",
 ]
 
 generate(filenames, names, links, descriptions,

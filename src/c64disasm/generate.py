@@ -12,7 +12,7 @@ filenames = [
 ]
 names = [
 	"Microsoft/Commodore Source",
-	"Data Becker [German]",
+	"Baloui et al. [German]",
 	"Lee Davison",
 	"Bob Sander-Cederlof [BASIC only]",
 	"Magnus Nyman [KERNAL only]",
@@ -28,11 +28,11 @@ links = [
 ]
 descriptions = [
 	"The original M6502 BASIC source by Microsoft (KIM-1 version, lots of comments by the original authors)<br>and the original C64 KERNAL source by Commodore (lots of comments by the original authors)",
-	"German-language comments from <i>Das neue Commodore-64-intern-Buch</i> by Data Becker, ISBN 3890113079. Some minor corrections have been made.",
-	"Comments from <i>The almost completely commented C64 ROM disassembly V1.01</i> by Lee Davison. Some minor corrections have been made.",
-	"Comments adapted from <i>S-C DocuMentor for Applesoft</i> by Bob Sander-Cederlof, for the version of Microsoft BASIC that shipped with the Apple II.",
-	"Comments from <i>JIFFYDOS version 6.01/version 6.02</i> by Magnus Nyman (Harlekin/FairLight).",
-	"Comments from the <i>Commodore 64 BASIC/KERNAL ROM Disassembly Version 1.0 (June 1994)</i> by Marko M&auml;kel&auml;."
+	"<i>Das neue Commodore-64-intern-Buch</i> by Baloui, Br&uuml;ckmann, Englisch, Felt, Gelfand, Gerits and Krsnik (Data Becker, 1990), ISBN 3890113079. Some minor corrections have been made.",
+	"<i>The almost completely commented C64 ROM disassembly V1.01</i> by Lee Davison. Some minor corrections have been made.",
+	"<i>S-C DocuMentor for Applesoft</i> by Bob Sander-Cederlof, on the version of Microsoft BASIC that shipped with the Apple II; adapted.",
+	"<i>JIFFYDOS version 6.01/version 6.02</i> by Magnus Nyman (Harlekin/FairLight).",
+	"<i>Commodore 64 BASIC/KERNAL ROM Disassembly Version 1.0 (June 1994)</i> by Marko M&auml;kel&auml;."
 ]
 
 def cross_reference(string, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below=0x0400, mem_extra=()):

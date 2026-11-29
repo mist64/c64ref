@@ -22,16 +22,16 @@ filenames = [
 
 names = [
 	'Programmer\'s Reference Guide',
-	'Tool Kit',
-	'Machine Language Routines',
-	'Mapping the Commodore 64',
-	'Commodore 128 intern [German]',
+	'Dan Heeb',
+	'Heimarck &amp; Parrish',
+	'Sheldon Leemon',
+	'Schieb, Thrun &amp; Wrobel [German]',
 	'Lee Davison',
-	'Cracking The Kernal',
+	'Peter Marcotty',
 	'Craig Taylor',
 	'Joe Forster/STA',
 	'Frank Kontros',
-	'64 intern [German]',
+	'Baloui et al. [German]',
 ]
 
 links = [
@@ -217,13 +217,13 @@ OWN_SOURCES = {
 			'<i>Programmer\'s Reference Guide for the Commodore Plus/4</i> by Cyndie Merten and Sarah Meyer (Scott, Foresman, 1986), \"Operating System Subroutine Descriptions\".'),
 		('kernal_plus4_rupprecht.txt', 'Dr. Rupprecht [German]',
 			'https://github.com/mist64/c64ref/blob/main/src/kernal/kernal_plus4_rupprecht.txt',
-			'German-language comments on the jump tables from <i>COMMODORE plus/4 ROM-LISTING</i> (Commodore Sachbuchreihe Band 6, Commodore B&uuml;romaschinen GmbH, 1984) by Dr. Rupprecht (SM Software AG).'),
+			'<i>COMMODORE plus/4 ROM-LISTING</i> by Dr. Rupprecht (SM Software AG; Commodore Sachbuchreihe Band 6, Commodore B&uuml;romaschinen GmbH, 1984): the comments on the jump tables.'),
 	],
 	'c128': [
 		('kernal_c128_src.txt', 'Commodore Source',
 			'https://github.com/mist64/cbmsrc',
 			'The jump table in the original C128 KERNAL source (318020-06) by Commodore, with the comments at the routines only the C128 has.'),
-		('kernal_128intern.txt', 'Commodore 128 intern [German]',
+		('kernal_128intern.txt', 'Schieb, Thrun &amp; Wrobel [German]',
 			'https://www.retrozone.ch/docs/c128/Commodore128Intern.pdf',
 			'<i>Commodore 128 intern</i> by J&ouml;rg Schieb, Frank Thrun and Heinz Wrobel, ISBN 3-89011-098-3'),
 	],
