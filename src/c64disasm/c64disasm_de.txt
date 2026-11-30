@@ -5941,8 +5941,7 @@
                                 HIGH schreiben
 .,EB76 4C E0 EA JMP $EAE0       zurück zur Dekodierung
 
-                                *** Zeiger auf Tastatur-
-                                *** Dekodiertabellen
+                                *** Zeiger auf Tastatur-Dekodiertabellen
 .:EB79 81 EB C2 EB 03 EC 78 EC
 
                                 *** Tastatur-Dekodiertabelle 1
@@ -7725,8 +7724,7 @@
 .,F7D4 C0 02    CPY #$02        Adresse kleiner $200 ?
 .,F7D6 60       RTS             Rücksprung
 
-                                *** Bandpufferendadresse = Puf-
-                                *** ferstartadresse + $C0 (192)
+                                *** Bandpufferendadresse = Pufferstartadresse + $C0 (192)
 .,F7D7 20 D0 F7 JSR $F7D0       BandpufferaAdresse holen
 .,F7DA 8A       TXA             Pufferanfang LOW in Akku
 .,F7DB 85 C1    STA $C1         und speichern
@@ -8658,8 +8656,7 @@
 .,FE16 68       PLA             und Statuswert zurückholen
 .,FE17 60       RTS             Rücksprung
 
-                                *** Flag für Betriebssystem-
-                                *** meldungen setzen
+                                *** Flag für Betriebssystemmeldungen setzen
 .,FE18 85 9D    STA $9D         Ausgabeflag (Direktmodus)
 .,FE1A A5 90    LDA $90         Statusflag holen
 
