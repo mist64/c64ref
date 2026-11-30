@@ -1,0 +1,14 @@
+- Fully Commented Commodore Plus/4 BASIC & KERNAL ROM Disassembly (Hungarian, Tóth)
+-
+- The comments have been taken from
+-    Tóth Viktor: A Commodore 16-os belső felépítése.
+-    Novotrade, Budapest, 1986. ISBN 963-02-4457-8.
+-    Scan: retroujsag.com, a_commodore-16-os_belso_felepitese(1986).pdf
+-
+- The bytes and the disassembly are the ROM's (BASIC 318006-01, KERNAL
+- 318004-05); the comments are the book's. Where the book's code differs
+- from this ROM, its lines are kept as comment lines marked "(alt)".
+-
+- OCRed and formatted by Claude (Anthropic)
+-
+------------------------------------------------------------

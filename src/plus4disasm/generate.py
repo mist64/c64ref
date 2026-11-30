@@ -12,6 +12,7 @@ filenames = [
 	"plus4disasm_spitzner.txt",
 	"plus4disasm_gerrard.txt",
 	"plus4disasm_erdos.txt",
+	"plus4disasm_toth.txt",
 ]
 names = [
 	"Commodore Source",
@@ -19,6 +20,7 @@ names = [
 	"C. Q. Spitzner [German]",
 	"Gerrard & Bergin",
 	"Iván Erdős [Hungarian]",
+	"Viktor Tóth [Hungarian]",
 ]
 links = [
 	"https://github.com/mist64/cbmsrc",
@@ -26,6 +28,7 @@ links = [
 	"https://archive.org/details/c16_c116_und_plus4_rom-listing",
 	"https://plus4world.powweb.com/pubs/the_complete_commodore_16_rom_disassembly/",
 	"https://archive.org/details/commodore_rom_lista_c-16_plus4_c-1161986",
+	"https://plus4world.com/publications/A_Commodore_16-os_Belso_Felepitese",
 ]
 descriptions = [
 	"The original BASIC 3.5 and KERNAL source by Commodore (original comments)",
@@ -33,6 +36,7 @@ descriptions = [
 	"<i>C16, C116 und Plus/4 ROM-Listing</i> by C. Q. Spitzner (Markt &amp; Technik, 1987); based on Rupprecht's listing",
 	"<i>The Complete Commodore 16 ROM Disassembly</i> by Peter Gerrard and Kevin Bergin (Duckworth, 1985)",
 	"<i>Commodore ROM lista Plus 4, C-16, C-116</i> by Erdős Iván (LSI, Budapest, 1986); an adaptation of Rupprecht's listing",
+	"<i>A Commodore 16-os belső felépítése</i> by Tóth Viktor (Novotrade, Budapest, 1986)",
 ]
 
 generate(filenames, names, links, descriptions,
