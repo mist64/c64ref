@@ -1,0 +1,13 @@
+- Commodore 64 BASIC & KERNAL ROM Disassembly (German, Florian Müller)
+-
+- The comments have been taken from
+-    Florian Müller: C 64 für Insider.
+-    Markt & Technik, Haar bei München, 1988.
+-
+- The bytes and the disassembly are the ROM's (901226-01, 901227-03);
+- the comments are the book's. Where the book's code differs from this
+- ROM, its lines are kept as comment lines marked "(alt)".
+-
+- OCRed and formatted by Claude (Anthropic)
+-
+------------------------------------------------------------
