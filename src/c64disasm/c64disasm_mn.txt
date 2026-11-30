@@ -564,7 +564,7 @@
                                 separated by a zero byte.
 .:E45F 00 20 42 41 53 49 43 20  basic bytes free
 .:E467 42 59 54 45 53 20 46 52
-.:E46F 45 45 0D 00 93 0D 20 20
+.:E46F 45 45 0D 00
 .:E473 93 0D 20 20 20 20 2A 2A  (clr) **** commodore 64 basic v2 ****
 .:E47B 2A 2A 20 43 4F 4D 4D 4F  (cr) (cr) 64k ram system
 .:E483 44 4F 52 45 20 36 34 20
@@ -591,7 +591,7 @@
 .:E4B7 AA AA AA AA AA AA AA AA
 .:E4BF AA AA AA AA AA AA AA AA
 .:E4C7 AA AA AA AA AA AA AA AA
-.:E4CF AA AA AA AA AA
+.:E4CF AA AA AA AA
 
                                 *** RS232 PATCH
                                 This patch has been added to the RS232 input routine in

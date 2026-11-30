@@ -192,7 +192,7 @@
 .:A197 4D 49 44 A4              mid$
 
                                 *** other commands
-.:A198 49 44 A4 47 CF           
+.:A19B 47 CF           
 .:A19D 00                       
 
                                 *** table of error messages
@@ -249,8 +249,8 @@
 .:A2E4 46 49 4C 45 20 44 41 54  file data
 .:A2EC C1
 .:A2ED 46 4F 52 4D 55 4C 41 20  formula too complex
-.:A2D5 54 4F 4F 20 43 4F 4D 50
-.:A2DD 4C 45 D8
+.:A2F5 54 4F 4F 20 43 4F 4D 50
+.:A2FD 4C 45 D8
 .:A300 43 41 4E 27 54 20 43 4F  can't continue
 .:A308 4E 54 49 4E 55 C5
 .:A30E 55 4E 44 45 46 27 44 20  undef'd function
@@ -295,7 +295,7 @@
 .:A369 20 20 45 52 52 4F 52 00  error
 .:A371 20 49 4E 20 00           in
 .:A376 0D 0A 52 45 41 44 59 2E  ready.
-.:A37D 0D 0A 00
+.:A37E 0D 0A 00
 .:A381 0D 0A 42 52 45 41 4B 00  break
 .:A389 A0
 
@@ -4915,7 +4915,7 @@
                                 *** startup messages
 .:E45F 00 20 42 41 53 49 43 20  basic bytes free
 .:E467 42 59 54 45 53 20 46 52  
-.:E46F 45 45 0D 00 93 0D 20 20  
+.:E46F 45 45 0D 00  
 .:E473 93 0D 20 20 20 20 2A 2A  (clr) **** commodore 64 basic v2 ****
 .:E47B 2A 2A 20 43 4F 4D 4D 4F  (cr) (cr) 64k ram system
 .:E483 44 4F 52 45 20 36 34 20  
@@ -4939,7 +4939,7 @@
 .:E4B7 AA AA AA AA AA AA AA AA  
 .:E4BF AA AA AA AA AA AA AA AA  
 .:E4C7 AA AA AA AA AA AA AA AA  
-.:E4CF AA AA AA AA AA           
+.:E4CF AA AA AA AA           
 .,E4D3 85 A9    STA $A9         
 .,E4D5 A9 01    LDA #$01        
 .,E4D7 85 AB    STA $AB         
