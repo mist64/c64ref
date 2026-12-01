@@ -252,7 +252,7 @@ def generate(filenames, names, links, descriptions, asm_donor_index, rom_ranges,
 
 			comment = cross_reference(comment, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra)
 
-			if comment.startswith('***'):
+			if comment.startswith('***') and not line.startswith('.'):   # on a code row, asterisks are text
 				comment = '<h3>' + comment[3:] + '</h3>'
 			elif comment.startswith('SUBTTL'):
 				comment = '<h3>' + comment[6:] + '</h3>'
