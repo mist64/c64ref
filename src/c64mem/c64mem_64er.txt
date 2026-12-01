@@ -136,14 +136,31 @@ $0001                Datenregister für Ein-/Ausgabe-Port des 6510-Mikroprozesso
 
                      Bit 3, 4 und 5 regeln, wie schon gesagt, den Betrieb des Kassettenrecorders.
 
-                     Zu Bit 3 ist oben schon das Notwendige gesagt.
+                     Zu Bit 3 ist oben schon alles Notwendige gesagt.
 
                      Bit 4 ist im Normalzustand auf 1, »normal« heißt hier, solange keine der Motor-
                      Tasten der Datasette (PLAY, REWIND, FAST FORWARD) gedrückt ist. Zur Probe:
 
                          10 X=PEEK(1)
+                         20 PRINT X
+                         40 GOTO 10
 
-                     funktioniert das alles nur, wenn - wie im »Normalfall« - das Bit 4 des 
+                     Die schon erwähnte »Normalzahl« 55 (dual = 110111) läuft als Zahlenband solange,
+                     bis eine der besagten Tasten gedrückt wird. Dann läuft eine 7 (dual = 000111).
+                     Warum auch Bit 5 zu 0 wird, kommt später zur Sprache.
+
+                     Mit einer kleinen Erweiterung der drei Zeilen können Sie in einem Programm den
+                     Status der Motor-Tasten abfragen. Ergänzen Sie:
+
+                         30 IF X=7 THEN 50
+                         50 PRINT »TASTE GEDRUECKT«
+
+                     Um nur Bit 5 abzufragen, schreiben wir besser:
+
+                         30 IF (X AND 16)=0 THEN 50
+
+                     Diese Abfrage kann allerdings nicht unterscheiden, welche der drei Tasten der 
+                     Datasette gedrückt worden ist. Außerdem funktioniert das alles nur, wenn - wie im »Normalfall« - das Bit 4 des 
                      Datenrichtungsregisters (Speicherzelle 0) auf 0 (Eingang) steht.
 
                      Bit 5 schaltet den Motor der Datasette ein und aus. Es bietet sich an, damit 
@@ -1176,7 +1193,7 @@ $003F-$0040          Zeilennummer eines gerade laufenden DATA-Befehls
                      gelesen werden, wird dieser Fall erkannt und mit einem F versehen die Nummer 
                      der DATA-Zeile ausgedruckt, in der das Komma fehlt.
 
-                         10 FOR X=1 TO 10:READ A:PRINTA
+                         10 FOR X=1 TO 10:READ A:PRINT A
                          20 IF A>255 THEN PRINT "F" PEEK(63) + 256*PEEK(64)
                          30 NEXT X 
                          40 DATA 10,20,30 
@@ -1735,7 +1752,19 @@ $0098                Anzahl der offenen Files
                      akzeptiert.
 
                      Nach RUN sehen wir links untereinander den Inhalt von 152, also die Anzahl der 
-                     eröffneten Dateien. Rechts steht jeweils die Nummer der eröffne-
+                     eröffneten Dateien. Rechts steht jeweils die Nummer der eröffneten Datei.
+
+                     Nach der 10. Datei bricht das Programm ab und druckt uns die Fehlermeldung TOO
+                     MANY FILES aus.
+
+                     Das heißt es sind gleichzeitig nur 10 Dateien betreibbar. Wenn wir oben in Zeile
+                     10 die Zahl 22 durch 19 ersetzen, läuft das Programm fehlerfrei.
+
+                     Eine Datei, die unter einer bestimmten Nummer eröffnet ist, kann nicht noch
+                     einmal eröffnet werden. Fügen Sie bitte dem Programm noch die folgende
+                     Rücksprungzeile hinzu:
+
+                         50 GOTO 10
 
                      In der 10. Zeile sehen wir jetzt die 10 als Inhalt von 152 und als neue 
                      Dateinummer (Schleifenvariable K) wieder die 10. Das Programm bleibt aber 
@@ -1776,7 +1805,7 @@ $0098                Anzahl der offenen Files
                      wieder auf dem Drucker gelistet und nicht auf dem Bildschirm. Die 
                      vorgeschriebene Schließmethode mit
 
-                         PRINT #1:CLOSE1
+                         PRINT #1:CLOSE 1
 
                      geht jetzt aber auch nicht mehr, denn das Betriebssystem ist ja im Glauben, daß 
                      keine Datei eröffnet ist - schöner Schlamassel!
@@ -2742,7 +2771,7 @@ $00D3                Position des Cursors innerhalb einer logischen Zeile
                      positionieren. Das können wir auch. Um den Cursor auf Platz 5 in der 
                      Bildschirmzeile 18 zu bringen, geben wir folgende Programmzeile ein:
 
-                         10 POKE 214,17: PRINT: POKE 211,5:PRINT"C64"
+                         10 POKE 214,17:PRINT:POKE 211,5:PRINT"C 64"
 
                      Aus innerbetrieblichen Gründen muß der Wert, den wir als Zeile erzielen wollen, 
                      um 1 verringert in die Zelle 214 gePOKEt werden. Mit der Zahl 17 wird also der 
@@ -3126,7 +3155,7 @@ $0277-$0280          Tastaturpuffer
 $0281-$0282          Zeiger auf den Anfang des Programmspeichers
 
                      Wenn der Computer eingeschaltet wird oder wenn mit einer Reset-Taste 
-                     beziehungsweise mit SYS 58260 (VC 20: SYS 58232) ein Kaltstart ausgelöst wird, 
+                     beziehungsweise mit SYS58260 (VC 20: SYS 58232) ein Kaltstart ausgelöst wird, 
                      setzt das Betriebssystem diesen Zeiger auf die Adresse des ersten freien RAM-
                      Speicherplatzes.
 
@@ -3766,7 +3795,7 @@ $030A-$030B          Vektor auf die Basic-Routine, die einen numerischen Ausdruc
 
                      Ist der Ausdruck die Zahl »pi«, wird der Zahlenwert für »pi« in den Gleitkomma-Akkumulator gebracht.
 
-$030C-$030F          Speicher für Register
+$030C-$030F          Speicher für die Register des Mikroprozessors
 
                      Der SYS-Befehl holt aus den nächsten vier Speicherzellen alle notwendigen 
                      Parameter, die für ein mit SYS zu startendes Maschinenprogramm notwendig sind. 
