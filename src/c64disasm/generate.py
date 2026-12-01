@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import html, re, os
+import bisect, html, re, os
 
 filenames = [
 	"c64disasm_ms.txt;c64disasm_cbm.txt",
@@ -39,7 +39,9 @@ descriptions = [
 	"<i>Commodore 64 BASIC/KERNAL ROM Disassembly Version 1.0 (June 1994)</i> by Marko M&auml;kel&auml;."
 ]
 
-def cross_reference(string, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below=0x0400, mem_extra=()):
+def cross_reference(string, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below=0x0400, mem_extra=(), rows=None):
+	# rows: the sorted row addresses; an address inside an instruction or a data
+	# row links to that row
 	# one pass over the text, so that "$FF" cannot also hit the start of "$FF48"
 	def link(m):
 		hex_number = m.group(0)
@@ -48,6 +50,10 @@ def cross_reference(string, symbols, rom_ranges, mem_path, uppercase_anchors, me
 			return "<a href=\"" + mem_path + "#" + '{:04X}'.format(dec_number) + "\">" + hex_number + "</a>"
 		if any(start <= dec_number <= end for start, end in rom_ranges):
 			anchor = '{:04X}'.format(dec_number) if uppercase_anchors else hex_number[1:]
+			if rows:
+				k = bisect.bisect_right(rows, dec_number) - 1
+				if k >= 0 and rows[k] != dec_number:
+					anchor = '{:04X}'.format(rows[k])   # the row ids are uppercase
 			return "<a href=\"#" + anchor + "\">" + hex_number + "</a>"
 		return hex_number
 	string = re.sub(r'(?<!#)\$[0-9A-Fa-f][0-9A-Fa-f]+', link, string)
@@ -84,7 +90,7 @@ def read_symbols(filename):
 #     so that preformatted lines (source code) do not run into the next
 #     column; the rare longer line wraps inside the column
 def generate(filenames, names, links, descriptions, asm_donor_index, rom_ranges,
-		mem_path, symbols, storage_prefix, title, skip_preamble=True, uppercase_anchors=False,
+		mem_path, symbols, storage_prefix, title, skip_preamble=True, uppercase_anchors=True,
 		mem_below=0x0400, fit_columns=False, mem_extra=(), hidden=()):
 
 	data = []
@@ -129,6 +135,7 @@ def generate(filenames, names, links, descriptions, asm_donor_index, rom_ranges,
 
 	asmaddress = 0
 	asmlinenumber = 0
+	rows = sorted({int(l[2:6], 16) for l in data[asm_donor_index] if l.startswith('.')})   # the row anchors
 
 	for i in range(0, files):
 		while skip_preamble:
@@ -250,7 +257,7 @@ def generate(filenames, names, links, descriptions, asm_donor_index, rom_ranges,
 			comment = line[32:]
 			comment = html.escape(comment)
 
-			comment = cross_reference(comment, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra)
+			comment = cross_reference(comment, symbols, rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra, rows)
 
 			if comment.startswith('***') and not line.startswith('.'):   # on a code row, asterisks are text
 				comment = '<h3>' + comment[3:] + '</h3>'
@@ -311,7 +318,7 @@ def generate(filenames, names, links, descriptions, asm_donor_index, rom_ranges,
 			asmaddress = int(hexaddress, 16)
 			has_address = True
 
-		asm = cross_reference(asm, [], rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra)
+		asm = cross_reference(asm, [], rom_ranges, mem_path, uppercase_anchors, mem_below, mem_extra, rows)
 
 		# the lines in front of the address line (preamble, headings, block
 		# comments) get a row of their own, so that the instruction is level
