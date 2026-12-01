@@ -5,37 +5,37 @@ import html, re, os
 filenames = [
 	"c64disasm_ms.txt;c64disasm_cbm.txt",
 	"c64disasm_insider.txt",
-	"c64disasm_de.txt",
 	"c64disasm_en.txt",
-	"c64disasm_sc.txt",
+	"c64disasm_de.txt",
 	"c64disasm_mn.txt",
+	"c64disasm_sc.txt",
 	"c64disasm_mm.txt"
 ]
 names = [
 	"Microsoft/Commodore Source",
 	"Florian M&uuml;ller [German]",
-	"Baloui et al. [German]",
 	"Lee Davison",
-	"Bob Sander-Cederlof [BASIC only]",
+	"Baloui et al. [German]",
 	"Magnus Nyman [KERNAL only]",
+	"Bob Sander-Cederlof [BASIC only]",
 	"Marko M&auml;kel&auml;"
 ]
 links = [
 	"https://github.com/mist64/cbmsrc",
 	"https://archive.org/details/c-64-fur-insider",
-	"https://www.pagetable.com/?p=1015",
 	"https://github.com/Project-64/reloaded/blob/master/c64/firmware/C64LD11.S",
-	"https://www.pagetable.com/?p=728",
+	"https://www.pagetable.com/?p=1015",
 	"https://www.telecomm.at/documents/Jiffydos_Romlisting.doc",
+	"https://www.pagetable.com/?p=728",
 	"https://github.com/Project-64/reloaded/blob/master/c64/C64DIS11.TXT"
 ]
 descriptions = [
 	"The original M6502 BASIC source by Microsoft (KIM-1 version, lots of comments by the original authors)<br>and the original C64 KERNAL source by Commodore (lots of comments by the original authors)",
 	"<i>C 64 f&uuml;r Insider</i> by Florian M&uuml;ller (Markt &amp; Technik, 1988)",
-	"<i>Das neue Commodore-64-intern-Buch</i> by Baloui, Br&uuml;ckmann, Englisch, Felt, Gelfand, Gerits and Krsnik (Data Becker, 1990), ISBN 3890113079. Some minor corrections have been made.",
 	"<i>The almost completely commented C64 ROM disassembly V1.01</i> by Lee Davison. Some minor corrections have been made.",
-	"<i>S-C DocuMentor for Applesoft</i> by Bob Sander-Cederlof, on the version of Microsoft BASIC that shipped with the Apple II; adapted.",
+	"<i>Das neue Commodore-64-intern-Buch</i> by Baloui, Br&uuml;ckmann, Englisch, Felt, Gelfand, Gerits and Krsnik (Data Becker, 1990), ISBN 3890113079. Some minor corrections have been made.",
 	"<i>JIFFYDOS version 6.01/version 6.02</i> by Magnus Nyman (Harlekin/FairLight).",
+	"<i>S-C DocuMentor for Applesoft</i> by Bob Sander-Cederlof, on the version of Microsoft BASIC that shipped with the Apple II; adapted.",
 	"<i>Commodore 64 BASIC/KERNAL ROM Disassembly Version 1.0 (June 1994)</i> by Marko M&auml;kel&auml;."
 ]
 
