@@ -124,6 +124,35 @@ for css_name, width, offset in [
 	print('')
 	widths += width
 
+# a column of short entries (labels, one-line headings) is narrower than the
+# default 30em: as wide as 90% of its headings (sans serif, about 0.5em a
+# character) and 99% of its preformatted lines (monospace, 0.6em), at least 12em
+def pct(xs, p):
+	xs = sorted(xs)
+	return xs[min(len(xs) - 1, int(len(xs) * p))] if xs else 0
+for i in range(files):
+	heads, pres, head, in_head = [], [], '', False
+	for line in data[i][linenumber[i]:] + ['']:
+		if line[:1] in ('#', '-'):
+			continue
+		text = line[21:] if len(line) > 21 else ''
+		if line[:1] == '$' or not line.strip():
+			if head:
+				heads.append(len(head))
+			head, in_head = (text.strip(), True) if line[:1] == '$' else ('', False)
+		elif in_head:
+			head += ' ' + text.strip()
+		elif text.startswith('    '):
+			pres.append(len(text))
+	need = max(pct(heads, 0.9) * 0.5, pct(pres, 0.99) * 0.6 + 1)
+	width = round(min(30, max(12, need)), 1)
+	if width < 30:
+		n = i + 4   # nth-child: after the address, symbol and decimal columns
+		print(f'table.disassembly_table>tbody>tr>td:nth-child({n}),')
+		print(f'table.disassembly_table>tbody>tr>th.top_row:nth-child({n}) ' + '{')
+		print(f'	min-width: {width}em;')
+		print('}')
+
 print('</style>')
 print('</head>')
 
