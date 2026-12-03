@@ -303,11 +303,11 @@ STZ  Store Zero In Memory
 ## https://github.com/MEGA65/c65-specifications/blob/master/c65manualupdated.txt
 TRB  Test And Reset Memory Bits With Accumulator
      This instruction tests and resets bits in memory, using the accumulator for both a test mask, and a reset mask. It performs a logical AND between the inverted bits of the accumulator and the bits in memory, storing the result back into memory.
-     The zero flag is set if all bits of the result of the AND are zero, otherwise it is reset.
+     The zero flag is set if the accumulator AND the original memory value is zero; otherwise it is cleared.
 
 TSB  Test And Set Memory Bits With Accumulator
      This instruction tests and sets bits in memory, using the accumulator for both a test mask, and a set mask. It performs a logical OR between the bits of the accumulator and the bits in memory, storing the result back into memory.
-     The zero flag is set if all bits of the result of the OR are zero, otherwise it is reset.
+     The zero flag is set if the accumulator AND the original memory value is zero; otherwise it is cleared.
 
 [documentation-addmodes]
 ## http://datasheets.chipdb.org/Western%20Design/W65C02S.pdf
